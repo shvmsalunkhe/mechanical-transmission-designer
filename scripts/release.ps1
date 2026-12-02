@@ -70,6 +70,15 @@ $kcode = $LASTEXITCODE
 Set-Location $root; [Environment]::CurrentDirectory = $root   # native tools use the process directory
 if ($kcode -ne 0) { Fail 'kernel build or parity test failed' }
 
+# ---- 2b. legal: third-party notices match what the kernel bundles, EULA has a version
+Step 'license files'
+$py = if ($env:MTD_PY) { $env:MTD_PY } else { Join-Path $env:USERPROFILE '.abacusai-bot\shell-python\Scripts\python.exe' }
+& $py scripts\gen_notices.py --check
+if ($LASTEXITCODE -ne 0) { Fail 'THIRD-PARTY-NOTICES.txt is out of date or misses a bundled package: run python scripts\gen_notices.py, review, commit' }
+$eulaVersion = (Select-String -Path legal\EULA.txt -Pattern '^EULA version:\s*(\d+)' | Select-Object -First 1).Matches[0].Groups[1].Value
+if (-not $eulaVersion) { Fail 'legal\EULA.txt has no "EULA version: N" line' }
+Write-Host "EULA version $eulaVersion"
+
 # ---- 3. app
 Step "app $Version"
 & $dotnet publish app\HtmlAppHost.csproj -c Release -r win-x64 --self-contained true `
@@ -113,7 +122,7 @@ if (-not $SkipAgent) {
 
 # ---- 5. installer + checksums
 Step 'installer'
-& $iscc /Q "/DAppVersion=$Version" "/DStage=$stage" "/DOut=$out" installer\MechanicalTransmissionDesigner.iss
+& $iscc /Q "/DAppVersion=$Version" "/DEulaVersion=$eulaVersion" "/DStage=$stage" "/DOut=$out" installer\MechanicalTransmissionDesigner.iss
 if ($LASTEXITCODE -ne 0) { Fail 'Inno Setup failed' }
 $setup = Get-Item "$out\MechanicalTransmissionDesigner-Setup.exe"
 $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()

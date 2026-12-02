@@ -43,6 +43,18 @@ Self-tests run with `MTD_DATA_DIR=build\testdata`, so they never touch your own 
 `-NoPublish` builds and tests only. `-Prerelease` publishes a pre-release, which the app's
 auto-update ignores (for testers who download it by hand).
 
+## License files
+
+- `legal/EULA.txt` is what the installer's license page and the app's first-run dialog show. Its
+  `EULA version: N` line decides who is asked again: raise N whenever the wording changes, and every
+  user must accept again on their next start (declining closes the app; data is untouched).
+  Acceptance is stored per user in `%LOCALAPPDATA%\MechDesigner\eula-accepted.txt`.
+- `THIRD-PARTY-NOTICES.txt` lists every bundled third-party component with its license text. The
+  release script stops if it is out of date or a newly bundled Python package is missing from
+  `scripts/gen_notices.py`. After changing a dependency, run
+  `python scripts/gen_notices.py` with the CadQuery Python, review the diff, and commit it.
+- Code signing: not set up yet; see [CODE-SIGNING.md](CODE-SIGNING.md).
+
 ## How the app updates
 
 - `app/Updater.cs` asks `https://api.github.com/repos/shvmsalunkhe/mechanical-transmission-designer/releases/latest`

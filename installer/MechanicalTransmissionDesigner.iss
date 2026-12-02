@@ -9,6 +9,11 @@
 ; - WebView2 (ships with Windows 11) is installed per-user only if it is missing.
 ; - User data lives in %LOCALAPPDATA%\MechDesigner and is never touched by install/update;
 ;   uninstall asks before removing it (default: keep).
+; - The user must accept the license agreement (legal\EULA.txt) on the license page. An
+;   interactive install records that acceptance per user in
+;   %LOCALAPPDATA%\MechDesigner\eula-accepted.txt, so the app does not ask a second time.
+;   Silent installs (the auto-updater) record nothing; the app itself asks again whenever
+;   the agreement's version changes.
 
 #ifndef AppVersion
   #define AppVersion "0.0.0"
@@ -18,6 +23,10 @@
 #endif
 #ifndef Out
   #define Out "..\build\installer"
+#endif
+#ifndef EulaVersion
+  ; release.ps1 passes the "EULA version:" from legal\EULA.txt; 0 = record nothing, the app asks
+  #define EulaVersion "0"
 #endif
 
 #define AppName "Mechanical Transmission Designer"
@@ -49,7 +58,8 @@ OutputBaseFilename=MechanicalTransmissionDesigner-Setup
 SetupIconFile=..\app\app.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
-LicenseFile=..\LICENSE
+LicenseFile=..\legal\EULA.txt
+AppCopyright=Copyright (c) 2026 Shivam Kishor Salunkhe. Non-commercial use only.
 Compression=lzma2/max
 SolidCompression=yes
 LZMANumBlockThreads=4
@@ -72,6 +82,8 @@ Type: filesandordirs; Name: "{app}\kernel"
 Source: "{#Stage}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\kernel\*"; DestDir: "{app}\kernel"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\legal\EULA.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
@@ -111,9 +123,27 @@ begin
   end;
 end;
 
+procedure RecordEulaAcceptance;
+var dir: String;
+begin
+  { only an interactive install shows the license page, so only that counts as acceptance }
+  if WizardSilent or (StrToIntDef('{#EulaVersion}', 0) <= 0) then exit;
+  dir := ExpandConstant('{localappdata}\MechDesigner');
+  ForceDirectories(dir);
+  SaveStringToFile(dir + '\eula-accepted.txt',
+    'version={#EulaVersion}' + #13#10 +
+    'accepted=' + GetDateTimeString('yyyy-mm-dd hh:nn:ss', '-', ':') + #13#10 +
+    'by=installer' + #13#10 +
+    'app={#AppVersion}' + #13#10, False);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if CurStep = ssPostInstall then InstallWebView2;
+  if CurStep = ssPostInstall then
+  begin
+    RecordEulaAcceptance;
+    InstallWebView2;
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

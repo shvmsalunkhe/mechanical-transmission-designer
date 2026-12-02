@@ -14,6 +14,7 @@
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>Mechanical Transmission Designer</Product>
     <Company>Shivam Salunkhe</Company>
+    <Copyright>Copyright (c) 2026 Shivam Kishor Salunkhe. Non-commercial use only.</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
 
@@ -25,6 +26,7 @@
     <!-- The page is kept in ../page (edit there, then rebuild). -->
     <EmbeddedResource Include="..\page\app.html" LogicalName="app.html" />
     <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="..\legal\EULA.txt" LogicalName="EULA.txt" />
   </ItemGroup>
 
 </Project>

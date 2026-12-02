@@ -39,7 +39,9 @@ internal static class DataGuard
         }
         catch { }
         // A data folder without a version file is from before versioning (1); no folder = fresh.
-        return Directory.Exists(AppPaths.Data) && Directory.EnumerateFileSystemEntries(AppPaths.Data).Any() ? 1 : 0;
+        // (The license-acceptance record, which the installer may write first, does not count.)
+        return Directory.Exists(AppPaths.Data) && Directory.EnumerateFileSystemEntries(AppPaths.Data)
+            .Any(p => !string.Equals(Path.GetFileName(p), Consent.RecordName, StringComparison.OrdinalIgnoreCase)) ? 1 : 0;
     }
 
     /// <summary>Run at startup, before the browser opens the profile. Backs up, then

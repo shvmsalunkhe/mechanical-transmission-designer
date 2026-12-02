@@ -27,6 +27,9 @@ internal static class Program
             return;
         }
 
+        // The license agreement must be accepted (once per user and EULA version) before anything else.
+        if (!Consent.EnsureAccepted()) return;
+
         try { DataGuard.EnsureCurrent(); }
         catch (Exception ex)
         {

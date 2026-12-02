@@ -848,14 +848,16 @@ internal sealed class MainForm : Form
             Process.Start(new ProcessStartInfo(AppPaths.Backups) { UseShellExecute = true });
         }));
         help.DropDownItems.Add(new ToolStripSeparator());
-        help.DropDownItems.Add(Item("&About", Keys.None, () =>
-            MessageBox.Show(this,
-                $"{_title}\nVersion {AppPaths.CurrentVersionText}\n\n" +
-                $"Program: {AppPaths.InstallDir}\n" +
-                $"Your data (projects, settings, backups): {_userDataFolder}\n" +
-                $"CAD kernel: {CadKernel.Describe()}\n\n" +
-                $"https://github.com/{Updater.Owner}/{Updater.Repo}",
-                $"About {_title}", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+        help.DropDownItems.Add(Item("&About && licenses", Keys.None, () =>
+        {
+            using var about = new AboutDialog(
+                $"Program: {AppPaths.InstallDir}\r\n" +
+                $"Your data (projects, settings, backups): {_userDataFolder}\r\n" +
+                $"CAD kernel: {CadKernel.Describe()}\r\n" +
+                $"License agreement: version {Consent.EulaVersion}, accepted (version {Consent.AcceptedVersion()})\r\n" +
+                $"https://github.com/{Updater.Owner}/{Updater.Repo}");
+            about.ShowDialog(this);
+        }));
 
         menu.Items.AddRange(new ToolStripItem[] { file, view, cad, help });
         MainMenuStrip = menu;

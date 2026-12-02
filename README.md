@@ -21,7 +21,8 @@ All versions and their notes: [Releases](https://github.com/shvmsalunkhe/mechani
 Each installer's SHA-256 is in the `SHA256SUMS.txt` next to it.
 
 The installer is not code-signed yet, so Windows SmartScreen may say "Windows protected your PC"
-the first time. Choose *More info → Run anyway*.
+the first time. Choose *More info → Run anyway* (check the SHA-256 first if you want to be sure the
+file is the one published here). Before installing you are asked to accept the license agreement.
 
 ## Updates
 
@@ -67,4 +68,44 @@ the GitHub CLI and a Python with `cadquery` + `pyinstaller`:
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved except as granted below.
+
+- **Free for non-commercial use only**: personal projects, hobby, study, teaching and non-profit
+  research. Using the app or its output for paid work, for a business or for products that are sold
+  needs a separate written commercial license: write to [shvmsalunkhe@gmail.com](mailto:shvmsalunkhe@gmail.com).
+- **The installed app** is covered by the [End User License Agreement](legal/EULA.txt), which the
+  installer and the app ask you to accept. It does not allow selling, renting or re-hosting the
+  installer; share the download link instead.
+- **The source code** in this repository is available under the
+  [PolyForm Noncommercial License 1.0.0](LICENSE).
+- **Earlier versions**: 1.0.0 and 1.0.1 were published under the MIT License, and copies of those
+  two versions obtained under it keep that license. Every later version is under the terms above.
+- **Third-party components** (Open CASCADE Technology, CadQuery, Python, three.js, .NET and others)
+  keep their own licenses: see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) or
+  *Help → About & licenses* in the app. This application makes use of facilities provided by the
+  Open CASCADE Technology software.
+
+## Engineering disclaimer
+
+The app is a preliminary design aid. Its calculations, geometry and CAD output are not certified
+for any purpose and may contain errors. Check every result independently (loads, stresses,
+tolerances, fits, materials, failure modes) before you make or use anything, and never rely on it
+alone for safety-critical parts. The software is provided as is, without warranty; see the EULA.
+
+## Privacy
+
+No telemetry, analytics, ads or accounts. Your projects stay on your PC. The only connection the
+app makes on its own is the update check described above (GitHub's API and, when there is an update,
+the installer download from GitHub Releases); turn it off under *Help → Automatic updates*. The
+Microsoft Edge WebView2 component that draws the window follows your Windows diagnostic-data settings.
+
+## Trademarks
+
+SOLIDWORKS, Fusion and the bearing, fastener and machine-element brands named in the app (SKF,
+Schaeffler, NSK, NTN, MISUMI, Bossard and others) are trademarks of their respective owners. They are
+named only to describe file compatibility or as reference sources; this project is not affiliated
+with, endorsed by or sponsored by any of them.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) to report a vulnerability.

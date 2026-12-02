@@ -1,0 +1,114 @@
+MECHANICAL TRANSMISSION DESIGNER — END USER LICENSE AGREEMENT
+EULA version: 1
+Effective: 2 December 2026
+
+Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved.
+
+Please read this agreement before installing or using Mechanical Transmission Designer
+(the "Software"). By choosing "I accept", or by installing or using the Software, you agree
+to these terms. If you do not agree, do not install or use the Software.
+
+1. WHO OWNS THE SOFTWARE
+   The Software is owned by Shivam Kishor Salunkhe (the "Licensor"). It is licensed to you, not
+   sold. The Licensor keeps all rights, title and interest in the Software, including all
+   copyrights, except the third-party components described in section 7. Any rights not
+   expressly granted to you in this agreement are reserved by the Licensor.
+
+2. WHAT YOU MAY DO (NON-COMMERCIAL USE ONLY)
+   You may install and use the Software, free of charge, on computers you own or control,
+   for non-commercial purposes only. Non-commercial purposes include:
+     - personal use, learning, hobby projects and personal research;
+     - teaching and study at schools, colleges and universities;
+     - use by charitable organisations and public research organisations, provided the
+       work is not done for a fee or for a commercial customer.
+   You may keep and use the designs, drawings, calculations, STEP/STL files and other
+   output you create with the Software for those same non-commercial purposes.
+
+3. WHAT YOU MAY NOT DO
+   Unless the Licensor has given you a separate written commercial license, you may not:
+     a) use the Software, or its output, in the course of a business, for paid work, for a
+        client, or to design products that are sold or offered for sale;
+     b) sell, rent, lease, lend or sublicense the Software, or charge any fee for it;
+     c) distribute, publish or host copies of the installer or the installed program (share
+        the official download link instead:
+        https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases);
+     d) remove or change any copyright notice, license text, credits or this agreement;
+     e) present the Software, or a modified version, as your own work or as an official
+        product of any other company.
+   For a commercial license, write to shvmsalunkhe@gmail.com.
+   The source code is published separately under the PolyForm Noncommercial License 1.0.0
+   (see the LICENSE file); this agreement covers the installer and installed program.
+
+4. ENGINEERING DISCLAIMER — YOU MUST VERIFY EVERY RESULT
+   The Software is a preliminary design aid. Its calculations, geometry, ratings, material
+   data, standard-part data and CAD output have NOT been certified, validated or approved
+   for any particular use, and may contain errors. They are not a substitute for the
+   judgment of a qualified engineer.
+     - Do not use the Software's output for safety-critical, life-support, medical,
+       aviation, automotive, lifting, pressure or any other application where a failure
+       could cause injury, death or significant damage, unless a qualified person has
+       independently checked the design against the applicable standards and tested it.
+     - You are solely responsible for checking all loads, stresses, tolerances, fits,
+       materials, manufacturing processes and failure modes before you make or use any
+       part designed with the Software.
+
+5. NO WARRANTY
+   THE SOFTWARE AND ITS OUTPUT ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF
+   ANY KIND, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, ACCURACY, NON-INFRINGEMENT OR THAT THE SOFTWARE WILL BE ERROR-FREE OR
+   UNINTERRUPTED.
+
+6. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR WILL NOT BE LIABLE FOR ANY DIRECT,
+   INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA,
+   PROFITS, PRODUCTION OR GOODWILL, OR FOR ANY INJURY OR PROPERTY DAMAGE, ARISING OUT OF OR
+   RELATED TO THE SOFTWARE, ITS OUTPUT OR THIS AGREEMENT, HOWEVER CAUSED AND UNDER ANY
+   THEORY OF LIABILITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. Because the
+   Software is provided free of charge, the Licensor's total liability, if any, is limited
+   to zero (0) or the smallest amount the law allows. Nothing in this agreement limits
+   liability that cannot be limited by law, or any consumer rights you have that cannot be
+   waived.
+
+7. THIRD-PARTY COMPONENTS
+   The Software includes open-source components (for example Open CASCADE Technology,
+   CadQuery, Python, three.js and the .NET runtime). Each is licensed to you under its own
+   license, listed with its full text in THIRD-PARTY-NOTICES.txt in the program folder and
+   under Help > About & licenses. This agreement does not restrict any right those licenses
+   give you. In particular, for components under the GNU Lesser General Public License you
+   may replace them with modified versions, and you may reverse engineer the Software to the
+   extent needed to debug such modifications.
+
+8. TRADEMARKS
+   "Mechanical Transmission Designer" is the Licensor's product name. SOLIDWORKS, Fusion,
+   SKF, Schaeffler, NSK, NTN, MISUMI, Bossard and other product or company names mentioned
+   in the Software are trademarks of their respective owners. They are mentioned only to
+   describe compatibility or to identify reference sources. The Software is not affiliated
+   with, endorsed by or sponsored by any of them.
+
+9. PRIVACY AND INTERNET USE
+   The Software has no telemetry, analytics, advertising or accounts, and your projects
+   stay on your computer (in %LOCALAPPDATA%\MechDesigner). The only connection it makes by
+   itself is the update check: it asks GitHub (api.github.com) for the latest release and,
+   if there is one, downloads it from GitHub. That request contains no personal data beyond
+   what any web request carries (your IP address and the app's version). You can turn it
+   off under Help > Automatic updates. Web links you click open in your browser. The
+   Microsoft Edge WebView2 component that shows the app's window is provided by Microsoft
+   and follows your Windows diagnostic-data settings.
+
+10. UPDATES AND CHANGES TO THIS AGREEMENT
+   Updates are covered by this agreement. If a later version comes with a changed
+   agreement, the Software will ask you to accept it before you continue; if you decline,
+   the Software closes and your data is left untouched.
+
+11. TERMINATION
+   This agreement ends automatically if you break it. When it ends you must stop using the
+   Software and delete your copies. Sections 4 to 8 continue to apply after it ends.
+
+12. GENERAL
+   If any part of this agreement cannot be enforced, the rest remains in effect. Failure to
+   enforce a term is not a waiver of it. This agreement, the LICENSE file and
+   THIRD-PARTY-NOTICES.txt are the entire agreement between you and the Licensor about the
+   Software.
+
+Contact (licensing and commercial use): shvmsalunkhe@gmail.com
+Bugs and questions: https://github.com/shvmsalunkhe/mechanical-transmission-designer/issues
