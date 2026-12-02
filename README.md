@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo-256.png" alt="Mechanical Transmission Designer logo: two meshing gears" width="128" height="128"></p>
+
 # Mechanical Transmission Designer
 
 Design gear transmissions on Windows: spur, helical, bevel, worm, compound, planetary,

@@ -26,6 +26,7 @@
     <!-- The page is kept in ../page (edit there, then rebuild). -->
     <EmbeddedResource Include="..\page\app.html" LogicalName="app.html" />
     <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="../assets/logo-128.png" LogicalName="logo.png" />
     <EmbeddedResource Include="..\legal\EULA.txt" LogicalName="EULA.txt" />
   </ItemGroup>
 

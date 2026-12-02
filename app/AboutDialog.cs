@@ -65,8 +65,27 @@ internal sealed class AboutDialog : Form
         var close = B("Close", Close);
         CancelButton = close;
 
+        var header = new Panel { Dock = DockStyle.Top, Height = 84, BackColor = Color.FromArgb(10, 13, 18) };
+        try
+        {
+            using var ls = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png");
+            if (ls != null)
+                header.Controls.Add(new PictureBox { Image = Image.FromStream(ls), SizeMode = PictureBoxSizeMode.Zoom, Left = 16, Top = 10, Width = 64, Height = 64 });
+        }
+        catch { }
+        header.Controls.Add(new Label
+        {
+            Text = AppPaths.ProductName, ForeColor = Color.FromArgb(233, 239, 243), AutoSize = true, Left = 92, Top = 18,
+            Font = new Font("Segoe UI Semibold", 15f),
+        });
+        header.Controls.Add(new Label
+        {
+            Text = "Version " + AppPaths.CurrentVersionText, ForeColor = Color.FromArgb(135, 150, 164), AutoSize = true, Left = 94, Top = 50,
+        });
+
         Controls.Add(middle);
         Controls.Add(buttons);
+        Controls.Add(header);
     }
 
     /// <summary>Open a text file shipped next to the exe; if it is missing, write the embedded copy to the data folder.</summary>
