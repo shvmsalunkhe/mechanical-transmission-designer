@@ -124,15 +124,28 @@ if ($NoPublish) { Write-Host "`nBuilt and tested; not published. Output: $out" -
 
 # ---- 6. tag + GitHub release
 Step "publish $tag"
+function Retry([scriptblock]$cmd, [string]$what) {
+    for ($i = 1; $i -le 5; $i++) {
+        & $cmd
+        if ($LASTEXITCODE -eq 0) { return }
+        Write-Host "$what failed (try $i of 5), retrying..." -ForegroundColor Yellow
+        Start-Sleep (10 * $i)
+    }
+    Fail "$what failed; rerun the script's publish steps by hand (see docs/RELEASING.md)"
+}
 git tag -a $tag -m "Mechanical Transmission Designer $Version"
-git push origin HEAD
-git push origin $tag
-if ($LASTEXITCODE -ne 0) { Fail 'git push failed' }
+Retry { git push origin HEAD } 'git push'
+Retry { git push origin $tag } 'tag push'
 $notesFile = Join-Path $build 'notes.md'
 $body = if ($Notes) { $Notes } else { "Mechanical Transmission Designer $Version" }
 $body += "`n`n**Download:** https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe (always the newest version)`n`nSelf-test: $(if ($result) { $result.Line } else { 'health check passed' })"
 [IO.File]::WriteAllText($notesFile, $body)
 $flags = if ($Prerelease) { @('--prerelease') } else { @('--latest') }
-gh release create $tag $setup.FullName "$out\SHA256SUMS.txt" --title "Mechanical Transmission Designer $Version" --notes-file $notesFile @flags
-if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed (the tag is pushed; rerun: gh release create ...)' }
+# Draft first, upload with retries, check the uploaded digest, and only then make it public:
+# the app never sees a release whose installer is missing or incomplete.
+Retry { gh release create $tag --draft --verify-tag --title "Mechanical Transmission Designer $Version" --notes-file $notesFile } 'create draft release'
+Retry { gh release upload $tag $setup.FullName "$out\SHA256SUMS.txt" --clobber } 'upload'
+$remote = (gh release view $tag --json assets | ConvertFrom-Json).assets | Where-Object name -eq $setup.Name
+if ($remote.digest -ne "sha256:$hash") { Fail "uploaded installer digest $($remote.digest) does not match $hash (release left as draft)" }
+Retry { gh release edit $tag --draft=false @flags } 'publish release'
 Write-Host "`nReleased $tag" -ForegroundColor Green
