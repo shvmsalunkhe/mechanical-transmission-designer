@@ -27,7 +27,12 @@ internal static class Program
             return;
         }
 
+        // Start-up animation: its own thread, so it never delays the real start-up below.
+        Splash.Start(Environment.GetCommandLineArgs());
+
         // The license agreement must be accepted (once per user and EULA version) before anything else.
+        // The dialog appears after the animation, never over it.
+        if (!Consent.IsAccepted) Splash.WaitUntilDone();
         if (!Consent.EnsureAccepted()) return;
 
         try { DataGuard.EnsureCurrent(); }
@@ -40,6 +45,9 @@ internal static class Program
             return;
         }
 
-        Application.Run(new MainForm());
+        var main = new MainForm();
+        // The splash had the focus; hand it to the app window when the splash goes away.
+        Splash.Done += () => { try { if (main.IsHandleCreated) main.BeginInvoke(() => main.Activate()); } catch { } };
+        Application.Run(main);
     }
 }
