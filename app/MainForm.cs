@@ -234,7 +234,9 @@ internal sealed class MainForm : Form
             var url = _server.Start(preferred) + "/app.html";
             if (_server.Port != preferred)
                 Log($"port {preferred} is in use by another program; this session's changes are kept under port {_server.Port}");
-            var rescued = await StorageRescue.RunIfPendingAsync(core, _server.Port);
+            string? rescued = null;
+            if (StorageRescue.Pending)
+                rescued = await StorageRescue.RunIfPendingAsync(core, _userDataFolder, _server.Port);
             if (rescued != null) Log(rescued);
             _startUrl = url;
             core.Navigate(url);
@@ -347,6 +349,7 @@ internal sealed class MainForm : Form
 
     private void OnNavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
     {
+        if (_startUrl.Length == 0) return;   // the blank page used before the app page loads
         if (!e.IsSuccess && e.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
         {
             _status.Text = $"Could not load the page ({e.WebErrorStatus}) — {_webView.Source}";

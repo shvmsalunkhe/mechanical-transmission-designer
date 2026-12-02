@@ -76,6 +76,15 @@ internal sealed class FileServer : IDisposable
             try
             {
                 var rel = Uri.UnescapeDataString(ctx.Request.Url!.AbsolutePath).Trim('/');
+                if (rel == StorageRescue.BlankPath)
+                {
+                    var blank = Encoding.UTF8.GetBytes("<!doctype html><title>.</title>");
+                    ctx.Response.ContentType = "text/html; charset=utf-8";
+                    ctx.Response.ContentLength64 = blank.Length;
+                    await ctx.Response.OutputStream.WriteAsync(blank);
+                    ctx.Response.OutputStream.Close();
+                    continue;
+                }
                 if (rel.Length == 0) rel = "app.html";
                 if (rel.Equals("app.html", StringComparison.OrdinalIgnoreCase) && !File.Exists(Path.Combine(_root, "app.html"))) rel = "index.html";
                 var full = Path.GetFullPath(Path.Combine(_root, rel.Replace('/', Path.DirectorySeparatorChar)));

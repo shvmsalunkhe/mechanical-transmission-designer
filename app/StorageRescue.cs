@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Microsoft.Web.WebView2.Core;
 
@@ -10,13 +9,16 @@ namespace HtmlAppHost;
 ///
 /// Before data version 2 the page was served on a new port at every launch, and the browser
 /// keeps localStorage per origin (host + port). The data is still in the profile, just under
-/// old origins. This reads those origins through the DevTools protocol (no navigation) and
-/// copies the newest one that holds a project into the current origin, without overwriting
-/// anything already there.
+/// old origins. This briefly serves a blank page on each old port (newest first), reads that
+/// origin's localStorage, and copies the newest one that holds a project into the fixed
+/// origin, without overwriting anything already there.
 /// </summary>
 internal static class StorageRescue
 {
     public const string PendingFile = "storage-rescue-ports.txt";
+    public const string BlankPath = "__blank";
+
+    public static bool Pending => File.Exists(Path.Combine(AppPaths.Data, PendingFile));
 
     private static readonly string[] ProjectKeys = { "mtd.project.v1", "precisiondrive.project.v6" };
 
@@ -24,7 +26,7 @@ internal static class StorageRescue
     public static List<int> PortsFromLog()
     {
         var ports = new List<int>();
-        foreach (var name in new[] { "app.log", "app.log.1" })
+        foreach (var name in new[] { "app.log.1", "app.log" })
         {
             var log = Path.Combine(AppPaths.Data, name);
             if (!File.Exists(log)) continue;
@@ -42,11 +44,12 @@ internal static class StorageRescue
             catch { }
         }
         ports.Reverse();
-        return ports.Distinct().Take(50).ToList();
+        return ports.Distinct().Take(12).ToList();
     }
 
-    /// <summary>Returns a short description of what was copied, or null if nothing was done.</summary>
-    public static async Task<string?> RunIfPendingAsync(CoreWebView2 core, int currentPort)
+    /// <summary>Returns a short description of what happened, or null if nothing was done.
+    /// Call before the app page is opened; leaves the view on a blank page.</summary>
+    public static async Task<string?> RunIfPendingAsync(CoreWebView2 core, string root, int currentPort)
     {
         var pending = Path.Combine(AppPaths.Data, PendingFile);
         if (!File.Exists(pending)) return null;
@@ -54,33 +57,33 @@ internal static class StorageRescue
         {
             var ports = File.ReadAllText(pending).Split(',', StringSplitOptions.RemoveEmptyEntries)
                 .Select(s => int.TryParse(s.Trim(), out var p) ? p : 0).Where(p => p > 0 && p != currentPort).ToList();
-            await core.CallDevToolsProtocolMethodAsync("DOMStorage.enable", "{}");
 
-            var target = await ReadItems(core, currentPort);
+            var target = await ReadAsync(core, $"http://127.0.0.1:{currentPort}");
+            if (target == null) return "storage rescue skipped: the page server did not answer";
             if (target.Keys.Any(k => ProjectKeys.Contains(k))) { File.Delete(pending); return null; }
 
             foreach (var port in ports)
             {
-                var items = await ReadItems(core, port);
-                if (!items.Keys.Any(k => ProjectKeys.Contains(k))) continue;
-                var copied = 0;
-                foreach (var (k, v) in items)
+                Dictionary<string, string>? items;
+                using (var old = new FileServer(root))
                 {
-                    if (target.ContainsKey(k)) continue;
-                    var args = new JsonObject
-                    {
-                        ["storageId"] = StorageId(currentPort),
-                        ["key"] = k,
-                        ["value"] = v,
-                    };
-                    await core.CallDevToolsProtocolMethodAsync("DOMStorage.setDOMStorageItem", args.ToJsonString());
-                    copied++;
+                    try { if (old.Start(port) == "" || old.Port != port) continue; }
+                    catch { continue; }
+                    items = await ReadAsync(core, $"http://127.0.0.1:{port}");
                 }
+                if (items == null || !items.Keys.Any(k => ProjectKeys.Contains(k))) continue;
+
+                var copy = items.Where(kv => !target.ContainsKey(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value);
+                if (!await NavigateAsync(core, $"http://127.0.0.1:{currentPort}/{BlankPath}"))
+                    return "storage rescue skipped: could not open the current origin";
+                var js = "(()=>{const d=" + JsonSerializer.Serialize(copy) +
+                         ";for(const k in d){if(localStorage.getItem(k)===null)localStorage.setItem(k,d[k]);}return Object.keys(d).length;})()";
+                var n = await core.ExecuteScriptAsync(js);
                 File.Delete(pending);
-                return $"restored the saved project from an earlier session (port {port}, {copied} item(s))";
+                return $"restored the saved project from an earlier session (port {port}, {n} item(s))";
             }
             File.Delete(pending);
-            return null;
+            return "storage rescue: no earlier saved project found";
         }
         catch (Exception ex)
         {
@@ -89,26 +92,26 @@ internal static class StorageRescue
         }
     }
 
-    private static JsonObject StorageId(int port) => new()
+    private static async Task<Dictionary<string, string>?> ReadAsync(CoreWebView2 core, string origin)
     {
-        ["securityOrigin"] = $"http://127.0.0.1:{port}",
-        ["isLocalStorage"] = true,
-    };
+        if (!await NavigateAsync(core, origin + "/" + BlankPath)) return null;
+        var json = await core.ExecuteScriptAsync(
+            "JSON.stringify(Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])))");
+        var inner = JsonSerializer.Deserialize<string>(json);   // ExecuteScript returns a JSON-encoded string
+        return inner == null ? new() : JsonSerializer.Deserialize<Dictionary<string, string>>(inner) ?? new();
+    }
 
-    private static async Task<Dictionary<string, string>> ReadItems(CoreWebView2 core, int port)
+    private static async Task<bool> NavigateAsync(CoreWebView2 core, string url)
     {
-        var res = new Dictionary<string, string>();
-        var args = new JsonObject { ["storageId"] = StorageId(port) };
-        var json = await core.CallDevToolsProtocolMethodAsync("DOMStorage.getDOMStorageItems", args.ToJsonString());
-        using var doc = JsonDocument.Parse(json);
-        if (!doc.RootElement.TryGetProperty("entries", out var entries)) return res;
-        foreach (var e in entries.EnumerateArray())
+        var tcs = new TaskCompletionSource<bool>();
+        void Done(object? s, CoreWebView2NavigationCompletedEventArgs a) => tcs.TrySetResult(a.IsSuccess);
+        core.NavigationCompleted += Done;
+        try
         {
-            if (e.GetArrayLength() < 2) continue;
-            var k = e[0].GetString();
-            var v = e[1].GetString();
-            if (k != null && v != null) res[k] = v;
+            core.Navigate(url);
+            var t = await Task.WhenAny(tcs.Task, Task.Delay(10000));
+            return t == tcs.Task && tcs.Task.Result;
         }
-        return res;
+        finally { core.NavigationCompleted -= Done; }
     }
 }
