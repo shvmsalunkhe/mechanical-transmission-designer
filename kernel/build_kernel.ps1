@@ -10,14 +10,14 @@
 #>
 param([string]$Python = $env:MTD_PY, [switch]$Force)
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; failures are checked by exit code
-Set-Location $PSScriptRoot
+Set-Location $PSScriptRoot; [Environment]::CurrentDirectory = $PSScriptRoot   # native tools use the process directory
 if (-not $Python) { $Python = Join-Path $env:USERPROFILE '.abacusai-bot\shell-python\Scripts\python.exe' }
 if (-not (Test-Path $Python)) { throw "CadQuery Python not found ($Python). Pass -Python or set MTD_PY." }
 
 $src = Get-ChildItem *.py, mtd-kernel.spec | Where-Object Name -notlike 'test_*' | Sort-Object Name
 $hash = ($src | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name }) -join "`n"
 $hash = (Get-FileHash -InputStream ([IO.MemoryStream]::new([Text.Encoding]::UTF8.GetBytes($hash)))).Hash
-$stamp = 'out\mtd-kernel\kernel-src.sha256'
+$stamp = Join-Path $PSScriptRoot 'out\mtd-kernel\kernel-src.sha256'
 if (-not $Force -and (Test-Path $stamp) -and (Get-Content $stamp -Raw).Trim() -eq $hash -and (Test-Path 'out\mtd-kernel\mtd-kernel.exe')) {
     Write-Host "kernel up to date ($hash)"; exit 0
 }
@@ -37,5 +37,5 @@ Write-Host "kernel: $v"
 
 & $Python parity_kernel.py . out\mtd-kernel\mtd-kernel.exe | Where-Object { $_ -notmatch '^\{"file' }
 if ($LASTEXITCODE -ne 0) { throw 'kernel parity check failed' }
-Set-Content -NoNewline $stamp $hash
+[IO.File]::WriteAllText($stamp, $hash)
 "{0:N0} MB" -f ((Get-ChildItem out\mtd-kernel -Recurse | Measure-Object Length -Sum).Sum / 1MB)

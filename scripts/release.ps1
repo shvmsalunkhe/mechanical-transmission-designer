@@ -29,7 +29,7 @@ param(
 )
 $ErrorActionPreference = 'Continue'   # native tools print to stderr; every step checks its exit code
 $root = Split-Path $PSScriptRoot -Parent
-Set-Location $root
+Set-Location $root; [Environment]::CurrentDirectory = $root   # native tools use the process directory
 function Fail($m) { Write-Host "RELEASE STOPPED: $m" -ForegroundColor Red; exit 1 }
 function Step($m) { Write-Host "`n== $m" -ForegroundColor Cyan }
 if ($SkipAgent -and -not $NoPublish) { Fail '-SkipAgent is only allowed with -NoPublish (a published release must pass the full self-test)' }
@@ -66,7 +66,9 @@ if ($node) {
 # ---- 2. kernel
 Step 'CAD kernel'
 & "$root\kernel\build_kernel.ps1"
-if ($LASTEXITCODE -ne 0) { Fail 'kernel build or parity test failed' }
+$kcode = $LASTEXITCODE
+Set-Location $root; [Environment]::CurrentDirectory = $root   # native tools use the process directory
+if ($kcode -ne 0) { Fail 'kernel build or parity test failed' }
 
 # ---- 3. app
 Step "app $Version"
@@ -115,7 +117,7 @@ Step 'installer'
 if ($LASTEXITCODE -ne 0) { Fail 'Inno Setup failed' }
 $setup = Get-Item "$out\MechanicalTransmissionDesigner-Setup.exe"
 $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
-Set-Content -Encoding ascii "$out\SHA256SUMS.txt" "$hash  $($setup.Name)"
+[IO.File]::WriteAllText("$out\SHA256SUMS.txt", "$hash  $($setup.Name)`n")
 Write-Host ("{0} {1:N0} MB  sha256 {2}" -f $setup.Name, ($setup.Length / 1MB), $hash)
 
 if ($NoPublish) { Write-Host "`nBuilt and tested; not published. Output: $out" -ForegroundColor Green; exit 0 }
@@ -129,7 +131,7 @@ if ($LASTEXITCODE -ne 0) { Fail 'git push failed' }
 $notesFile = Join-Path $build 'notes.md'
 $body = if ($Notes) { $Notes } else { "Mechanical Transmission Designer $Version" }
 $body += "`n`n**Download:** https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe (always the newest version)`n`nSelf-test: $(if ($result) { $result.Line } else { 'health check passed' })"
-Set-Content -Encoding utf8 $notesFile $body
+[IO.File]::WriteAllText($notesFile, $body)
 $flags = if ($Prerelease) { @('--prerelease') } else { @('--latest') }
 gh release create $tag $setup.FullName "$out\SHA256SUMS.txt" --title "Mechanical Transmission Designer $Version" --notes-file $notesFile @flags
 if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed (the tag is pushed; rerun: gh release create ...)' }
