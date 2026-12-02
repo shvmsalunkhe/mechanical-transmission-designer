@@ -1,0 +1,33 @@
+# build output (installers and exes go to GitHub Releases, never into git)
+build/
+bin/
+obj/
+dist/
+*.exe
+*.zip
+*.msi
+# frozen kernel build
+kernel/out/
+kernel/build/
+kernel/build.log
+# python
+__pycache__/
+*.pyc
+# node
+node_modules/
+# test output / samples
+*.step
+*.stp
+*.stl
+agent-report*.txt
+testlog/
+# IDE / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+.DS_Store
+# secrets never belong here
+.env
+*.pfx
+*.pem

@@ -1,0 +1,25 @@
+# Quick check on every push / pull request: the page scripts parse and the app compiles.
+# Releases (kernel build, full self-test, installer, GitHub release) are made with
+# scripts/release.ps1 on a Windows PC that has the CadQuery Python; see docs/RELEASING.md.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Page script syntax
+        run: node page/check_blocks.js page/app.html
+      - name: Build app
+        run: dotnet build app/HtmlAppHost.csproj -c Release -p:Version=0.0.0
+      - name: Kernel scripts compile
+        run: python -m py_compile kernel/step_service.py kernel/mtd_part.py kernel/mtd_gear.py kernel/mtd_bevel.py kernel/check_step.py kernel/mtd_kernel.py

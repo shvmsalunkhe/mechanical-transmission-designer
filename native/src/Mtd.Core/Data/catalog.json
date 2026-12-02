@@ -1,0 +1,3286 @@
+{
+ "BEARING_CAT": [
+  [
+   "623",
+   3,
+   10,
+   4,
+   "DGBB",
+   0.64,
+   0.22,
+   60000,
+   "I"
+  ],
+  [
+   "624",
+   4,
+   13,
+   5,
+   "DGBB",
+   1.3,
+   0.49,
+   50000,
+   "I"
+  ],
+  [
+   "625",
+   5,
+   16,
+   5,
+   "DGBB",
+   1.14,
+   0.38,
+   45000,
+   "I"
+  ],
+  [
+   "626",
+   6,
+   19,
+   6,
+   "DGBB",
+   2.34,
+   0.95,
+   40000,
+   "I"
+  ],
+  [
+   "607",
+   7,
+   19,
+   6,
+   "DGBB",
+   2.34,
+   0.95,
+   40000,
+   "I"
+  ],
+  [
+   "608",
+   8,
+   22,
+   7,
+   "DGBB",
+   3.45,
+   1.37,
+   38000,
+   "I"
+  ],
+  [
+   "609",
+   9,
+   24,
+   7,
+   "DGBB",
+   3.9,
+   1.66,
+   36000,
+   "I"
+  ],
+  [
+   "61800",
+   10,
+   19,
+   5,
+   "DGBB",
+   1.38,
+   0.59,
+   28000,
+   "I"
+  ],
+  [
+   "61801",
+   12,
+   21,
+   5,
+   "DGBB",
+   1.43,
+   0.67,
+   24000,
+   "I"
+  ],
+  [
+   "61802",
+   15,
+   24,
+   5,
+   "DGBB",
+   1.56,
+   0.8,
+   20000,
+   "I"
+  ],
+  [
+   "61803",
+   17,
+   26,
+   5,
+   "DGBB",
+   1.68,
+   0.93,
+   19000,
+   "I"
+  ],
+  [
+   "61804",
+   20,
+   32,
+   7,
+   "DGBB",
+   4.03,
+   2.32,
+   16000,
+   "I"
+  ],
+  [
+   "61805",
+   25,
+   37,
+   7,
+   "DGBB",
+   4.36,
+   2.6,
+   13000,
+   "I"
+  ],
+  [
+   "61806",
+   30,
+   42,
+   7,
+   "DGBB",
+   4.49,
+   2.9,
+   11000,
+   "I"
+  ],
+  [
+   "61807",
+   35,
+   47,
+   7,
+   "DGBB",
+   4.75,
+   3.2,
+   9500,
+   "I"
+  ],
+  [
+   "61808",
+   40,
+   52,
+   7,
+   "DGBB",
+   4.94,
+   3.45,
+   8500,
+   "I"
+  ],
+  [
+   "61809",
+   45,
+   58,
+   7,
+   "DGBB",
+   6.63,
+   6.1,
+   7500,
+   "I"
+  ],
+  [
+   "61810",
+   50,
+   65,
+   7,
+   "DGBB",
+   6.76,
+   6.8,
+   6700,
+   "I"
+  ],
+  [
+   "61811",
+   55,
+   72,
+   9,
+   "DGBB",
+   9.04,
+   8.8,
+   6000,
+   "I"
+  ],
+  [
+   "61812",
+   60,
+   78,
+   10,
+   "DGBB",
+   11.9,
+   11.4,
+   5600,
+   "I"
+  ],
+  [
+   "61900",
+   10,
+   22,
+   6,
+   "DGBB",
+   2.7,
+   1.27,
+   28000,
+   "I"
+  ],
+  [
+   "61901",
+   12,
+   24,
+   6,
+   "DGBB",
+   2.91,
+   1.46,
+   24000,
+   "I"
+  ],
+  [
+   "61902",
+   15,
+   28,
+   7,
+   "DGBB",
+   4.36,
+   2.24,
+   20000,
+   "I"
+  ],
+  [
+   "61903",
+   17,
+   30,
+   7,
+   "DGBB",
+   4.62,
+   2.55,
+   19000,
+   "I"
+  ],
+  [
+   "61904",
+   20,
+   37,
+   9,
+   "DGBB",
+   6.37,
+   3.65,
+   17000,
+   "I"
+  ],
+  [
+   "61905",
+   25,
+   42,
+   9,
+   "DGBB",
+   7.02,
+   4.3,
+   14000,
+   "I"
+  ],
+  [
+   "61906",
+   30,
+   47,
+   9,
+   "DGBB",
+   7.28,
+   4.55,
+   12000,
+   "I"
+  ],
+  [
+   "61907",
+   35,
+   55,
+   10,
+   "DGBB",
+   9.56,
+   6.8,
+   10000,
+   "I"
+  ],
+  [
+   "61908",
+   40,
+   62,
+   12,
+   "DGBB",
+   13.8,
+   10,
+   9000,
+   "I"
+  ],
+  [
+   "61909",
+   45,
+   68,
+   12,
+   "DGBB",
+   14,
+   10.8,
+   8000,
+   "I"
+  ],
+  [
+   "61910",
+   50,
+   72,
+   12,
+   "DGBB",
+   14.6,
+   11.8,
+   7500,
+   "I"
+  ],
+  [
+   "61911",
+   55,
+   80,
+   13,
+   "DGBB",
+   16.5,
+   14,
+   6700,
+   "I"
+  ],
+  [
+   "61912",
+   60,
+   85,
+   13,
+   "DGBB",
+   16.5,
+   14.3,
+   6300,
+   "I"
+  ],
+  [
+   "6000",
+   10,
+   26,
+   8,
+   "DGBB",
+   4.75,
+   1.96,
+   30000,
+   "I"
+  ],
+  [
+   "6001",
+   12,
+   28,
+   8,
+   "DGBB",
+   5.4,
+   2.36,
+   26000,
+   "I"
+  ],
+  [
+   "6002",
+   15,
+   32,
+   9,
+   "DGBB",
+   5.85,
+   2.85,
+   22000,
+   "I"
+  ],
+  [
+   "6003",
+   17,
+   35,
+   10,
+   "DGBB",
+   6.37,
+   3.25,
+   20000,
+   "I"
+  ],
+  [
+   "6004",
+   20,
+   42,
+   12,
+   "DGBB",
+   9.95,
+   5,
+   17000,
+   "I"
+  ],
+  [
+   "6005",
+   25,
+   47,
+   12,
+   "DGBB",
+   11.9,
+   6.55,
+   15000,
+   "I"
+  ],
+  [
+   "6006",
+   30,
+   55,
+   13,
+   "DGBB",
+   13.8,
+   8.3,
+   12000,
+   "I"
+  ],
+  [
+   "6007",
+   35,
+   62,
+   14,
+   "DGBB",
+   16.8,
+   10.2,
+   11000,
+   "I"
+  ],
+  [
+   "6008",
+   40,
+   68,
+   15,
+   "DGBB",
+   17.8,
+   11.6,
+   10000,
+   "I"
+  ],
+  [
+   "6009",
+   45,
+   75,
+   16,
+   "DGBB",
+   22.1,
+   14.6,
+   9000,
+   "I"
+  ],
+  [
+   "6010",
+   50,
+   80,
+   16,
+   "DGBB",
+   22.9,
+   16,
+   8500,
+   "I"
+  ],
+  [
+   "6011",
+   55,
+   90,
+   18,
+   "DGBB",
+   29.6,
+   21.2,
+   7500,
+   "I"
+  ],
+  [
+   "6012",
+   60,
+   95,
+   18,
+   "DGBB",
+   30.7,
+   23.2,
+   7000,
+   "I"
+  ],
+  [
+   "6200",
+   10,
+   30,
+   9,
+   "DGBB",
+   5.4,
+   2.36,
+   36000,
+   "VS"
+  ],
+  [
+   "6201",
+   12,
+   32,
+   10,
+   "DGBB",
+   7.28,
+   3.1,
+   32000,
+   "VS"
+  ],
+  [
+   "6202",
+   15,
+   35,
+   11,
+   "DGBB",
+   8.06,
+   3.75,
+   28000,
+   "VS"
+  ],
+  [
+   "6203",
+   17,
+   40,
+   12,
+   "DGBB",
+   9.95,
+   4.75,
+   24000,
+   "VS"
+  ],
+  [
+   "6204",
+   20,
+   47,
+   14,
+   "DGBB",
+   13.5,
+   6.55,
+   20000,
+   "VS"
+  ],
+  [
+   "6205",
+   25,
+   52,
+   15,
+   "DGBB",
+   14.8,
+   7.8,
+   18000,
+   "V"
+  ],
+  [
+   "6206",
+   30,
+   62,
+   16,
+   "DGBB",
+   20.3,
+   11.2,
+   15000,
+   "VS"
+  ],
+  [
+   "6207",
+   35,
+   72,
+   17,
+   "DGBB",
+   27,
+   15.3,
+   13000,
+   "VS"
+  ],
+  [
+   "6208",
+   40,
+   80,
+   18,
+   "DGBB",
+   32.5,
+   19,
+   11000,
+   "VS"
+  ],
+  [
+   "6209",
+   45,
+   85,
+   19,
+   "DGBB",
+   35.1,
+   21.6,
+   11000,
+   "VS"
+  ],
+  [
+   "6210",
+   50,
+   90,
+   20,
+   "DGBB",
+   37.1,
+   23.2,
+   10000,
+   "VS"
+  ],
+  [
+   "6211",
+   55,
+   100,
+   21,
+   "DGBB",
+   46.2,
+   29,
+   9000,
+   "VS"
+  ],
+  [
+   "6212",
+   60,
+   110,
+   22,
+   "DGBB",
+   55.3,
+   36,
+   8000,
+   "VS"
+  ],
+  [
+   "6300",
+   10,
+   35,
+   11,
+   "DGBB",
+   8.52,
+   3.4,
+   32000,
+   "VS"
+  ],
+  [
+   "6301",
+   12,
+   37,
+   12,
+   "DGBB",
+   9.75,
+   4.15,
+   28000,
+   "VS"
+  ],
+  [
+   "6302",
+   15,
+   42,
+   13,
+   "DGBB",
+   11.9,
+   5.4,
+   24000,
+   "VS"
+  ],
+  [
+   "6303",
+   17,
+   47,
+   14,
+   "DGBB",
+   14.3,
+   6.55,
+   22000,
+   "VS"
+  ],
+  [
+   "6304",
+   20,
+   52,
+   15,
+   "DGBB",
+   16.8,
+   7.8,
+   19000,
+   "VS"
+  ],
+  [
+   "6305",
+   25,
+   62,
+   17,
+   "DGBB",
+   23.4,
+   11.6,
+   16000,
+   "VS"
+  ],
+  [
+   "6306",
+   30,
+   72,
+   19,
+   "DGBB",
+   29.6,
+   16,
+   13000,
+   "VS"
+  ],
+  [
+   "6307",
+   35,
+   80,
+   21,
+   "DGBB",
+   35.1,
+   19,
+   12000,
+   "VS"
+  ],
+  [
+   "6308",
+   40,
+   90,
+   23,
+   "DGBB",
+   42.3,
+   24,
+   11000,
+   "VS"
+  ],
+  [
+   "6309",
+   45,
+   100,
+   25,
+   "DGBB",
+   55.3,
+   31.5,
+   9500,
+   "VS"
+  ],
+  [
+   "6310",
+   50,
+   110,
+   27,
+   "DGBB",
+   65,
+   38,
+   8500,
+   "VS"
+  ],
+  [
+   "6311",
+   55,
+   120,
+   29,
+   "DGBB",
+   74.1,
+   45,
+   8000,
+   "VS"
+  ],
+  [
+   "6312",
+   60,
+   130,
+   31,
+   "DGBB",
+   85.2,
+   52,
+   7000,
+   "VS"
+  ],
+  [
+   "7200 BE",
+   10,
+   30,
+   9,
+   "ACBB",
+   7.02,
+   3.35,
+   30000,
+   "I"
+  ],
+  [
+   "7201 BE",
+   12,
+   32,
+   10,
+   "ACBB",
+   7.61,
+   3.8,
+   26000,
+   "I"
+  ],
+  [
+   "7202 BE",
+   15,
+   35,
+   11,
+   "ACBB",
+   8.32,
+   4.4,
+   24000,
+   "I"
+  ],
+  [
+   "7203 BE",
+   17,
+   40,
+   12,
+   "ACBB",
+   11,
+   5.85,
+   20000,
+   "I"
+  ],
+  [
+   "7204 BE",
+   20,
+   47,
+   14,
+   "ACBB",
+   14,
+   8.3,
+   18000,
+   "I"
+  ],
+  [
+   "7205 BE",
+   25,
+   52,
+   15,
+   "ACBB",
+   15.6,
+   10,
+   15000,
+   "I"
+  ],
+  [
+   "7206 BE",
+   30,
+   62,
+   16,
+   "ACBB",
+   24,
+   15.6,
+   13000,
+   "I"
+  ],
+  [
+   "7207 BE",
+   35,
+   72,
+   17,
+   "ACBB",
+   31,
+   20.8,
+   11000,
+   "I"
+  ],
+  [
+   "7208 BE",
+   40,
+   80,
+   18,
+   "ACBB",
+   36.4,
+   26,
+   10000,
+   "I"
+  ],
+  [
+   "7209 BE",
+   45,
+   85,
+   19,
+   "ACBB",
+   37.7,
+   28.5,
+   9000,
+   "I"
+  ],
+  [
+   "7210 BE",
+   50,
+   90,
+   20,
+   "ACBB",
+   39,
+   30.5,
+   8500,
+   "I"
+  ],
+  [
+   "7211 BE",
+   55,
+   100,
+   21,
+   "ACBB",
+   48.8,
+   38,
+   7500,
+   "I"
+  ],
+  [
+   "7212 BE",
+   60,
+   110,
+   22,
+   "ACBB",
+   57.2,
+   45.5,
+   7000,
+   "I"
+  ],
+  [
+   "7302 BE",
+   15,
+   42,
+   13,
+   "ACBB",
+   13,
+   6.7,
+   20000,
+   "I"
+  ],
+  [
+   "7303 BE",
+   17,
+   47,
+   14,
+   "ACBB",
+   15.9,
+   8.3,
+   18000,
+   "I"
+  ],
+  [
+   "7304 BE",
+   20,
+   52,
+   15,
+   "ACBB",
+   19,
+   10,
+   16000,
+   "I"
+  ],
+  [
+   "7305 BE",
+   25,
+   62,
+   17,
+   "ACBB",
+   26.5,
+   15.3,
+   14000,
+   "I"
+  ],
+  [
+   "7306 BE",
+   30,
+   72,
+   19,
+   "ACBB",
+   34.5,
+   21.2,
+   12000,
+   "I"
+  ],
+  [
+   "7307 BE",
+   35,
+   80,
+   21,
+   "ACBB",
+   39,
+   24.5,
+   10000,
+   "I"
+  ],
+  [
+   "7308 BE",
+   40,
+   90,
+   23,
+   "ACBB",
+   49.4,
+   33.5,
+   9000,
+   "I"
+  ],
+  [
+   "7309 BE",
+   45,
+   100,
+   25,
+   "ACBB",
+   60.5,
+   41.5,
+   8500,
+   "I"
+  ],
+  [
+   "7310 BE",
+   50,
+   110,
+   27,
+   "ACBB",
+   74.1,
+   51,
+   7500,
+   "I"
+  ],
+  [
+   "7311 BE",
+   55,
+   120,
+   29,
+   "ACBB",
+   85.2,
+   60,
+   7000,
+   "I"
+  ],
+  [
+   "7312 BE",
+   60,
+   130,
+   31,
+   "ACBB",
+   95.6,
+   69.5,
+   6300,
+   "I"
+  ],
+  [
+   "NU 202 ECP",
+   15,
+   35,
+   11,
+   "NU",
+   12.5,
+   10.2,
+   26000,
+   "I"
+  ],
+  [
+   "NU 203 ECP",
+   17,
+   40,
+   12,
+   "NU",
+   17.2,
+   14.3,
+   22000,
+   "I"
+  ],
+  [
+   "NU 204 ECP",
+   20,
+   47,
+   14,
+   "NU",
+   25.1,
+   22,
+   19000,
+   "I"
+  ],
+  [
+   "NU 205 ECP",
+   25,
+   52,
+   15,
+   "NU",
+   28.6,
+   27,
+   16000,
+   "I"
+  ],
+  [
+   "NU 206 ECP",
+   30,
+   62,
+   16,
+   "NU",
+   44,
+   36.5,
+   14000,
+   "I"
+  ],
+  [
+   "NU 207 ECP",
+   35,
+   72,
+   17,
+   "NU",
+   56,
+   48,
+   12000,
+   "I"
+  ],
+  [
+   "NU 208 ECP",
+   40,
+   80,
+   18,
+   "NU",
+   62,
+   53,
+   11000,
+   "I"
+  ],
+  [
+   "NU 209 ECP",
+   45,
+   85,
+   19,
+   "NU",
+   69.5,
+   64,
+   9500,
+   "I"
+  ],
+  [
+   "NU 210 ECP",
+   50,
+   90,
+   20,
+   "NU",
+   73.5,
+   69.5,
+   9000,
+   "I"
+  ],
+  [
+   "NU 211 ECP",
+   55,
+   100,
+   21,
+   "NU",
+   96.5,
+   95,
+   8000,
+   "I"
+  ],
+  [
+   "NU 212 ECP",
+   60,
+   110,
+   22,
+   "NU",
+   108,
+   102,
+   7500,
+   "I"
+  ],
+  [
+   "30202",
+   15,
+   35,
+   11.75,
+   "TRB",
+   15.1,
+   12.5,
+   16000,
+   "I",
+   {
+    "e": 0.32,
+    "Y": 1.9
+   }
+  ],
+  [
+   "30203 J2/Q",
+   17,
+   40,
+   13.25,
+   "TRB",
+   22.4,
+   20,
+   15000,
+   "I",
+   {
+    "e": 0.35,
+    "Y": 1.7
+   }
+  ],
+  [
+   "30204 J2/Q",
+   20,
+   47,
+   15.25,
+   "TRB",
+   33,
+   28,
+   13000,
+   "I",
+   {
+    "e": 0.35,
+    "Y": 1.7
+   }
+  ],
+  [
+   "30205 J2/Q",
+   25,
+   52,
+   16.25,
+   "TRB",
+   30.8,
+   33.5,
+   13000,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "30206 J2/Q",
+   30,
+   62,
+   17.25,
+   "TRB",
+   49.5,
+   47.5,
+   9500,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "30207 J2/Q",
+   35,
+   72,
+   18.25,
+   "TRB",
+   58.3,
+   56,
+   8500,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "30208 J2/Q",
+   40,
+   80,
+   19.75,
+   "TRB",
+   70.4,
+   68,
+   7500,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "30209 J2/Q",
+   45,
+   85,
+   20.75,
+   "TRB",
+   76.5,
+   78,
+   7000,
+   "I",
+   {
+    "e": 0.4,
+    "Y": 1.5
+   }
+  ],
+  [
+   "30210 J2/Q",
+   50,
+   90,
+   21.75,
+   "TRB",
+   79.2,
+   81.5,
+   6300,
+   "I",
+   {
+    "e": 0.43,
+    "Y": 1.4
+   }
+  ],
+  [
+   "30211 J2/Q",
+   55,
+   100,
+   22.75,
+   "TRB",
+   96.8,
+   100,
+   6000,
+   "I",
+   {
+    "e": 0.4,
+    "Y": 1.5
+   }
+  ],
+  [
+   "30212 J2/Q",
+   60,
+   110,
+   23.75,
+   "TRB",
+   108,
+   112,
+   5300,
+   "I",
+   {
+    "e": 0.4,
+    "Y": 1.5
+   }
+  ],
+  [
+   "32206 J2/Q",
+   30,
+   62,
+   21.25,
+   "TRB",
+   64.4,
+   68,
+   9000,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "32207 J2/Q",
+   35,
+   72,
+   24.25,
+   "TRB",
+   84.2,
+   90,
+   8000,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "32208 J2/Q",
+   40,
+   80,
+   24.75,
+   "TRB",
+   91.5,
+   98,
+   7000,
+   "I",
+   {
+    "e": 0.37,
+    "Y": 1.6
+   }
+  ],
+  [
+   "32210 J2/Q",
+   50,
+   90,
+   24.75,
+   "TRB",
+   99,
+   114,
+   6000,
+   "I",
+   {
+    "e": 0.43,
+    "Y": 1.4
+   }
+  ],
+  [
+   "32212 J2/Q",
+   60,
+   110,
+   29.75,
+   "TRB",
+   157,
+   180,
+   5000,
+   "I",
+   {
+    "e": 0.4,
+    "Y": 1.5
+   }
+  ],
+  [
+   "HK 0306",
+   3,
+   6.5,
+   6,
+   "HK",
+   1.12,
+   0.8,
+   40000,
+   "I"
+  ],
+  [
+   "HK 0408",
+   4,
+   8,
+   8,
+   "HK",
+   1.76,
+   1.4,
+   36000,
+   "I"
+  ],
+  [
+   "HK 0509",
+   5,
+   9,
+   9,
+   "HK",
+   2.33,
+   2.03,
+   32000,
+   "I"
+  ],
+  [
+   "HK 0608",
+   6,
+   10,
+   8,
+   "HK",
+   2.29,
+   2.07,
+   30000,
+   "I"
+  ],
+  [
+   "HK 0709",
+   7,
+   11,
+   9,
+   "HK",
+   2.98,
+   2.98,
+   28000,
+   "I"
+  ],
+  [
+   "HK 0810",
+   8,
+   12,
+   10,
+   "HK",
+   3.69,
+   4.05,
+   26000,
+   "I"
+  ],
+  [
+   "HK 1010",
+   10,
+   14,
+   10,
+   "HK",
+   4.73,
+   5.85,
+   22000,
+   "I"
+  ],
+  [
+   "HK 1210",
+   12,
+   18,
+   10,
+   "HK",
+   6.16,
+   6.4,
+   19000,
+   "I"
+  ],
+  [
+   "HK 1412",
+   14,
+   20,
+   12,
+   "HK",
+   7.65,
+   8.8,
+   17000,
+   "I"
+  ],
+  [
+   "HK 1512",
+   15,
+   21,
+   12,
+   "HK",
+   8.25,
+   9.8,
+   16000,
+   "I"
+  ],
+  [
+   "HK 1612",
+   16,
+   22,
+   12,
+   "HK",
+   8.58,
+   10.6,
+   15000,
+   "I"
+  ],
+  [
+   "HK 2012",
+   20,
+   26,
+   12,
+   "HK",
+   9.8,
+   13.4,
+   13000,
+   "I"
+  ],
+  [
+   "HK 2512",
+   25,
+   32,
+   12,
+   "HK",
+   11.9,
+   16.6,
+   10000,
+   "I"
+  ],
+  [
+   "HK 3012",
+   30,
+   37,
+   12,
+   "HK",
+   13.2,
+   20,
+   8500,
+   "I"
+  ],
+  [
+   "HK 3512",
+   35,
+   42,
+   12,
+   "HK",
+   14.2,
+   22.8,
+   7500,
+   "I"
+  ],
+  [
+   "HK 4012",
+   40,
+   47,
+   12,
+   "HK",
+   15.4,
+   26,
+   6700,
+   "I"
+  ],
+  [
+   "51100",
+   10,
+   24,
+   9,
+   "TBB",
+   9.95,
+   14,
+   8000,
+   "I"
+  ],
+  [
+   "51101",
+   12,
+   26,
+   9,
+   "TBB",
+   10.4,
+   15.3,
+   7500,
+   "I"
+  ],
+  [
+   "51102",
+   15,
+   28,
+   9,
+   "TBB",
+   10.6,
+   16.6,
+   7000,
+   "I"
+  ],
+  [
+   "51103",
+   17,
+   30,
+   9,
+   "TBB",
+   11.4,
+   19.6,
+   6700,
+   "I"
+  ],
+  [
+   "51104",
+   20,
+   35,
+   10,
+   "TBB",
+   15.9,
+   25.5,
+   6000,
+   "I"
+  ],
+  [
+   "51105",
+   25,
+   42,
+   11,
+   "TBB",
+   18.2,
+   39,
+   9000,
+   "I"
+  ],
+  [
+   "51106",
+   30,
+   47,
+   11,
+   "TBB",
+   20.8,
+   38,
+   4800,
+   "I"
+  ],
+  [
+   "51107",
+   35,
+   52,
+   12,
+   "TBB",
+   22.1,
+   45,
+   4500,
+   "I"
+  ],
+  [
+   "51108",
+   40,
+   60,
+   13,
+   "TBB",
+   27.6,
+   55,
+   4000,
+   "I"
+  ],
+  [
+   "51109",
+   45,
+   65,
+   14,
+   "TBB",
+   28.6,
+   61,
+   3800,
+   "I"
+  ],
+  [
+   "51110",
+   50,
+   70,
+   14,
+   "TBB",
+   29.6,
+   67,
+   3600,
+   "I"
+  ],
+  [
+   "51111",
+   55,
+   78,
+   16,
+   "TBB",
+   39,
+   86.5,
+   3200,
+   "I"
+  ],
+  [
+   "51112",
+   60,
+   85,
+   17,
+   "TBB",
+   41.6,
+   96.5,
+   3000,
+   "I"
+  ]
+ ],
+ "BTYPE": {
+  "DGBB": {
+   "label": "Deep-groove ball bearing",
+   "p": 3,
+   "radial": true,
+   "axial": "light"
+  },
+  "ACBB": {
+   "label": "Angular-contact ball bearing 40° (pair in X arrangement)",
+   "p": 3,
+   "radial": true,
+   "axial": "high"
+  },
+  "NU": {
+   "label": "Cylindrical roller bearing NU (no axial load)",
+   "p": 3.3333333333333335,
+   "radial": true,
+   "axial": "none"
+  },
+  "TRB": {
+   "label": "Tapered roller bearing (pair in X arrangement)",
+   "p": 3.3333333333333335,
+   "radial": true,
+   "axial": "high"
+  },
+  "HK": {
+   "label": "Drawn-cup needle roller bearing (hardened shaft ≥ 58 HRC as raceway)",
+   "p": 3.3333333333333335,
+   "radial": true,
+   "axial": "none"
+  },
+  "TBB": {
+   "label": "Single-direction thrust ball bearing (axial only)",
+   "p": 3,
+   "radial": false,
+   "axial": "only"
+  }
+ },
+ "DIN471": [
+  [
+   3,
+   2.8,
+   0.5
+  ],
+  [
+   4,
+   3.8,
+   0.5
+  ],
+  [
+   5,
+   4.8,
+   0.7
+  ],
+  [
+   6,
+   5.7,
+   0.8
+  ],
+  [
+   7,
+   6.7,
+   0.9
+  ],
+  [
+   8,
+   7.6,
+   0.9
+  ],
+  [
+   9,
+   8.6,
+   1.1
+  ],
+  [
+   10,
+   9.6,
+   1.1
+  ],
+  [
+   12,
+   11.5,
+   1.1
+  ],
+  [
+   14,
+   13.4,
+   1.1
+  ],
+  [
+   15,
+   14.3,
+   1.1
+  ],
+  [
+   16,
+   15.2,
+   1.1
+  ],
+  [
+   17,
+   16.2,
+   1.1
+  ],
+  [
+   20,
+   19,
+   1.3
+  ],
+  [
+   22,
+   21,
+   1.3
+  ],
+  [
+   25,
+   23.9,
+   1.3
+  ],
+  [
+   28,
+   26.6,
+   1.6
+  ],
+  [
+   30,
+   28.6,
+   1.6
+  ],
+  [
+   35,
+   33,
+   1.6
+  ],
+  [
+   40,
+   37.5,
+   1.85
+  ],
+  [
+   45,
+   42.5,
+   1.85
+  ],
+  [
+   50,
+   47,
+   2.15
+  ],
+  [
+   55,
+   52,
+   2.15
+  ],
+  [
+   60,
+   57,
+   2.15
+  ]
+ ],
+ "SCREW": {
+  "M2.5": {
+   "clr": 2.9,
+   "ins": 3.6,
+   "head": 4.5,
+   "nutAF": 5,
+   "insL": 4
+  },
+  "M3": {
+   "clr": 3.4,
+   "ins": 4,
+   "head": 5.5,
+   "nutAF": 5.5,
+   "insL": 5.7
+  },
+  "M4": {
+   "clr": 4.5,
+   "ins": 5.6,
+   "head": 7,
+   "nutAF": 7,
+   "insL": 8.1
+  },
+  "M5": {
+   "clr": 5.5,
+   "ins": 6.4,
+   "head": 8.5,
+   "nutAF": 8,
+   "insL": 9.5
+  }
+ },
+ "NEMA": {
+  "nema17": {
+   "sq": 31,
+   "screw": "M3",
+   "pilot": 22,
+   "body": 42.3,
+   "shaft": 5,
+   "label": "NEMA 17"
+  },
+  "nema23": {
+   "sq": 47.14,
+   "screw": "M5",
+   "pilot": 38.1,
+   "body": 56.4,
+   "shaft": 6.35,
+   "label": "NEMA 23"
+  }
+ },
+ "MOTORS": {
+  "custom": {
+   "label": "Custom — enter torque & speed"
+  },
+  "nema17": {
+   "label": "NEMA 17 stepper · ≈0.40 N·m holding",
+   "T": 0.4,
+   "rpm": 300,
+   "steps": 200
+  },
+  "nema23": {
+   "label": "NEMA 23 stepper · ≈1.26 N·m holding",
+   "T": 1.26,
+   "rpm": 300,
+   "steps": 200
+  },
+  "byj": {
+   "label": "28BYJ-48 geared stepper · ≈0.034 N·m, ≈15 rpm",
+   "T": 0.034,
+   "rpm": 15,
+   "steps": 2048
+  },
+  "bldc": {
+   "label": "Generic BLDC · ≈0.15 N·m @ 3000 rpm",
+   "T": 0.15,
+   "rpm": 3000,
+   "steps": 200
+  }
+ },
+ "XY_COMP": {
+  "PLA": 0.1,
+  "PETG": 0.15,
+  "ABS": 0.2,
+  "ASA": 0.2,
+  "PC": 0.2,
+  "TPU": 0.2,
+  "ABSGF": 0.2,
+  "ASACF": 0.2,
+  "PCFR": 0.2,
+  "PLACF": 0.1,
+  "PETGCF": 0.15,
+  "PETCF": 0.15,
+  "PAHTCF": 0.25,
+  "PA6CF": 0.25,
+  "PA6GF": 0.25,
+  "PPACF": 0.2,
+  "PPSCF": 0.2
+ },
+ "L10H_DEFAULT": {
+  "intermittent": 2000,
+  "regular": 8000,
+  "continuous": 20000
+ },
+ "DGBB_EY": [
+  [
+   0.172,
+   0.19,
+   2.3
+  ],
+  [
+   0.345,
+   0.22,
+   1.99
+  ],
+  [
+   0.689,
+   0.26,
+   1.71
+  ],
+  [
+   1.03,
+   0.28,
+   1.55
+  ],
+  [
+   1.38,
+   0.3,
+   1.45
+  ],
+  [
+   2.07,
+   0.34,
+   1.31
+  ],
+  [
+   3.45,
+   0.38,
+   1.15
+  ],
+  [
+   5.17,
+   0.42,
+   1.04
+  ],
+  [
+   6.89,
+   0.44,
+   1
+  ]
+ ],
+ "MATDB": {
+  "PLA": {
+   "key": "PLA",
+   "label": "PLA Basic",
+   "flex": 76,
+   "E": 2.75,
+   "hdt": 57,
+   "tensile": 50,
+   "zf": 0.55,
+   "rho": 1.24,
+   "creep": "high",
+   "compressive": 60,
+   "shear": 28,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PETG": {
+   "key": "PETG",
+   "label": "PETG HF / Basic",
+   "flex": 64,
+   "E": 2.05,
+   "hdt": 69,
+   "tensile": 45,
+   "zf": 0.6,
+   "rho": 1.27,
+   "creep": "high",
+   "compressive": 54,
+   "shear": 25,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "ABS": {
+   "key": "ABS",
+   "label": "ABS",
+   "flex": 62,
+   "E": 1.88,
+   "hdt": 87,
+   "tensile": 38,
+   "zf": 0.5,
+   "rho": 1.04,
+   "creep": "med",
+   "compressive": 46,
+   "shear": 21,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "ABSGF": {
+   "key": "ABSGF",
+   "label": "ABS-GF",
+   "flex": 68,
+   "E": 2.86,
+   "hdt": 99,
+   "tensile": 45,
+   "zf": 0.42,
+   "rho": 1.08,
+   "creep": "med",
+   "compressive": 54,
+   "shear": 25,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "ASA": {
+   "key": "ASA",
+   "label": "ASA",
+   "flex": 65,
+   "E": 1.92,
+   "hdt": 100,
+   "tensile": 40,
+   "zf": 0.5,
+   "rho": 1.07,
+   "creep": "med",
+   "compressive": 48,
+   "shear": 22,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "ASACF": {
+   "key": "ASACF",
+   "label": "ASA-CF",
+   "flex": 72,
+   "E": 3.74,
+   "hdt": 110,
+   "tensile": 45,
+   "zf": 0.42,
+   "rho": 1.1,
+   "creep": "med",
+   "compressive": 54,
+   "shear": 25,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PC": {
+   "key": "PC",
+   "label": "PC",
+   "flex": 108,
+   "E": 2.31,
+   "hdt": 117,
+   "tensile": 60,
+   "zf": 0.55,
+   "rho": 1.2,
+   "creep": "med",
+   "compressive": 72,
+   "shear": 33,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PCFR": {
+   "key": "PCFR",
+   "label": "PC-FR",
+   "flex": 90,
+   "E": 1.89,
+   "hdt": 113,
+   "tensile": 55,
+   "zf": 0.5,
+   "rho": 1.2,
+   "creep": "med",
+   "compressive": 66,
+   "shear": 30,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PLACF": {
+   "key": "PLACF",
+   "label": "PLA-CF",
+   "flex": 89,
+   "E": 3.95,
+   "hdt": 55,
+   "tensile": 48,
+   "zf": 0.45,
+   "rho": 1.22,
+   "creep": "high",
+   "compressive": 58,
+   "shear": 26,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PETGCF": {
+   "key": "PETGCF",
+   "label": "PETG-CF",
+   "flex": 70,
+   "E": 2.91,
+   "hdt": 74,
+   "tensile": 50,
+   "zf": 0.45,
+   "rho": 1.29,
+   "creep": "high",
+   "compressive": 60,
+   "shear": 28,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PETCF": {
+   "key": "PETCF",
+   "label": "PET-CF",
+   "flex": 131,
+   "E": 5.32,
+   "hdt": 205,
+   "tensile": 70,
+   "zf": 0.45,
+   "rho": 1.29,
+   "creep": "low",
+   "compressive": 84,
+   "shear": 39,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PAHTCF": {
+   "key": "PAHTCF",
+   "label": "PAHT-CF",
+   "flex": 125,
+   "E": 4.23,
+   "hdt": 194,
+   "tensile": 75,
+   "zf": 0.45,
+   "rho": 1.2,
+   "creep": "low",
+   "compressive": 90,
+   "shear": 41,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PA6CF": {
+   "key": "PA6CF",
+   "label": "PA6-CF",
+   "flex": 151,
+   "E": 3.67,
+   "hdt": 186,
+   "tensile": 80,
+   "zf": 0.4,
+   "rho": 1.12,
+   "creep": "low",
+   "compressive": 96,
+   "shear": 44,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PA6GF": {
+   "key": "PA6GF",
+   "label": "PA6-GF",
+   "flex": 120,
+   "E": 9.86,
+   "hdt": 182,
+   "tensile": 70,
+   "zf": 0.45,
+   "rho": 1.23,
+   "creep": "low",
+   "compressive": 84,
+   "shear": 39,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PPACF": {
+   "key": "PPACF",
+   "label": "PPA-CF",
+   "flex": 208,
+   "E": 7.16,
+   "hdt": 227,
+   "tensile": 100,
+   "zf": 0.4,
+   "rho": 1.21,
+   "creep": "low",
+   "compressive": 120,
+   "shear": 55,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "PPSCF": {
+   "key": "PPSCF",
+   "label": "PPS-CF",
+   "flex": 142,
+   "E": null,
+   "hdt": 264,
+   "tensile": 70,
+   "zf": 0.4,
+   "rho": 1.3,
+   "creep": "low",
+   "compressive": 84,
+   "shear": 39,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  },
+  "TPU": {
+   "key": "TPU",
+   "label": "TPU 95A",
+   "flex": null,
+   "E": null,
+   "hdt": null,
+   "tensile": 26,
+   "zf": 0.7,
+   "rho": 1.22,
+   "creep": "high",
+   "compressive": 31,
+   "shear": 14,
+   "src": {
+    "flex": "B",
+    "E": "B",
+    "hdt": "B",
+    "tensile": "T",
+    "zf": "T",
+    "rho": "T",
+    "creep": "T",
+    "compressive": "E",
+    "shear": "E"
+   }
+  }
+ },
+ "CREEP_K": {
+  "high": {
+   "intermittent": 0.6,
+   "regular": 0.45,
+   "continuous": 0.35
+  },
+  "med": {
+   "intermittent": 0.7,
+   "regular": 0.55,
+   "continuous": 0.45
+  },
+  "low": {
+   "intermittent": 0.75,
+   "regular": 0.6,
+   "continuous": 0.5
+  }
+ },
+ "PRINT_MATERIALS": {
+  "PLA": {
+   "label": "PLA Basic",
+   "flex": 76,
+   "modulus": 2.75,
+   "hdt": 57,
+   "fam": "PLA",
+   "rho": 1.26,
+   "tNoz": "200–220",
+   "tBed": "55–65",
+   "encl": false,
+   "hard": false,
+   "dry": "50 °C · 8 h (if needed)",
+   "shrink": 0.3,
+   "wear": 2,
+   "fric": "medium (μ≈0.3–0.4 vs steel)",
+   "maxT": 45,
+   "pv": 0.03
+  },
+  "PETG": {
+   "label": "PETG HF / Basic",
+   "flex": 64,
+   "modulus": 2.05,
+   "hdt": 69,
+   "fam": "PETG",
+   "rho": 1.25,
+   "tNoz": "230–250",
+   "tBed": "70–80",
+   "encl": false,
+   "hard": false,
+   "dry": "65 °C · 8 h",
+   "shrink": 0.4,
+   "wear": 3,
+   "fric": "medium (μ≈0.3)",
+   "maxT": 55,
+   "pv": 0.05
+  },
+  "ABS": {
+   "label": "ABS",
+   "flex": 62,
+   "modulus": 1.88,
+   "hdt": 87,
+   "fam": "ABS",
+   "rho": 1.05,
+   "tNoz": "240–260",
+   "tBed": "90–100",
+   "encl": true,
+   "hard": false,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.6,
+   "wear": 3,
+   "fric": "medium",
+   "maxT": 75,
+   "pv": 0.05
+  },
+  "ABSGF": {
+   "label": "ABS-GF",
+   "flex": 68,
+   "modulus": 2.86,
+   "hdt": 99,
+   "fam": "ABS",
+   "rho": 1.08,
+   "tNoz": "250–270",
+   "tBed": "90–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.3,
+   "wear": 3,
+   "fric": "medium–high",
+   "maxT": 85,
+   "pv": 0.05
+  },
+  "ASA": {
+   "label": "ASA",
+   "flex": 65,
+   "modulus": 1.92,
+   "hdt": 100,
+   "fam": "ABS",
+   "rho": 1.05,
+   "tNoz": "250–270",
+   "tBed": "90–100",
+   "encl": true,
+   "hard": false,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.5,
+   "wear": 3,
+   "fric": "medium",
+   "maxT": 85,
+   "pv": 0.05
+  },
+  "ASACF": {
+   "label": "ASA-CF",
+   "flex": 72,
+   "modulus": 3.74,
+   "hdt": 110,
+   "fam": "ABS",
+   "rho": 1.1,
+   "tNoz": "250–270",
+   "tBed": "90–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.3,
+   "wear": 3,
+   "fric": "medium–high",
+   "maxT": 95,
+   "pv": 0.05
+  },
+  "PC": {
+   "label": "PC",
+   "flex": 108,
+   "modulus": 2.31,
+   "hdt": 117,
+   "fam": "PC",
+   "rho": 1.2,
+   "tNoz": "260–280",
+   "tBed": "100–110",
+   "encl": true,
+   "hard": false,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.6,
+   "wear": 3,
+   "fric": "medium",
+   "maxT": 100,
+   "pv": 0.06
+  },
+  "PCFR": {
+   "label": "PC-FR",
+   "flex": 90,
+   "modulus": 1.89,
+   "hdt": 113,
+   "fam": "PC",
+   "rho": 1.19,
+   "tNoz": "260–280",
+   "tBed": "100–110",
+   "encl": true,
+   "hard": false,
+   "dry": "80 °C · 8 h",
+   "shrink": 0.6,
+   "wear": 3,
+   "fric": "medium",
+   "maxT": 95,
+   "pv": 0.06
+  },
+  "PLACF": {
+   "label": "PLA-CF",
+   "flex": 89,
+   "modulus": 3.95,
+   "hdt": 55,
+   "fam": "PLA",
+   "rho": 1.22,
+   "tNoz": "210–230",
+   "tBed": "55–65",
+   "encl": false,
+   "hard": true,
+   "dry": "55 °C · 8 h",
+   "shrink": 0.2,
+   "wear": 2,
+   "fric": "medium–high",
+   "maxT": 45,
+   "pv": 0.03
+  },
+  "PETGCF": {
+   "label": "PETG-CF",
+   "flex": 70,
+   "modulus": 2.91,
+   "hdt": 74,
+   "fam": "PETG",
+   "rho": 1.25,
+   "tNoz": "240–260",
+   "tBed": "70–80",
+   "encl": false,
+   "hard": true,
+   "dry": "65 °C · 8 h",
+   "shrink": 0.2,
+   "wear": 3,
+   "fric": "medium–high",
+   "maxT": 60,
+   "pv": 0.05
+  },
+  "PETCF": {
+   "label": "PET-CF",
+   "flex": 131,
+   "modulus": 5.32,
+   "hdt": 205,
+   "fam": "PET",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.29,
+   "tNoz": "270–290",
+   "tBed": "80–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 10 h",
+   "shrink": 0.2,
+   "wear": 4,
+   "fric": "low–medium",
+   "maxT": 170,
+   "pv": 0.1
+  },
+  "PAHTCF": {
+   "label": "PAHT-CF",
+   "flex": 125,
+   "modulus": 4.23,
+   "hdt": 194,
+   "fam": "PA",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.06,
+   "tNoz": "280–300",
+   "tBed": "80–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 12 h (keep dry)",
+   "shrink": 0.3,
+   "wear": 5,
+   "fric": "low (μ≈0.2)",
+   "maxT": 160,
+   "pv": 0.12
+  },
+  "PA6CF": {
+   "label": "PA6-CF",
+   "flex": 151,
+   "modulus": 3.67,
+   "hdt": 186,
+   "fam": "PA",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.17,
+   "tNoz": "270–290",
+   "tBed": "80–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 12 h (keep dry)",
+   "shrink": 0.3,
+   "wear": 5,
+   "fric": "low (μ≈0.2)",
+   "maxT": 150,
+   "pv": 0.12
+  },
+  "PA6GF": {
+   "label": "PA6-GF",
+   "flex": 120,
+   "modulus": 9.86,
+   "hdt": 182,
+   "fam": "PA",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.31,
+   "tNoz": "270–290",
+   "tBed": "80–100",
+   "encl": true,
+   "hard": true,
+   "dry": "80 °C · 12 h (keep dry)",
+   "shrink": 0.3,
+   "wear": 4,
+   "fric": "low–medium",
+   "maxT": 150,
+   "pv": 0.1
+  },
+  "PPACF": {
+   "label": "PPA-CF",
+   "flex": 208,
+   "modulus": 7.16,
+   "hdt": 227,
+   "fam": "PA",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.19,
+   "tNoz": "290–320",
+   "tBed": "100–120",
+   "encl": true,
+   "hard": true,
+   "dry": "100 °C · 12 h",
+   "shrink": 0.2,
+   "wear": 5,
+   "fric": "low",
+   "maxT": 200,
+   "pv": 0.15
+  },
+  "PPSCF": {
+   "label": "PPS-CF",
+   "flex": 142,
+   "modulus": null,
+   "hdt": 264,
+   "fam": "PA",
+   "maxTnote": "after annealing per TDS",
+   "rho": 1.26,
+   "tNoz": "310–340",
+   "tBed": "100–120",
+   "encl": true,
+   "hard": true,
+   "dry": "100 °C · 8 h",
+   "shrink": 0.2,
+   "wear": 4,
+   "fric": "low",
+   "maxT": 230,
+   "pv": 0.15
+  },
+  "TPU": {
+   "label": "TPU 95A",
+   "flex": null,
+   "modulus": null,
+   "hdt": null,
+   "fam": "TPU",
+   "rho": 1.22,
+   "tNoz": "220–240",
+   "tBed": "35–45",
+   "encl": false,
+   "hard": false,
+   "dry": "70 °C · 8 h",
+   "shrink": 0.6,
+   "wear": 4,
+   "fric": "high (grippy)",
+   "maxT": 55,
+   "pv": 0.02
+  }
+ },
+ "MAT_TYP": {
+  "PLA": [
+   50,
+   0.55,
+   1.24,
+   "high"
+  ],
+  "PETG": [
+   45,
+   0.6,
+   1.27,
+   "high"
+  ],
+  "ABS": [
+   38,
+   0.5,
+   1.04,
+   "med"
+  ],
+  "ABSGF": [
+   45,
+   0.42,
+   1.08,
+   "med"
+  ],
+  "ASA": [
+   40,
+   0.5,
+   1.07,
+   "med"
+  ],
+  "ASACF": [
+   45,
+   0.42,
+   1.1,
+   "med"
+  ],
+  "PC": [
+   60,
+   0.55,
+   1.2,
+   "med"
+  ],
+  "PCFR": [
+   55,
+   0.5,
+   1.2,
+   "med"
+  ],
+  "PLACF": [
+   48,
+   0.45,
+   1.22,
+   "high"
+  ],
+  "PETGCF": [
+   50,
+   0.45,
+   1.29,
+   "high"
+  ],
+  "PETCF": [
+   70,
+   0.45,
+   1.29,
+   "low"
+  ],
+  "PAHTCF": [
+   75,
+   0.45,
+   1.2,
+   "low"
+  ],
+  "PA6CF": [
+   80,
+   0.4,
+   1.12,
+   "low"
+  ],
+  "PA6GF": [
+   70,
+   0.45,
+   1.23,
+   "low"
+  ],
+  "PPACF": [
+   100,
+   0.4,
+   1.21,
+   "low"
+  ],
+  "PPSCF": [
+   70,
+   0.4,
+   1.3,
+   "low"
+  ],
+  "TPU": [
+   26,
+   0.7,
+   1.22,
+   "high"
+  ]
+ },
+ "BEARING_SRC": {
+  "V6205": "SKF product data sheet 6205 — C 14.8 kN, C0 7.8 kN, ref. 28 000, limit 18 000 r/min — https://cdn.skfmediahub.skf.com/api/public/094f3ab4599ba988/pdf_preview_medium/094f3ab4599ba988_pdf_preview_medium.pdf",
+  "H62": "SKF Bearing Handbook for Electric Motors, 140-430 (Nov 2020) — limiting speeds 62xx/63xx open bearings — https://cdn.skfmediahub.skf.com/api/public/0901d19680056c36/pdf_preview_medium/140-430_Bearing_EM_Handbook_Nov_2020_pdf_preview_medium.pdf",
+  "DIMS": "Boundary dimensions per ISO 15 / 355 / 104 / 3245; 7205 BEP (25×52×15) and 30205 J2/Q (25×52×16.25) also confirmed on SKF e-marketplace (emarketplace.in.skf.com)"
+ },
+ "THRUST": {
+  "51100": [
+   10,
+   24,
+   9,
+   10000,
+   14000
+  ],
+  "51101": [
+   12,
+   26,
+   9,
+   10400,
+   15300
+  ],
+  "51102": [
+   15,
+   28,
+   9,
+   10600,
+   16600
+  ],
+  "51103": [
+   17,
+   30,
+   9,
+   11400,
+   19600
+  ],
+  "51104": [
+   20,
+   35,
+   10,
+   15900,
+   25000
+  ],
+  "51105": [
+   25,
+   42,
+   11,
+   18200,
+   39000
+  ],
+  "51200": [
+   10,
+   26,
+   11,
+   12700,
+   17000
+  ],
+  "51201": [
+   12,
+   28,
+   11,
+   13300,
+   19000
+  ],
+  "51202": [
+   15,
+   32,
+   12,
+   16600,
+   25000
+  ],
+  "51203": [
+   17,
+   35,
+   12,
+   17200,
+   27000
+  ],
+  "51204": [
+   20,
+   40,
+   14,
+   22500,
+   37500
+  ]
+ },
+ "BELTS": {
+  "GT2": {
+   "label": "GT2 (2GT) · 2 mm",
+   "p": 2,
+   "u": 0.254,
+   "tw": 10,
+   "zmin": 12,
+   "mass": 1.3
+  },
+  "GT3": {
+   "label": "GT3 (3GT) · 3 mm",
+   "p": 3,
+   "u": 0.381,
+   "tw": 15,
+   "zmin": 16,
+   "mass": 2
+  },
+  "HTD3M": {
+   "label": "HTD 3M · 3 mm",
+   "p": 3,
+   "u": 0.381,
+   "tw": 13,
+   "zmin": 10,
+   "mass": 2.4
+  },
+  "HTD5M": {
+   "label": "HTD 5M · 5 mm",
+   "p": 5,
+   "u": 0.5715,
+   "tw": 25,
+   "zmin": 14,
+   "mass": 3.8
+  },
+  "T5": {
+   "label": "T5 · 5 mm (trapezoidal)",
+   "p": 5,
+   "u": 0.5,
+   "tw": 20,
+   "zmin": 10,
+   "mass": 2.6
+  }
+ },
+ "ORIENT_DB": {
+  "disc": {
+   "name": "Disc-type rotor (gear, pulley, sprocket, cam, wheel, drum)",
+   "o": {
+    "XY": [
+     "Flat on bed, axis ∥ Z",
+     1,
+     0,
+     "good",
+     "Teeth/lobes are loaded within layers; bore prints round; no support."
+    ],
+    "EDGE": [
+     "Standing on edge, axis ∥ X",
+     0.42,
+     2,
+     "poor",
+     "Teeth near top/bottom are loaded across layers; bore prints oval/drooped; needs support."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     2,
+     "fair",
+     "Mixed layer loading; support under the low side; rarely useful."
+    ],
+    "Z": [
+     "Upright (same as on edge for a disc)",
+     0.42,
+     2,
+     "poor",
+     "Equivalent to on-edge for a thin disc."
+    ]
+   }
+  },
+  "rack": {
+   "name": "Rack / toothed bar",
+   "o": {
+    "XY": [
+     "On its side — tooth profile in XY, face width along Z",
+     1,
+     0,
+     "n/a",
+     "Best: tooth roots bend within layers; flanks are true extrusion of the profile."
+    ],
+    "EDGE": [
+     "Teeth pointing up (+Z)",
+     0.42,
+     0,
+     "n/a",
+     "Teeth bend across layer lines (weak); smooth top flanks only via fine layers."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     1,
+     "n/a",
+     "Compromise; staircase flanks."
+    ],
+    "Z": [
+     "Standing on end (length along Z)",
+     0.42,
+     0,
+     "n/a",
+     "Tall slender print; tooth load across layers; wobble risk."
+    ]
+   }
+  },
+  "nut": {
+   "name": "Threaded nut / bushing with axial load",
+   "o": {
+    "XY": [
+     "Axis ∥ Z (threads horizontal)",
+     0.8,
+     0,
+     "good",
+     "Thread form and bore print round; axial load compresses flanks over many layers."
+    ],
+    "EDGE": [
+     "Axis horizontal",
+     0.6,
+     2,
+     "poor",
+     "Thread and bore print oval; support inside the thread is hard to remove."
+    ],
+    "D45": [
+     "Axis tilted 45°",
+     0.6,
+     1,
+     "fair",
+     "Thread overhang partly self-supporting; still oval."
+    ],
+    "Z": [
+     "Axis ∥ Z, flange down",
+     0.8,
+     0,
+     "good",
+     "As flat: preferred."
+    ]
+   }
+  },
+  "link": {
+   "name": "Flat link / lever with pin holes",
+   "o": {
+    "XY": [
+     "Flat on bed",
+     1,
+     0,
+     "good",
+     "Tension and in-plane bending within layers; pin holes round."
+    ],
+    "EDGE": [
+     "On edge (holes horizontal)",
+     0.8,
+     1,
+     "poor",
+     "In-plane load still along layers but holes print oval."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     2,
+     "fair",
+     "No advantage."
+    ],
+    "Z": [
+     "Length along Z",
+     0.42,
+     0,
+     "fair",
+     "Tension across layers — weakest; avoid."
+    ]
+   }
+  },
+  "hub": {
+   "name": "Coupling hub / clamp collar (torsion)",
+   "o": {
+    "XY": [
+     "Axis ∥ Z",
+     0.85,
+     0,
+     "good",
+     "Bore round; torsional shear acts in the layer plane; clamp screw hole horizontal → use teardrop/bridge."
+    ],
+    "EDGE": [
+     "Axis horizontal",
+     0.6,
+     2,
+     "poor",
+     "Bore oval; clamp slot prints well but hub weak in hoop across layers."
+    ],
+    "D45": [
+     "Axis 45°",
+     0.6,
+     1,
+     "fair",
+     "Compromise."
+    ],
+    "Z": [
+     "Axis ∥ Z, flange down",
+     0.85,
+     0,
+     "good",
+     "As flat: preferred."
+    ]
+   }
+  },
+  "block": {
+   "name": "Housing / bracket / bearing block / carriage",
+   "o": {
+    "XY": [
+     "Largest face on bed",
+     0.9,
+     1,
+     "good",
+     "Bores perpendicular to bed are round; bolt faces flat."
+    ],
+    "EDGE": [
+     "On side",
+     0.8,
+     1,
+     "fair",
+     "Horizontal bores need teardrop shape or reaming."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     2,
+     "fair",
+     "Usually worse."
+    ],
+    "Z": [
+     "Tall / upright",
+     0.6,
+     0,
+     "fair",
+     "Layer splitting risk under bending."
+    ]
+   }
+  },
+  "shaft": {
+   "name": "Pin / shaft / axle (bending)",
+   "o": {
+    "XY": [
+     "Lying, axis ∥ X",
+     1,
+     1,
+     "poor",
+     "Bending along layers (strong) but cross-section prints slightly out of round."
+    ],
+    "EDGE": [
+     "Lying on a D-flat",
+     1,
+     0,
+     "fair",
+     "Strong and no support; flat can act as drive flat."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     1,
+     "fair",
+     "No advantage."
+    ],
+    "Z": [
+     "Axis vertical",
+     0.42,
+     0,
+     "good",
+     "Round, but bending across layers — breaks at layer lines."
+    ]
+   }
+  },
+  "flex": {
+   "name": "Thin flexure / shell / spider",
+   "o": {
+    "XY": [
+     "Flat",
+     1,
+     0,
+     "good",
+     "Flexure bends within layers."
+    ],
+    "EDGE": [
+     "On edge",
+     0.8,
+     0,
+     "fair",
+     "Acceptable for spider legs."
+    ],
+    "D45": [
+     "Tilted 45°",
+     0.72,
+     1,
+     "fair",
+     "No advantage."
+    ],
+    "Z": [
+     "Upright shell",
+     0.42,
+     0,
+     "good",
+     "Axial bending across layers — fatigue critical."
+    ]
+   }
+  }
+ },
+ "C_INDICATIVE_FACTOR": 0.9
+}

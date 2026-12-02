@@ -1,0 +1,136 @@
+<#
+.SYNOPSIS
+  Build, self-test and publish a release of Mechanical Transmission Designer.
+
+.DESCRIPTION
+  1. checks the page scripts (node --check of every <script> block)
+  2. builds the CAD kernel if a kernel script changed (kernel\build_kernel.ps1, with parity test)
+  3. publishes the app (self-contained, single file) with the given version
+  4. SELF-TEST, in a throw-away data folder (never the user's own data):
+       - health check: data migration, page load in WebView2, kernel answers
+       - full agent run (MTD_AGENT=1): all mechanisms, every STEP export, re-import check
+     Any failure stops here: nothing is tagged or published.
+  5. builds the installer (Inno Setup) and SHA256SUMS.txt
+  6. tags vX.Y.Z, pushes, and creates the GitHub release as the latest STABLE release
+     (the app's auto-update only ever installs these). -Prerelease publishes a pre-release
+     instead, which the auto-update ignores.
+
+.EXAMPLE
+  .\scripts\release.ps1 -Version 1.0.1 -Notes "Fixes the bevel back face."
+  .\scripts\release.ps1 -Version 1.0.1 -NoPublish        # build + test only
+#>
+param(
+    [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version,
+    [string]$Notes = '',
+    [switch]$NoPublish,
+    [switch]$Prerelease,
+    [switch]$SkipAgent,        # only with -NoPublish: quick local build
+    [switch]$AllowDirty
+)
+$ErrorActionPreference = 'Continue'   # native tools print to stderr; every step checks its exit code
+$root = Split-Path $PSScriptRoot -Parent
+Set-Location $root
+function Fail($m) { Write-Host "RELEASE STOPPED: $m" -ForegroundColor Red; exit 1 }
+function Step($m) { Write-Host "`n== $m" -ForegroundColor Cyan }
+if ($SkipAgent -and -not $NoPublish) { Fail '-SkipAgent is only allowed with -NoPublish (a published release must pass the full self-test)' }
+
+# ---- tools
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'User') + ';' + [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + $env:Path
+$dotnet = @("$env:USERPROFILE\.dotnet\dotnet.exe", (Get-Command dotnet -ErrorAction SilentlyContinue).Source) | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+$iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+$node = @((Get-Command node -ErrorAction SilentlyContinue).Source, "$root\..\mtd-patch\node-v20.18.1-win-x64\node.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+if (-not $dotnet) { Fail '.NET 8 SDK not found' }
+if (-not $iscc) { Fail 'Inno Setup 6 (ISCC.exe) not found: winget install JRSoftware.InnoSetup' }
+if (-not $NoPublish -and -not (Get-Command gh -ErrorAction SilentlyContinue)) { Fail 'GitHub CLI not found: winget install GitHub.cli' }
+
+$tag = "v$Version"
+if (-not $NoPublish) {
+    if (-not $AllowDirty -and (git status --porcelain)) { Fail 'uncommitted changes; commit first' }
+    if (git tag -l $tag) { Fail "tag $tag already exists" }
+}
+
+$build = Join-Path $root 'build'
+$stage = Join-Path $build 'stage'
+$out = Join-Path $build 'installer'
+$testData = Join-Path $build 'testdata'
+Remove-Item -Recurse -Force $stage, $out, $testData -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force $stage, $out, $testData | Out-Null
+
+# ---- 1. page scripts
+Step 'page scripts'
+if ($node) {
+    & $node page\check_blocks.js page\app.html
+    if ($LASTEXITCODE -ne 0) { Fail 'a <script> block in page\app.html has a syntax error' }
+} else { Write-Host 'node not found: page script check skipped' -ForegroundColor Yellow }
+
+# ---- 2. kernel
+Step 'CAD kernel'
+& "$root\kernel\build_kernel.ps1"
+if ($LASTEXITCODE -ne 0) { Fail 'kernel build or parity test failed' }
+
+# ---- 3. app
+Step "app $Version"
+& $dotnet publish app\HtmlAppHost.csproj -c Release -r win-x64 --self-contained true `
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+    -p:DebugType=none -p:GenerateDocumentationFile=false -p:Version=$Version -o $stage
+if ($LASTEXITCODE -ne 0) { Fail 'dotnet publish failed' }
+Get-ChildItem $stage -Exclude 'MechanicalTransmissionDesigner.exe' | Remove-Item -Recurse -Force
+Copy-Item -Recurse "$root\kernel\out\mtd-kernel" "$stage\kernel"
+Remove-Item "$stage\kernel\kernel-src.sha256" -ErrorAction SilentlyContinue
+$exe = Join-Path $stage 'MechanicalTransmissionDesigner.exe'
+
+# ---- 4. self-test (isolated data folder)
+function Run-App([string]$arguments, [hashtable]$envs, [int]$minutes) {
+    $psi = New-Object System.Diagnostics.ProcessStartInfo $exe
+    if ($arguments) { $psi.Arguments = $arguments }
+    $psi.UseShellExecute = $false
+    $psi.EnvironmentVariables['MTD_DATA_DIR'] = $testData
+    $psi.EnvironmentVariables['MTD_NO_UPDATE'] = '1'
+    foreach ($k in $envs.Keys) { $psi.EnvironmentVariables[$k] = $envs[$k] }
+    $p = [System.Diagnostics.Process]::Start($psi)
+    if (-not $p.WaitForExit($minutes * 60000)) { $p.Kill(); return -1 }
+    return $p.ExitCode
+}
+Step 'self-test: health check'
+$code = Run-App '--health-check' @{} 5
+Get-Content "$testData\health.txt" -ErrorAction SilentlyContinue
+if ($code -ne 0) { Fail "health check failed (exit $code)" }
+
+if (-not $SkipAgent) {
+    Step 'self-test: agent (all mechanisms, every export; takes 10-30 min)'
+    $code = Run-App '' @{ MTD_AGENT = '1' } 60
+    $report = "$testData\agent-report.txt"
+    if (-not (Test-Path $report)) { Fail "agent wrote no report (exit $code)" }
+    $result = Select-String -Path $report -Pattern '^RESULT: (\d+) passed, (\d+) failed' | Select-Object -Last 1
+    Select-String -Path $report -Pattern '^\[FAIL\]' | ForEach-Object { Write-Host $_.Line -ForegroundColor Red }
+    if (-not $result) { Fail 'agent report has no RESULT line' }
+    Write-Host $result.Line
+    if ([int]$result.Matches[0].Groups[2].Value -ne 0) { Fail "self-test failed: $($result.Line) (see $report)" }
+    Copy-Item $report "$out\agent-report-$Version.txt"
+}
+
+# ---- 5. installer + checksums
+Step 'installer'
+& $iscc /Q "/DAppVersion=$Version" "/DStage=$stage" "/DOut=$out" installer\MechanicalTransmissionDesigner.iss
+if ($LASTEXITCODE -ne 0) { Fail 'Inno Setup failed' }
+$setup = Get-Item "$out\MechanicalTransmissionDesigner-Setup.exe"
+$hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
+Set-Content -Encoding ascii "$out\SHA256SUMS.txt" "$hash  $($setup.Name)"
+Write-Host ("{0} {1:N0} MB  sha256 {2}" -f $setup.Name, ($setup.Length / 1MB), $hash)
+
+if ($NoPublish) { Write-Host "`nBuilt and tested; not published. Output: $out" -ForegroundColor Green; exit 0 }
+
+# ---- 6. tag + GitHub release
+Step "publish $tag"
+git tag -a $tag -m "Mechanical Transmission Designer $Version"
+git push origin HEAD
+git push origin $tag
+if ($LASTEXITCODE -ne 0) { Fail 'git push failed' }
+$notesFile = Join-Path $build 'notes.md'
+$body = if ($Notes) { $Notes } else { "Mechanical Transmission Designer $Version" }
+$body += "`n`n**Download:** https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe (always the newest version)`n`nSelf-test: $(if ($result) { $result.Line } else { 'health check passed' })"
+Set-Content -Encoding utf8 $notesFile $body
+$flags = if ($Prerelease) { @('--prerelease') } else { @('--latest') }
+gh release create $tag $setup.FullName "$out\SHA256SUMS.txt" --title "Mechanical Transmission Designer $Version" --notes-file $notesFile @flags
+if ($LASTEXITCODE -ne 0) { Fail 'gh release create failed (the tag is pushed; rerun: gh release create ...)' }
+Write-Host "`nReleased $tag" -ForegroundColor Green
