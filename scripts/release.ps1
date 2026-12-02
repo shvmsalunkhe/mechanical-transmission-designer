@@ -147,5 +147,6 @@ Retry { gh release create $tag --draft --verify-tag --title "Mechanical Transmis
 Retry { gh release upload $tag $setup.FullName "$out\SHA256SUMS.txt" --clobber } 'upload'
 $remote = (gh release view $tag --json assets | ConvertFrom-Json).assets | Where-Object name -eq $setup.Name
 if ($remote.digest -ne "sha256:$hash") { Fail "uploaded installer digest $($remote.digest) does not match $hash (release left as draft)" }
-Retry { gh release edit $tag --draft=false @flags } 'publish release'
+$stableFlag = if ($Prerelease) { '--prerelease' } else { '--latest' }
+Retry { gh release edit $tag '--draft=false' $stableFlag } 'publish release'
 Write-Host "`nReleased $tag" -ForegroundColor Green
