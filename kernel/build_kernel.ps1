@@ -12,7 +12,6 @@ param([string]$Python = $env:MTD_PY, [switch]$Force)
 $ErrorActionPreference = 'Continue'   # native tools write progress to stderr; failures are checked by exit code
 Set-Location $PSScriptRoot; [Environment]::CurrentDirectory = $PSScriptRoot   # native tools use the process directory
 if (-not $Python) { $Python = Join-Path $env:USERPROFILE '.abacusai-bot\shell-python\Scripts\python.exe' }
-if (-not (Test-Path $Python)) { throw "CadQuery Python not found ($Python). Pass -Python or set MTD_PY." }
 
 $src = Get-ChildItem *.py, mtd-kernel.spec | Where-Object Name -notlike 'test_*' | Sort-Object Name
 $hash = ($src | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash + '  ' + $_.Name }) -join "`n"
@@ -22,6 +21,7 @@ if (-not $Force -and (Test-Path $stamp) -and (Get-Content $stamp -Raw).Trim() -e
     Write-Host "kernel up to date ($hash)"; exit 0
 }
 
+if (-not (Test-Path $Python)) { throw "CadQuery Python not found ($Python). Pass -Python or set MTD_PY." }
 Write-Host "building kernel with $Python ..."
 cmd /c "`"$Python`" -m PyInstaller --noconfirm --clean --distpath out --workpath build mtd-kernel.spec > build.log 2>&1"
 if ($LASTEXITCODE -ne 0) { Get-Content build.log -Tail 30; throw 'PyInstaller failed (kernel\build.log)' }

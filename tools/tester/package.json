@@ -1,0 +1,6 @@
+{
+  "name": "mtd-tester",
+  "private": true,
+  "description": "Local robot tester for the designer page. No AI, no tokens, no internet once installed.",
+  "dependencies": { "playwright-core": "^1.49.0" }
+}

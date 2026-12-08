@@ -73,8 +73,17 @@ if ($kcode -ne 0) { Fail 'kernel build or parity test failed' }
 # ---- 2b. legal: third-party notices match what the kernel bundles, EULA has a version
 Step 'license files'
 $py = if ($env:MTD_PY) { $env:MTD_PY } else { Join-Path $env:USERPROFILE '.abacusai-bot\shell-python\Scripts\python.exe' }
-& $py scripts\gen_notices.py --check
-if ($LASTEXITCODE -ne 0) { Fail 'THIRD-PARTY-NOTICES.txt is out of date or misses a bundled package: run python scripts\gen_notices.py, review, commit' }
+if (Test-Path $py) {
+    & $py scripts\gen_notices.py --check
+    if ($LASTEXITCODE -ne 0) { Fail 'THIRD-PARTY-NOTICES.txt is out of date or misses a bundled package: run python scripts\gen_notices.py, review, commit' }
+} else {
+    # No CadQuery Python on this PC. The notices can only change with the bundled kernel or the license
+    # inputs, so accept them if none of those changed since the last release.
+    $last = git describe --tags --abbrev=0
+    git diff --quiet $last -- kernel/*.py kernel/mtd-kernel.spec scripts/gen_notices.py legal THIRD-PARTY-NOTICES.txt
+    if ($LASTEXITCODE -ne 0) { Fail "kernel or license files changed since $last; set MTD_PY to a Python with cadquery to rebuild and check them" }
+    Write-Host "CadQuery Python not found: kernel and notices unchanged since $last, reusing them" -ForegroundColor Yellow
+}
 $eulaVersion = (Select-String -Path legal\EULA.txt -Pattern '^EULA version:\s*(\d+)' | Select-Object -First 1).Matches[0].Groups[1].Value
 if (-not $eulaVersion) { Fail 'legal\EULA.txt has no "EULA version: N" line' }
 Write-Host "EULA version $eulaVersion"

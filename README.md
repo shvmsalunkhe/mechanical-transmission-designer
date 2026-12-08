@@ -68,6 +68,12 @@ the GitHub CLI and a Python with `cadquery` + `pyinstaller`:
 .\scripts\release.ps1 -Version 1.0.1 -Notes "What changed"   # build, test, tag, publish
 ```
 
+## Robot tester
+
+`tools	esterun-tester.ps1` uses the designer like a person would (types into the fields, clicks
+the buttons) for every mechanism with a ratio, checks rules that must always hold, and writes
+`tools	estereport.md`. It is an ordinary local program: no AI service and no cost.
+
 ## License
 
 Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved except as granted below.
