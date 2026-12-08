@@ -55,7 +55,9 @@ internal sealed class MainForm : Form
         _userDataFolder = ProfileFolder;
 
         BuildStatusStrip();
+        BuildUpdateBar();
         Controls.Add(_webView);
+        _webView.BringToFront();   // docked last, so it fills what the bars leave
 
         Load += async (_, _) => await InitialiseAsync();
         FormClosing += OnFormClosing;
@@ -85,6 +87,42 @@ internal sealed class MainForm : Form
         strip.Items.Add(spring);
         strip.Items.Add(_zoom);
         Controls.Add(strip);
+    }
+
+    private readonly Panel _updateBar = new()
+    {
+        Dock = DockStyle.Top, Height = 40, Visible = false, BackColor = Color.FromArgb(242, 140, 40),
+    };
+    private readonly Label _updateText = new()
+    {
+        Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(12, 0, 0, 0),
+        ForeColor = Color.FromArgb(18, 20, 24), Font = new Font("Segoe UI Semibold", 10f), AutoEllipsis = true,
+    };
+    private readonly ProgressBar _updateProgress = new() { Dock = DockStyle.Right, Width = 220 };
+    private readonly Button _updateButton = new()
+    {
+        Dock = DockStyle.Right, Width = 130, Text = "Install now", FlatStyle = FlatStyle.System,
+    };
+
+    private void BuildUpdateBar()
+    {
+        _updateButton.Click += (_, _) => { if (_readyUpdate != null) OfferInstall(_readyUpdate); };
+        _updateBar.Padding = new Padding(0, 6, 10, 6);
+        _updateBar.Controls.Add(_updateText);
+        _updateBar.Controls.Add(_updateProgress);
+        _updateBar.Controls.Add(_updateButton);
+        Controls.Add(_updateBar);
+    }
+
+    /// <summary>percent: 0-100 shows the progress bar; null hides it.</summary>
+    private void ShowUpdateBar(string text, int? percent = null, bool canInstall = false)
+    {
+        if (IsDisposed) return;
+        _updateText.Text = text;
+        _updateProgress.Visible = percent != null;
+        if (percent != null) _updateProgress.Value = Math.Clamp(percent.Value, 0, 100);
+        _updateButton.Visible = canInstall;
+        _updateBar.Visible = true;
     }
 
     private static Icon? LoadAppIcon()
@@ -997,16 +1035,23 @@ internal sealed class MainForm : Form
                     return;
                 }
                 Updater.Log($"check: {rel.Tag} available (running {AppPaths.CurrentVersionText})");
-                var progress = new Progress<string>(SetStatus);
-                _readyUpdate = await Updater.DownloadAsync(rel, progress, CancellationToken.None);
+                var downloading = true;   // late progress reports must not overwrite the outcome
+                void Downloading(int pct)
+                {
+                    if (downloading)
+                        ShowUpdateBar($"Downloading update {rel.Version}: {pct}%. Keep working; if you close the app, it continues next time.", pct);
+                }
+                Downloading(0);
+                _readyUpdate = await Updater.DownloadAsync(rel, new Progress<int>(Downloading), CancellationToken.None);
+                downloading = false;
                 if (_readyUpdate == null)
                 {
-                    SetStatus("Ready");
+                    ShowUpdateBar($"Update {rel.Version} did not finish downloading. It will try again the next time you open the app.");
                     if (manual) MessageBox.Show(this, "The update could not be downloaded or failed its checksum. Details: " + AppPaths.UpdateLog,
                         "Check for updates", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                SetStatus($"Version {rel.Version} is ready to install (Help → Check for updates).");
+                ShowUpdateBar($"Version {rel.Version} is ready to install.", canInstall: true);
             }
             OfferInstall(_readyUpdate);
         }

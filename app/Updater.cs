@@ -85,8 +85,9 @@ internal static class Updater
         }
     }
 
-    /// <summary>Download (or reuse an earlier download of) the installer and verify it.</summary>
-    public static async Task<Ready?> DownloadAsync(Release rel, IProgress<string>? progress, CancellationToken ct)
+    /// <summary>Download (or reuse an earlier download of) the installer and verify it.
+    /// An interrupted download is kept and continued next time. Progress is in percent.</summary>
+    public static async Task<Ready?> DownloadAsync(Release rel, IProgress<int>? progress, CancellationToken ct)
     {
         try
         {
@@ -100,22 +101,41 @@ internal static class Updater
             var path = Path.Combine(dir, rel.InstallerName);
             if (File.Exists(path) && Sha256(path) == expected) return new Ready(rel, path);
 
-            var part = path + ".part";
-            using (var resp = await http.GetAsync(rel.InstallerUrl, HttpCompletionOption.ResponseHeadersRead, ct))
+            // the checksum is part of the name, so a partial file of a replaced release is never continued
+            var part = $"{path}.{expected[..12]}.part";
+            foreach (var other in Directory.GetFiles(dir, "*.part"))
+                if (!other.Equals(part, StringComparison.OrdinalIgnoreCase)) File.Delete(other);
+
+            var have = File.Exists(part) ? new FileInfo(part).Length : 0;
+            if (have == 0 || rel.InstallerSize <= 0 || have < rel.InstallerSize)
             {
+                using var req = new HttpRequestMessage(HttpMethod.Get, rel.InstallerUrl);
+                if (have > 0) req.Headers.Range = new RangeHeaderValue(have, null);
+                using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
                 resp.EnsureSuccessStatusCode();
-                var total = resp.Content.Headers.ContentLength ?? rel.InstallerSize;
+                var resumed = have > 0 && resp.StatusCode == System.Net.HttpStatusCode.PartialContent
+                              && resp.Content.Headers.ContentRange?.From == have;
+                if (resp.StatusCode == System.Net.HttpStatusCode.PartialContent && !resumed)
+                {
+                    File.Delete(part);
+                    throw new IOException("the server sent the wrong part of the file");
+                }
+                if (resumed) Log($"{rel.Tag}: continuing the download at {have:N0} bytes");
+                long got = resumed ? have : 0;
+                var total = rel.InstallerSize > 0 ? rel.InstallerSize : got + (resp.Content.Headers.ContentLength ?? 0);
+
                 await using var src = await resp.Content.ReadAsStreamAsync(ct);
-                await using var dst = File.Create(part);
+                await using var dst = new FileStream(part, resumed ? FileMode.Append : FileMode.Create, FileAccess.Write);
                 var buf = new byte[1 << 20];
-                long got = 0; int n; var lastPct = -1;
+                int n; var lastPct = -1;
                 while ((n = await src.ReadAsync(buf, ct)) > 0)
                 {
                     await dst.WriteAsync(buf.AsMemory(0, n), ct);
                     got += n;
-                    var pct = total > 0 ? (int)(got * 100 / total) : -1;
-                    if (pct != lastPct && pct % 5 == 0) { lastPct = pct; progress?.Report($"Downloading update {rel.Version}… {pct}%"); }
+                    var pct = total > 0 ? (int)Math.Min(100, got * 100 / total) : 0;
+                    if (pct != lastPct) { lastPct = pct; progress?.Report(pct); }
                 }
+                if (total > 0 && got < total) throw new IOException($"connection closed at {got:N0} of {total:N0} bytes");
             }
             var actual = Sha256(part);
             if (actual != expected)
