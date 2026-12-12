@@ -9144,7 +9144,7 @@ Object.assign(Journey,{
   const ODk=k=>{const r=pl.find(x=>x.k===k);return r&&r.b?r.b[2]:0;},comp=this.fdmComp?this.fdmComp():.3;
   if(['spur','helical','bevel','worm'].includes(mech)){const clr=this.fieldNum('boreClearance')||0;ctx.m=this.fieldNum('m');ctx.beta=this.fieldNum('beta');ctx.boreHex=$('boreType')?.value==='hex';ctx.bore1=bb('1')+clr;ctx.bore2=bb('2')+clr;ctx.cdMin=(ODk('1')+ODk('2'))/2+comp+1.2;}
   else if(mech==='compound'){ctx.bore1=bb('1')+.2;ctx.bore2=bb('2')+.2;ctx.cdMin1=(ODk('1')+ODk('2'))/2+comp+1.2;ctx.cdMin2=ODk('2')+comp+1.2;}
-  else if(mech==='harmonic'){const bo=bb('2')||5;ctx.wall=this.fieldNum('wall')||.8;ctx.RinMin=Math.max(bo/2+1.2,4)+2*(1.7+1.2)+.5;if(this.isManual(mech,'hm'))ctx.fixed.hm=Number(this.ovr(mech).hm);}
+  else if(mech==='harmonic'){const bo=bb('2')||5;ctx.wall=this.fieldNum('wall')||.8;ctx.RinMin=Math.max(Math.max(bo/2+1.2,4)+2*(1.7+1.2)+.5,10+Math.max(3,bb('1')||6)/2+1.6);/* also room for two standard 6-series roller bearings (smallest: 623, Ø10) beside the input shaft */if(this.isManual(mech,'hm'))ctx.fixed.hm=Number(this.ovr(mech).hm);}
   else if(mech==='planetary'){ctx.m=this.fieldNum('planetM');ctx.Np=Math.max(1,Math.round(this.fieldNum('planetN')));ctx.bore1=bb('1')+.2;ctx.pinBore=this.planetPinBore?this.planetPinBore():0;}
   else if(mech==='timing'||mech==='chain'){ctx.cur.z1=this.fieldNum(mech+'-z1');const st=MODULES[mech]?.state,r=st?.r;const b1=bb('1');
    if(r&&b1>0){const p=mech==='timing'?r.B?.p:r.c?.p,dep=mech==='timing'?(r.B?.u||0)*2+p*.38:(r.c?.dr||p*.6);if(p>0)ctx.z1min=Math.ceil(Math.PI*(b1+.15+2*1.6+2*dep)/p);}if(r)ctx.pitch=mech==='timing'?r.B?.p:r.c?.p;}
