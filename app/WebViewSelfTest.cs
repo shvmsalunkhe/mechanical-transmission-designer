@@ -69,7 +69,7 @@ internal sealed class WebViewSelfTest : Form
                 {
                     await Task.Delay(3000);
                     lines.Add("page: " + await core.ExecuteScriptAsync(
-                        "JSON.stringify({step:typeof window.MTD_STEP,cadgear:typeof window.MTD_CADGEAR,host:!!(window.chrome&&window.chrome.webview)})"));
+                        "JSON.stringify({cadgear:typeof window.MTD_CADGEAR,host:!!(window.chrome&&window.chrome.webview)})"));
                     lines.Add("gear cards: " + await core.ExecuteScriptAsync(
                         "(()=>{const J=window.Journey;if(J&&J.go){J.go(3);}return JSON.stringify(window.MTD_CADGEAR?window.MTD_CADGEAR.debug():null);})()"));
                     await Task.Delay(4000);

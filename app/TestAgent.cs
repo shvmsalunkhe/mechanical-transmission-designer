@@ -112,16 +112,16 @@ internal sealed class TestAgent : Form
             for (var i = 0; i < 60; i++)
             {
                 await Task.Delay(500);
-                var ready = await Js("(typeof Journey!=='undefined'&&!!window.MTD_STEP)?'1':'0'");
+                var ready = await Js("(typeof Journey!=='undefined'&&!!window.MTD_CADKERNEL)?'1':'0'");
                 if (ready == "1") break;
             }
 
             // ---- 1. what the page sees -------------------------------------------
             Say("== page ==");
-            var state = await Js("JSON.stringify({step:typeof window.MTD_STEP,cad:typeof window.MTD_CADKERNEL," +
+            var state = await Js("JSON.stringify({cad:typeof window.MTD_CADKERNEL," +
                 "gear:typeof window.MTD_CADGEAR,journey:typeof Journey,P:typeof window.__mtdP})");
             Say("objects: " + state);
-            Check("page loaded with its modules", state.Contains("\"step\":\"object\"") && state.Contains("\"journey\":\"object\""), state);
+            Check("page loaded with its modules", state.Contains("\"journey\":\"object\""), state);
             Check("CAD kernel bridge present", state.Contains("\"cad\":\"object\""), state);
             Check("part factory exposed", state.Contains("\"P\":\"function\""), state);
 

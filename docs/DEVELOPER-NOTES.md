@@ -16,7 +16,7 @@ This folder is a complete, self-contained snapshot of the project as of
 | `dist/app.html` | The page on its own (same bytes the exe embeds). Opens in a browser for design work; STEP export needs the kernel. |
 | `HtmlAppHost/` | The WinForms + WebView2 host source (C#). `app.html` is an **embedded resource** — editing the page means copying it here and rebuilding. |
 | `HtmlAppHost/CAD-KERNEL.md` | How the page talks to the OpenCascade kernel. |
-| `mtd-patch/` | The page's own scripts, kept separately for editing: `app.html`, `cadkernel.js` (page ↔ kernel bridge), `cadgear.js`, `step-export.js`. |
+| `mtd-patch/` | The page's own scripts, kept separately for editing: `app.html`, `cadkernel.js` (page ↔ kernel bridge), `cadgear.js` (the old mesh-based `step-export.js` was removed: STEP now comes only from the CAD kernel). |
 | `cq/` | The CAD kernel (Python + CadQuery/OpenCascade): `step_service.py` (stdin/stdout JSON → STEP), `mtd_gear.py` (involute gears), `mtd_part.py` (any part from 2D profiles, helical sweeps, rings), plus tests and sample STEP files. |
 | `samples/` | STEP files produced by the current build, for reference. |
 

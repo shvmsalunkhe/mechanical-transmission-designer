@@ -76,7 +76,7 @@ internal sealed class HealthCheck : Form
         {
             await Task.Delay(1000);
             probe = await _w.CoreWebView2.ExecuteScriptAsync(
-                "JSON.stringify({cad:typeof window.MTD_CADGEAR,step:typeof window.MTD_STEP,title:document.title})");
+                "JSON.stringify({cad:typeof window.MTD_CADGEAR,title:document.title})");
             if (probe.Contains("\\\"cad\\\":\\\"object\\\"")) break;
         }
         if (!probe.Contains("\\\"cad\\\":\\\"object\\\"")) { _lines.Add("FAIL page scripts did not start: " + probe); return 5; }

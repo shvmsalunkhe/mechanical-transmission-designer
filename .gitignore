@@ -32,3 +32,6 @@ Thumbs.db
 *.pfx
 *.pem
 tools/tester/report.md
+tools/tester/report-human.md
+tools/tester/shots/
+tools/tester/baseline/

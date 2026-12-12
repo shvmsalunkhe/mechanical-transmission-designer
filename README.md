@@ -70,9 +70,13 @@ the GitHub CLI and a Python with `cadquery` + `pyinstaller`:
 
 ## Robot tester
 
-`tools	esterun-tester.ps1` uses the designer like a person would (types into the fields, clicks
+`tools/tester/run-tester.ps1` uses the designer like a person would (types into the fields, clicks
 the buttons) for every mechanism with a ratio, checks rules that must always hold, and writes
-`tools	estereport.md`. It is an ordinary local program: no AI service and no cost.
+`tools/tester/report.md`. It is an ordinary local program: no AI service and no cost.
+`run-tester.ps1 -Human` looks at the screens like a person instead: controls that overlap or fall off
+the window, unreadable text, broken text such as NaN, odd input, slow or flickering screens, keyboard
+use, whether the journey can be finished with the defaults, whether typed values survive a reload,
+and screens that changed since the last baseline. It writes `tools/tester/report-human.md`.
 
 ## License
 
