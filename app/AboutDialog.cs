@@ -27,13 +27,17 @@ internal sealed class AboutDialog : Form
             "Free for non-commercial use only (personal, hobby, study, teaching, non-profit research). " +
             "Commercial use, resale and redistribution need a separate written license; write to shvmsalunkhe@gmail.com. " +
             "The source code is available under the PolyForm Noncommercial License 1.0.0.\r\n\r\n" +
-            "ENGINEERING DISCLAIMER\r\n" +
-            "A preliminary design aid. Results are not certified for any use and may contain errors. " +
-            "Independently verify loads, stresses, tolerances, materials and failure modes before you make or use " +
-            "anything, and never rely on it alone for safety-critical parts.\r\n\r\n" +
+            "RESULTS ARE ESTIMATES\r\n" +
+            "All results are estimates. Verify them yourself before you build, print, sell or rely on anything made with " +
+            "this tool. It is a preliminary design aid: results are not certified for any use and may contain errors, and a " +
+            "PASS mark only means a simplified screening check was met. Check loads, stresses, tolerances, materials and " +
+            "failure modes independently, and never rely on it alone for safety-critical parts.\r\n\r\n" +
             "PRIVACY\r\n" +
             "No telemetry, analytics or accounts; your projects stay on this PC. The only automatic connection is the " +
-            "update check to GitHub (api.github.com), which you can turn off under Help → Automatic updates.\r\n\r\n" +
+            "update check to GitHub (api.github.com), which sends the app name, its version and your IP address, and which " +
+            "you can turn off under Help → Automatic updates. Full details: Privacy notice.\r\n\r\n" +
+            "PROVIDER AND CONTACT\r\n" +
+            "Shivam Kishor Salunkhe · shvmsalunkhe@gmail.com\r\n\r\n" +
             "TRADEMARKS\r\n" +
             "SOLIDWORKS, Fusion and the bearing, fastener and machine-element brands mentioned in the app belong to their " +
             "owners and are named only for compatibility or as reference sources. This app is not affiliated with or " +
@@ -60,6 +64,7 @@ internal sealed class AboutDialog : Form
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 48, Padding = new Padding(8), FlowDirection = FlowDirection.LeftToRight };
         Button B(string t, Action a) { var b = new Button { Text = t, AutoSize = true, Padding = new Padding(6, 2, 6, 2) }; b.Click += (_, _) => a(); buttons.Controls.Add(b); return b; }
         B("License agreement", () => OpenDoc("EULA.txt", Consent.EulaText));
+        B("Privacy notice", () => OpenDoc("PRIVACY.txt", Consent.PrivacyText));
         B("Third-party notices", () => OpenDoc("THIRD-PARTY-NOTICES.txt", null));
         B("Source code && license", () => Open(RepoUrl));
         var close = B("Close", Close);

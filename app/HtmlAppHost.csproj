@@ -28,6 +28,7 @@
     <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
     <EmbeddedResource Include="../assets/logo-128.png" LogicalName="logo.png" />
     <EmbeddedResource Include="..\legal\EULA.txt" LogicalName="EULA.txt" />
+    <EmbeddedResource Include="..\legal\PRIVACY.txt" LogicalName="PRIVACY.txt" />
   </ItemGroup>
 
 </Project>

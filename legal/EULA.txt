@@ -1,6 +1,6 @@
 MECHANICAL TRANSMISSION DESIGNER — END USER LICENSE AGREEMENT
-EULA version: 1
-Effective: 2 December 2026
+EULA version: 2
+Effective: December 2026 (version 2; replaces version 1 of 2 December 2026)
 
 Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved.
 
@@ -39,11 +39,15 @@ to these terms. If you do not agree, do not install or use the Software.
    The source code is published separately under the PolyForm Noncommercial License 1.0.0
    (see the LICENSE file); this agreement covers the installer and installed program.
 
-4. ENGINEERING DISCLAIMER — YOU MUST VERIFY EVERY RESULT
+4. RESULTS ARE ESTIMATES — YOU MUST VERIFY EVERY RESULT
+   All results are estimates. Verify them yourself before you build, print, sell or rely on
+   anything made with the Software.
    The Software is a preliminary design aid. Its calculations, geometry, ratings, material
    data, standard-part data and CAD output have NOT been certified, validated or approved
-   for any particular use, and may contain errors. They are not a substitute for the
-   judgment of a qualified engineer.
+   for any particular use, and may contain errors. A "PASS" or similar mark in the Software
+   only means that a simplified screening check was met; it is not an approval, a guarantee
+   or a statement that a design is suitable or safe. The results are not a substitute for
+   the judgment of a qualified engineer.
      - Do not use the Software's output for safety-critical, life-support, medical,
        aviation, automotive, lifting, pressure or any other application where a failure
        could cause injury, death or significant damage, unless a qualified person has
@@ -93,7 +97,9 @@ to these terms. If you do not agree, do not install or use the Software.
    what any web request carries (your IP address and the app's version). You can turn it
    off under Help > Automatic updates. Web links you click open in your browser. The
    Microsoft Edge WebView2 component that shows the app's window is provided by Microsoft
-   and follows your Windows diagnostic-data settings.
+   and follows your Windows diagnostic-data settings. The full privacy notice (PRIVACY.txt
+   in the program folder, and under Help > About & licenses) describes exactly what is and
+   is not sent, and your rights.
 
 10. UPDATES AND CHANGES TO THIS AGREEMENT
    Updates are covered by this agreement. If a later version comes with a changed
@@ -109,6 +115,10 @@ to these terms. If you do not agree, do not install or use the Software.
    enforce a term is not a waiver of it. This agreement, the LICENSE file and
    THIRD-PARTY-NOTICES.txt are the entire agreement between you and the Licensor about the
    Software.
+
+13. PROVIDER AND CONTACT
+   The Software is provided by Shivam Kishor Salunkhe (the Licensor).
+   Contact: shvmsalunkhe@gmail.com
 
 Contact (licensing and commercial use): shvmsalunkhe@gmail.com
 Bugs and questions: https://github.com/shvmsalunkhe/mechanical-transmission-designer/issues

@@ -83,6 +83,7 @@ Source: "{#Stage}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Stage}\kernel\*"; DestDir: "{app}\kernel"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\legal\EULA.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\legal\PRIVACY.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 

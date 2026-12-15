@@ -16,6 +16,7 @@ internal static class Consent
     public static string RecordFile => Path.Combine(AppPaths.Data, RecordName);
 
     public static string EulaText { get; } = ReadResource("EULA.txt");
+    public static string PrivacyText { get; } = ReadResource("PRIVACY.txt");
 
     /// <summary>The number after "EULA version:" in the agreement (0 if missing).</summary>
     public static int EulaVersion { get; } = ParseVersion(EulaText);

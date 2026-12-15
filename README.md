@@ -97,8 +97,18 @@ Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved except as granted
   *Help → About & licenses* in the app. This application makes use of facilities provided by the
   Open CASCADE Technology software.
 
+## Provider and contact
+
+Mechanical Transmission Designer is provided by Shivam Kishor Salunkhe.
+Contact (questions, licensing, privacy): [shvmsalunkhe@gmail.com](mailto:shvmsalunkhe@gmail.com).
+Bugs and ideas: the [issues page](https://github.com/shvmsalunkhe/mechanical-transmission-designer/issues).
+
+Legal documents: [End User License Agreement](legal/EULA.txt) · [Privacy notice](legal/PRIVACY.txt) ·
+[Third-party notices](THIRD-PARTY-NOTICES.txt) · [Licence audit](docs/LICENCE-AUDIT.md).
+
 ## Engineering disclaimer
 
+**All results are estimates. Verify them yourself before you build, print, sell or rely on anything made with the app.**
 The app is a preliminary design aid. Its calculations, geometry and CAD output are not certified
 for any purpose and may contain errors. Check every result independently (loads, stresses,
 tolerances, fits, materials, failure modes) before you make or use anything, and never rely on it
@@ -110,6 +120,7 @@ No telemetry, analytics, ads or accounts. Your projects stay on your PC. The onl
 app makes on its own is the update check described above (GitHub's API and, when there is an update,
 the installer download from GitHub Releases); turn it off under *Help → Automatic updates*. The
 Microsoft Edge WebView2 component that draws the window follows your Windows diagnostic-data settings.
+The full list of what is and is not sent is in the [privacy notice](legal/PRIVACY.txt).
 
 ## Trademarks
 

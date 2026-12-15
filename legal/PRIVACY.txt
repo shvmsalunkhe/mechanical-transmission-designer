@@ -1,0 +1,72 @@
+MECHANICAL TRANSMISSION DESIGNER — PRIVACY NOTICE
+Version: 1 (December 2026)
+
+Short version: the app has no accounts, no analytics and no telemetry. Your projects stay on
+your PC. The only thing it sends anywhere by itself is a small request to GitHub to ask whether
+a newer version exists. You can switch that off.
+
+1. WHO IS RESPONSIBLE
+   Shivam Kishor Salunkhe, the developer of the app (the "Provider").
+   Contact for privacy questions: shvmsalunkhe@gmail.com
+
+2. WHAT STAYS ON YOUR COMPUTER
+   Everything you create or type in the app: designs, project names, settings, the exported
+   files, automatic backups and the app's own log. It is stored in
+   %LOCALAPPDATA%\MechDesigner and in the folders you choose when you export. The Provider
+   never receives it. The app does not read your documents, contacts, browsing history or
+   anything else outside its own folders and the files you open or save through it.
+   The app also talks to itself on your PC (the 3D page and the CAD kernel exchange files over
+   a local address, 127.0.0.1). That traffic never leaves your computer.
+
+3. WHAT THE APP SENDS OVER THE INTERNET
+   a) Update check (on by default, at startup).
+      The app sends one HTTPS request to GitHub (api.github.com) asking for the latest release
+      of this program. The request carries the app's name and version number
+      (for example "MechanicalTransmissionDesigner/1.3.0") and, as with any internet request,
+      your IP address. It carries no account, device ID, project data or file names.
+      If a newer version exists, the app downloads the installer from GitHub Releases
+      (github.com and the content servers GitHub uses for release files) and checks its
+      SHA-256 checksum before installing it.
+      Why: so that you get fixes. Legal basis: the Provider's legitimate interest in delivering
+      updates (Art. 6(1)(f) GDPR) and, where you installed the app to use it, performing the
+      agreement with you (Art. 6(1)(b)).
+      GitHub receives and logs these requests under its own privacy statement
+      (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+      GitHub is a Microsoft company and may process data in the United States. The Provider
+      does not receive these logs and does not collect any list of users.
+      You can turn this off: Help > Automatic updates. Then the app makes no connection by
+      itself and you update by downloading the installer yourself.
+   b) Installing on a PC without Microsoft Edge WebView2.
+      The installer then downloads Microsoft's own WebView2 installer from Microsoft
+      (go.microsoft.com). This happens only during installation.
+   c) Links you click (for example bearing catalogues) open in your normal browser. That site
+      then handles your visit under its own policy.
+   Nothing else is sent. There is no crash reporter, no advertising and no tracking.
+
+4. MICROSOFT EDGE WEBVIEW2
+   The window of the app is drawn by Microsoft Edge WebView2, a component of Windows made by
+   Microsoft. It follows your Windows diagnostic-data settings (Settings > Privacy &
+   security > Diagnostics & feedback) and Microsoft's own privacy statement. The Provider
+   does not control it and does not receive anything from it.
+
+5. FUTURE FEATURES
+   If a "Report a problem" button, an account, a payment or a subscription is added, this
+   notice will be updated before that release, the app will tell you what would be sent, and
+   nothing will be sent without you pressing the button.
+
+6. YOUR RIGHTS
+   Because the Provider holds no personal data about you, there is normally nothing to access,
+   correct or delete on the Provider's side. To remove everything the app keeps on your PC,
+   uninstall it and delete the folder %LOCALAPPDATA%\MechDesigner. If you wrote to the Provider
+   (email, GitHub issue), you may ask to have that correspondence deleted. You also have the
+   right to complain to a data-protection authority, for example the one in your country or
+   state of residence.
+
+7. CHILDREN
+   The app is a technical design tool and is not aimed at children.
+
+8. CHANGES
+   If this notice changes, the new text ships with the app and appears under
+   Help > About & licenses > Privacy notice.
+
+This notice is a plain-language description of what the program does. It is not legal advice.
