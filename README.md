@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/logo-256.png" alt="Transmopal logo: an orange gear ring around a T" width="128" height="128"></p>
+<p align="center"><img src="assets/logo-wordmark-800.png" alt="Transmopal: precision motion" width="260" height="260"></p>
 
 # Transmopal
 

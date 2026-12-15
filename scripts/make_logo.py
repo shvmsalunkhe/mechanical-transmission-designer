@@ -1,4 +1,4 @@
-"""Generates the Transmopal logo and app icon (gear ring around a T, orange on black).
+"""Generates the Transmopal app icon (black T on an orange rounded square, the short form of the K wordmark).
 
 Writes assets/logo.svg (badge), assets/logo-mark.svg (transparent), assets/logo-small.svg
 (fewer, bolder teeth for 16-32 px), then rasterises with Edge headless and builds
@@ -13,30 +13,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 
-# Transmopal brand mark: orange gear ring around a white T, on black (brand: black #0A0A0A / orange #FF5A00).
-DEFS = ('<defs>'
-        '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1A1A"/><stop offset="1" stop-color="#000000"/></linearGradient>'
-        '<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A1F"/><stop offset="1" stop-color="#FF4D00"/></linearGradient>'
-        '<linearGradient id="tee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient>'
-        '<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF4D00" stop-opacity="0.35"/><stop offset="1" stop-color="#FF4D00" stop-opacity="0"/></radialGradient>'
-        '</defs>')
-
+# Transmopal brand: black #0A0A0A and orange #FF5A00. The wordmark (assets/logo-wordmark-800.png, the "K" logo) is an
+# orange block with black TRANSMOPAL and PRECISION MOTION under it. The app icon is its short form: a black T on orange.
 def build(small=False, badge=True):
-    if small:   # 16-32 px: solid ring and a bold T, no teeth
-        ringsvg = ('<circle r="330" fill="none" stroke="url(#ring)" stroke-width="110"/>')
-        tw, dot = 92, ''
-    else:
-        ringsvg = ('<circle r="330" fill="none" stroke="url(#ring)" stroke-width="64" stroke-dasharray="58 58.9" opacity="0.95"/>'
-                   '<circle r="290" fill="none" stroke="url(#ring)" stroke-width="22"/>')
-        tw, dot = 64, '<circle cx="232" cy="-118" r="26" fill="#FF9A1F"/>'
-    bg = ''
     if badge:
-        bg = '<rect width="1080" height="1080" rx="240" fill="url(#bg)"/>' + ('' if small else '<circle cx="540" cy="540" r="470" fill="url(#glow)"/>')
-    body = ('<g transform="translate(540 540)">' + ringsvg +
-            '<path d="M-150 -118 H150 M0 -118 V160" fill="none" stroke="url(#tee)" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % tw
-            + dot + '</g>')
+        bg = '<rect width="1080" height="1080" rx="%d" fill="#FF5A00"/>' % (170 if small else 230)
+        ink = '#0A0A0A'
+    else:
+        bg = ''
+        ink = '#FF5A00'
+    t = ('<path d="M230 250 H850 V440 H625 V840 H455 V440 H230 Z" fill="%s"/>' % ink)
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><title>Transmopal</title>'
-            + DEFS + bg + body + '</svg>\n')
+            + bg + t + '</svg>\n')
 
 def write(name, text):
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:

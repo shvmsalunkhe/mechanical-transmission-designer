@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace HtmlAppHost;
 
 /// <summary>
-/// Start-up animation: the Transmopal gear ring spins up around the T, the name fades in, then the card fades out
+/// Start-up animation: the orange TRANSMOPAL block fades in, PRECISION MOTION appears under it, then the card fades out
 /// (about 2.4 s). It runs on its own thread with its own message loop, so it never waits for,
 /// or slows down, the real start-up (WebView2, data check, ...) and keeps animating even when
 /// the main thread is busy. Click or any key skips it. When Windows "animation effects" are
@@ -132,42 +132,47 @@ internal static class Splash
             using var b1 = new SolidBrush(Color.FromArgb(alpha, 255, 255, 255));
             using var b2 = new SolidBrush(Color.FromArgb((int)(alpha * 0.8), 255, 154, 31));
             var center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString("Transmopal", f1, b1, new RectangleF(0, 262, DesignW, 34), center);
-            g.DrawString(_version, f2, b2, new RectangleF(0, 296, DesignW, 22), center);
+            g.DrawString(_version, f2, b2, new RectangleF(0, 300, DesignW, 22), center);
         }
 
         private static double Ease(double x) => 1 - Math.Pow(1 - x, 3);
 
         private void DrawGears(Graphics g, float rot, float alpha)
         {
-            // Transmopal mark in its 1080-unit design box: orange gear ring (18 teeth) around a white T.
-            var st = g.Save();
-            float s = 0.28f * (0.88f + 0.12f * alpha);
-            g.TranslateTransform(DesignW / 2f, 125f);
-            g.ScaleTransform(s, s);
+            // Wordmark: orange block with black TRANSMOPAL, PRECISION MOTION in spaced white capitals below.
             int a8 = (int)(255 * alpha);
-            var orange1 = Color.FromArgb(a8, 255, 154, 31);
-            var orange2 = Color.FromArgb(a8, 255, 77, 0);
-            using var ringBrush = new LinearGradientBrush(new PointF(-340, -340), new PointF(340, 340), orange1, orange2);
-            using var teeth = new Pen(ringBrush, 64f) { LineJoin = LineJoin.Miter };
-            using var band = new Pen(ringBrush, 22f);
-            using var tee = new Pen(Color.FromArgb(a8, 255, 255, 255), 64f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
-            using var dot = new SolidBrush(orange1);
-
-            var rs = g.Save();
-            g.RotateTransform(rot * 180f / MathF.PI);
-            const float rt = 330f, rb = 290f;
-            const int n = 18;
-            float pitch = 360f / n, sweep = 58f / rt * 180f / MathF.PI;
-            for (int i = 0; i < n; i++)
-                g.DrawArc(teeth, -rt, -rt, 2 * rt, 2 * rt, i * pitch, sweep);
-            g.DrawEllipse(band, -rb, -rb, 2 * rb, 2 * rb);
-            g.FillEllipse(dot, 232f - 26f, -118f - 26f, 52f, 52f);
-            g.Restore(rs);
-
-            g.DrawLine(tee, -150f, -118f, 150f, -118f);
-            g.DrawLine(tee, 0f, -118f, 0f, 160f);
+            float grow = 0.94f + 0.06f * alpha;
+            var st = g.Save();
+            g.TranslateTransform(DesignW / 2f, 140f);
+            g.ScaleTransform(grow, grow);
+            var block = new RectangleF(-190f, -45f, 380f, 90f);
+            using (var orange = new SolidBrush(Color.FromArgb(a8, 255, 90, 0)))
+                g.FillRectangle(orange, block);
+            using var f = new Font("Segoe UI Black", 46f, FontStyle.Regular, GraphicsUnit.Pixel);
+            using var ink = new SolidBrush(Color.FromArgb(a8, 10, 10, 10));
+            using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            g.DrawString("TRANSMOPAL", f, ink, new RectangleF(block.Left, block.Top - 2, block.Width, block.Height + 4), sf);
             g.Restore(st);
+
+            // tagline with letter spacing
+            double ta = Math.Clamp((alpha - 0.4) / 0.6, 0, 1);
+            using var ft = new Font("Segoe UI Semibold", 14f, FontStyle.Regular, GraphicsUnit.Pixel);
+            using var bt = new SolidBrush(Color.FromArgb((int)(255 * ta), 255, 255, 255));
+            const string tag = "PRECISION MOTION";
+            const float track = 5.5f;
+            float total = 0f;
+            var widths = new float[tag.Length];
+            for (int i = 0; i < tag.Length; i++)
+            {
+                widths[i] = tag[i] == ' ' ? 7f : g.MeasureString(tag[i].ToString(), ft, PointF.Empty, StringFormat.GenericTypographic).Width;
+                total += widths[i] + (i < tag.Length - 1 ? track : 0f);
+            }
+            float x = DesignW / 2f - total / 2f;
+            for (int i = 0; i < tag.Length; i++)
+            {
+                if (tag[i] != ' ') g.DrawString(tag[i].ToString(), ft, bt, x, 218f, StringFormat.GenericTypographic);
+                x += widths[i] + track;
+            }
         }
 
         protected override bool ShowWithoutActivation => false;
