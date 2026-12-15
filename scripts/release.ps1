@@ -80,7 +80,7 @@ if (Test-Path $py) {
     # No CadQuery Python on this PC. The notices can only change with the bundled kernel or the license
     # inputs, so accept them if none of those changed since the last release.
     $last = git describe --tags --abbrev=0
-    git diff --quiet $last -- kernel/*.py kernel/mtd-kernel.spec scripts/gen_notices.py legal THIRD-PARTY-NOTICES.txt
+    git diff --quiet $last -- kernel/*.py kernel/mtd-kernel.spec scripts/gen_notices.py legal/third-party THIRD-PARTY-NOTICES.txt
     if ($LASTEXITCODE -ne 0) { Fail "kernel or license files changed since $last; set MTD_PY to a Python with cadquery to rebuild and check them" }
     Write-Host "CadQuery Python not found: kernel and notices unchanged since $last, reusing them" -ForegroundColor Yellow
 }
