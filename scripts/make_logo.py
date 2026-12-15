@@ -14,26 +14,17 @@ ASSETS = os.path.join(ROOT, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 
 # Transmopal brand: black #0A0A0A and orange #FF5A00. The wordmark (assets/logo-wordmark-800.png, the "K" logo) is an
-# orange block with black TRANSMOPAL and PRECISION MOTION under it. The app icon keeps the orange and black: an
-# orange rounded square with a black gear that has a T cut out of it in orange.
-def gear_icon(small=False, badge=True):
-    teeth, tw, sw, r = (8, 150, 120, 370) if small else (12, 100, 92, 385)
-    import math
-    circ = 2 * math.pi * r
-    pitch = circ / teeth
-    dash = '%.2f %.2f' % (tw, pitch - tw)
-    off = tw / 2           # centre a tooth on the top of the ring
-    ink = '#0A0A0A' if badge else '#FF5A00'
-    cut = '#FF5A00' if badge else '#0A0A0A'
-    bg = '<rect width="1080" height="1080" rx="%d" fill="#FF5A00"/>' % (170 if small else 230) if badge else ''
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><title>Transmopal</title>' + bg +
-            '<g transform="translate(540 540) rotate(-90)">'
-            '<circle r="%d" fill="none" stroke="%s" stroke-width="%d" stroke-dasharray="%s" stroke-dashoffset="%.2f"/>'
-            '<circle r="%d" fill="%s"/></g>' % (r, ink, sw, dash, off, r - sw // 2 + 6, ink) +
-            '<path d="M345 385 H735 V510 H602 V735 H478 V510 H345 Z" fill="%s"/></svg>\n' % cut)
-
+# orange block with black TRANSMOPAL and PRECISION MOTION under it. The app icon is its short form: a black T on orange.
 def build(small=False, badge=True):
-    return gear_icon(small, badge)
+    if badge:
+        bg = '<rect width="1080" height="1080" rx="%d" fill="#FF5A00"/>' % (170 if small else 230)
+        ink = '#0A0A0A'
+    else:
+        bg = ''
+        ink = '#FF5A00'
+    t = ('<path d="M230 250 H850 V440 H625 V840 H455 V440 H230 Z" fill="%s"/>' % ink)
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><title>Transmopal</title>'
+            + bg + t + '</svg>\n')
 
 def write(name, text):
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:
