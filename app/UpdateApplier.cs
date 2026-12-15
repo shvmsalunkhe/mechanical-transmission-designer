@@ -71,7 +71,7 @@ internal sealed class UpdateApplier : Form
         var from = _args.GetValueOrDefault("from", "?");
         var to = _args.GetValueOrDefault("to", "?");
         var relaunch = _args.GetValueOrDefault("relaunch", "1") == "1";
-        var exeName = "MechanicalTransmissionDesigner.exe";
+        var exeName = "Transmopal.exe";
         var aside = installDir + ".rollback";
 
         Say($"Updating from {from} to {to}…");

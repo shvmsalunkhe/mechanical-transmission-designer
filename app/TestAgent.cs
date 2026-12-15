@@ -47,7 +47,7 @@ internal sealed class TestAgent : Form
     {
         Directory.CreateDirectory(_outDir);
         CadKernel.LoadSettings();
-        Say("Mechanical Transmission Designer — test agent");
+        Say("Transmopal — test agent");
         Say("date: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         Say("kernel: " + CadKernel.Describe());
         Say("");

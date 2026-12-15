@@ -98,7 +98,7 @@ internal static class Consent
                 Text = (changed
                         ? "The license agreement has changed since you last accepted it. "
                         : "Before you start, please read the license agreement. ") +
-                       "Mechanical Transmission Designer is free for non-commercial use only, and its results " +
+                       "Transmopal is free for non-commercial use only, and its results " +
                        "must be checked by you before anything is made or used.",
             };
             var box = new TextBox

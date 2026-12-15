@@ -29,11 +29,11 @@ KERNEL_TOC = ROOT / "kernel" / "build" / "mtd-kernel"
 # --------------------------------------------------------------------------------------
 STATIC = [
     # ---- the Windows app
-    (".NET 8 runtime (self-contained in MechanicalTransmissionDesigner.exe)", "8.0", "MIT",
-     "MechanicalTransmissionDesigner.exe", "https://github.com/dotnet/runtime",
+    (".NET 8 runtime (self-contained in Transmopal.exe)", "8.0", "MIT",
+     "Transmopal.exe", "https://github.com/dotnet/runtime",
      ["dotnet.txt", "dotnet-third-party-notices.txt"], ""),
     ("Microsoft Edge WebView2 SDK (Microsoft.Web.WebView2)", "1.0.2903.40", "BSD-3-Clause (Microsoft)",
-     "MechanicalTransmissionDesigner.exe", "https://www.nuget.org/packages/Microsoft.Web.WebView2",
+     "Transmopal.exe", "https://www.nuget.org/packages/Microsoft.Web.WebView2",
      ["webview2-sdk.txt", "webview2-sdk-notice.txt"], ""),
     ("Microsoft Edge WebView2 Runtime", "evergreen", "Microsoft software license terms",
      "NOT shipped: part of Windows 11; on older PCs the installer downloads Microsoft's own installer",
@@ -162,9 +162,9 @@ def bundled_python_dists() -> set[str] | None:
 
 def build() -> str:
     parts = [
-        "THIRD-PARTY NOTICES — Mechanical Transmission Designer",
+        "THIRD-PARTY NOTICES — Transmopal",
         "",
-        "Mechanical Transmission Designer is Copyright (c) 2026 Shivam Kishor Salunkhe and is licensed under the",
+        "Transmopal is Copyright (c) 2026 Shivam Kishor Salunkhe and is licensed under the",
         "terms in LICENSE / EULA.txt. Those terms do NOT apply to the third-party components listed below:",
         "each is licensed to you under its own license, reproduced in full in this file, and nothing in the",
         "app's license or EULA limits the rights those licenses give you (including, for LGPL components,",

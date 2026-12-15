@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mechanical Transmission Designer</title>
+<title>Transmopal</title>
 <style>
 /* ======================================================================================
    THEME — dark studio, glass panels, teal→cyan accent, warm amber for driven parts
    ====================================================================================== */
-:root{--bg:#07090c;--bg2:#0c1117;--glass:rgba(17,23,30,.72);--glass2:rgba(26,34,44,.78);--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);
- --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#e9eff3;--ink2:#c4cfd8;--muted:#8796a4;--accent:#2de2c8;--accent2:#38bdf8;--grad:linear-gradient(135deg,#2de2c8 0%,#38bdf8 100%);
- --warm:#ffb547;--pass:#3ddc97;--warn:#ffc857;--bad:#ff6b6b;--soft:rgba(45,226,200,.09);--shadow:0 18px 50px rgba(0,0,0,.45);--r:16px;--railW:232px;--panelW:420px;--topH:58px;
+:root{--bg:#0a0a0a;--bg2:#121212;--glass:rgba(20,20,20,.72);--glass2:rgba(30,30,30,.78);--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);
+ --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);--ink:#f2f2f2;--ink2:#d0d0d0;--muted:#a3a3a3;--accent:#ff5a00;--accent2:#ff9a1f;--grad:linear-gradient(135deg,#ff5a00 0%,#ff9a1f 100%);
+ --warm:#ffb547;--pass:#3ddc97;--warn:#ffc857;--bad:#ff6b6b;--soft:rgba(255,90,0,.09);--shadow:0 18px 50px rgba(0,0,0,.45);--r:16px;--railW:232px;--panelW:420px;--topH:58px;
  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(1100px 620px at 58% -12%,rgba(45,226,200,.13),transparent 62%),radial-gradient(900px 520px at 105% 108%,rgba(56,189,248,.09),transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow:hidden}
-::selection{background:rgba(45,226,200,.35)}
+body{margin:0;background:radial-gradient(1100px 620px at 58% -12%,rgba(255,90,0,.13),transparent 62%),radial-gradient(900px 520px at 105% 108%,rgba(255,154,31,.09),transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow:hidden}
+::selection{background:rgba(255,90,0,.35)}
 a{color:var(--accent2)}
 button{font:inherit;color:inherit}
 /* scrollbars */
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 body.panel-collapsed{--panelW:0px}
 body.panel-wide{--panelW:min(760px,52vw)}
 body.tooling{--panelW:min(1000px,64vw)}
-#topbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(7,9,12,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:30;min-width:0}
+#topbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(10,10,10,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:30;min-width:0}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand svg{flex:0 0 auto}
 .brand h1{font-size:15px;font-weight:750;letter-spacing:-.01em;margin:0;white-space:nowrap}
@@ -47,23 +47,23 @@ body.tooling{--panelW:min(1000px,64vw)}
 #progRing b{color:var(--ink);font:700 13px var(--mono)}
 
 /* ---------------- journey rail ---------------- */
-#rail{grid-row:2;display:flex;flex-direction:column;padding:18px 12px 12px;border-right:1px solid var(--line);background:rgba(7,9,12,.35);min-height:0;overflow-y:auto;z-index:5}
+#rail{grid-row:2;display:flex;flex-direction:column;padding:18px 12px 12px;border-right:1px solid var(--line);background:rgba(10,10,10,.35);min-height:0;overflow-y:auto;z-index:5}
 .rail-label{font-size:10.5px;letter-spacing:.16em;color:var(--muted);font-weight:700;padding:0 10px 10px}
 .rsteps{display:flex;flex-direction:column;gap:2px;position:relative}
 .rstep{position:relative;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:13px;border:1px solid transparent;background:transparent;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
 .rstep:hover:not(.locked){background:rgba(255,255,255,.045)}
 .rstep .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:var(--muted);border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);position:relative;z-index:1;transition:all .25s}
 .rstep:not(:last-child)::after{content:"";position:absolute;left:24px;top:40px;height:calc(100% - 26px);width:2px;background:rgba(255,255,255,.07);border-radius:2px}
-.rstep.passed:not(:last-child)::after{background:linear-gradient(var(--accent),rgba(45,226,200,.25))}
+.rstep.passed:not(:last-child)::after{background:linear-gradient(var(--accent),rgba(255,90,0,.25))}
 .rstep .t{font-size:13px;font-weight:650;color:var(--ink2);line-height:1.2}
 .rstep .s{font-size:11px;color:var(--muted);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rstep.current{background:linear-gradient(135deg,rgba(45,226,200,.12),rgba(56,189,248,.06));border-color:rgba(45,226,200,.28)}
-.rstep.current .dot{border-color:transparent;background:var(--grad);color:#04211d;box-shadow:0 0 0 4px rgba(45,226,200,.16),0 0 22px rgba(45,226,200,.45)}
+.rstep.current{background:linear-gradient(135deg,rgba(255,90,0,.12),rgba(255,154,31,.06));border-color:rgba(255,90,0,.28)}
+.rstep.current .dot{border-color:transparent;background:var(--grad);color:#0a0a0a;box-shadow:0 0 0 4px rgba(255,90,0,.16),0 0 22px rgba(255,90,0,.45)}
 .rstep.current .t{color:#fff}
 .rstep.passed .dot{border-color:rgba(61,220,151,.6);color:var(--pass);background:rgba(61,220,151,.1)}
 .rstep.warning .dot{border-color:rgba(255,200,87,.7);color:var(--warn);background:rgba(255,200,87,.1)}
 .rstep.failed .dot{border-color:rgba(255,107,107,.75);color:var(--bad);background:rgba(255,107,107,.1)}
-.rstep.current.passed .dot,.rstep.current.warning .dot,.rstep.current.failed .dot{color:#04211d;border-color:transparent;background:var(--grad);box-shadow:0 0 0 4px rgba(45,226,200,.16),0 0 22px rgba(45,226,200,.45)}
+.rstep.current.passed .dot,.rstep.current.warning .dot,.rstep.current.failed .dot{color:#0a0a0a;border-color:transparent;background:var(--grad);box-shadow:0 0 0 4px rgba(255,90,0,.16),0 0 22px rgba(255,90,0,.45)}
 .rstep.locked{opacity:.42;cursor:not-allowed}
 .rstep .dot .ic{font-size:13px;line-height:1}
 .rail-foot{margin-top:auto;padding:14px 10px 4px;font-size:11px;color:var(--muted);line-height:1.45}
@@ -80,7 +80,7 @@ body.tooling{--panelW:min(1000px,64vw)}
 #vp3d,#vp2d{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 #vp3d:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible,[role=button]:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;left:8px;top:-60px;z-index:9999;background:var(--accent);color:#04211d;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
+.skip{position:absolute;left:8px;top:-60px;z-index:9999;background:var(--accent);color:#0a0a0a;padding:8px 14px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 #vp3d{cursor:grab}#vp3d:active{cursor:grabbing}
 #vp2d{display:none;filter:invert(.92) hue-rotate(180deg) saturate(1.3)}
@@ -90,15 +90,15 @@ body.no3d #vp3d{display:none}body.no3d #vp2d{display:block}
 .glass{background:var(--glass);border:1px solid var(--line2);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 #vpTitle{left:16px;top:14px;display:flex;align-items:center;gap:10px;padding:8px 13px}
 #vpTitle .nm{font-weight:700;font-size:14px}#vpTitle .sub{font-size:11.5px;color:var(--muted)}
-#vpTitle .pill{font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:7px;background:rgba(45,226,200,.14);color:var(--accent)}
-#vpTools{right:14px;top:14px;display:flex;flex-direction:row;gap:3px;padding:3px;border-radius:12px;background:rgba(10,14,19,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#vpTitle .pill{font:600 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:7px;background:rgba(255,90,0,.14);color:var(--accent)}
+#vpTools{right:14px;top:14px;display:flex;flex-direction:row;gap:3px;padding:3px;border-radius:12px;background:rgba(14,14,14,.55);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 #vpTools .vbtn{height:28px;min-width:28px;padding:0 8px;font-size:11.5px;border-color:transparent;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-#vpTools .vbtn.on{background:var(--grad);color:#04211d}
+#vpTools .vbtn.on{background:var(--grad);color:#0a0a0a}
 .vbtn{height:32px;min-width:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink2);cursor:pointer;font-size:12px;font-weight:600;transition:all .15s}
-.vbtn:hover{color:#fff;border-color:rgba(45,226,200,.5);background:rgba(45,226,200,.12)}
-.vbtn.on{color:#04211d;background:var(--grad);border-color:transparent}
+.vbtn:hover{color:#fff;border-color:rgba(255,90,0,.5);background:rgba(255,90,0,.12)}
+.vbtn.on{color:#0a0a0a;background:var(--grad);border-color:transparent}
 #vpChips{left:16px;bottom:74px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.chip{white-space:nowrap;display:flex;justify-content:space-between;gap:14px;padding:6px 11px;font-size:11.5px;color:var(--muted);border-radius:11px;background:rgba(14,19,25,.66);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip{white-space:nowrap;display:flex;justify-content:space-between;gap:14px;padding:6px 11px;font-size:11.5px;color:var(--muted);border-radius:11px;background:rgba(16,16,16,.66);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .chip b{font:600 12px var(--mono);color:var(--ink);white-space:nowrap}
 #vpPlay{left:50%;transform:translateX(-50%);bottom:16px;display:flex;align-items:center;gap:10px;padding:7px 10px}
 #vpPlay .vbtn{background:rgba(255,255,255,.05)}
@@ -112,13 +112,13 @@ body.printmode #vpPlay,body.printmode #vpChips{display:none}
 #vpHint{right:16px;bottom:16px;font-size:11px;color:var(--muted);padding:6px 10px}
 #panelOpen{right:14px;top:56px;display:none}
 body.no3d #vpSub,body.no3d .only3d{display:none!important}body.no3d #no3dNote{display:block!important}
-.verdict.info{background:rgba(56,189,248,.07);border-color:rgba(56,189,248,.3)}.verdict.info .vi{background:rgba(56,189,248,.16);color:#38bdf8}
+.verdict.info{background:rgba(255,154,31,.07);border-color:rgba(255,154,31,.3)}.verdict.info .vi{background:rgba(255,154,31,.16);color:#ff9a1f}
 body.panel-collapsed #panelOpen{display:inline-flex}
 .vp-busy::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.04) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1s linear infinite;pointer-events:none}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
 /* ---------------- side panel ---------------- */
-#panel{grid-row:2;display:flex;flex-direction:column;min-height:0;min-width:0;border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(15,20,27,.86),rgba(10,14,19,.9));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;z-index:6}
+#panel{grid-row:2;display:flex;flex-direction:column;min-height:0;min-width:0;border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(17,17,17,.86),rgba(14,14,14,.9));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;z-index:6}
 #panelHead{padding:16px 18px 12px;border-bottom:1px solid var(--line);position:relative}
 .eyebrow{font-size:10.5px;letter-spacing:.16em;font-weight:750;color:var(--accent);text-transform:uppercase}
 #panelHead h2{font-size:22px;line-height:1.15;margin:4px 0 4px;letter-spacing:-.02em;font-weight:760}
@@ -126,16 +126,16 @@ body.panel-collapsed #panelOpen{display:inline-flex}
 .ph-tools{position:absolute;right:12px;top:12px;display:flex;gap:6px}
 .ph-tools .vbtn{height:28px;min-width:28px;padding:0 8px;background:rgba(255,255,255,.04)}
 #diffChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:0}
-.dchip{font:600 11px var(--mono);padding:4px 8px;border-radius:8px;background:rgba(56,189,248,.12);color:#9fdcff;border:1px solid rgba(56,189,248,.25);animation:popin .35s cubic-bezier(.2,.9,.3,1.3)}
+.dchip{font:600 11px var(--mono);padding:4px 8px;border-radius:8px;background:rgba(255,154,31,.12);color:#ffd0a6;border:1px solid rgba(255,154,31,.25);animation:popin .35s cubic-bezier(.2,.9,.3,1.3)}
 .dchip .up{color:var(--pass)}.dchip .dn{color:var(--warm)}
 @keyframes popin{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
 #panelBody{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 18px 24px;container-type:inline-size;scroll-padding-top:64px;scroll-padding-bottom:24px}
-#panelFoot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:rgba(7,9,12,.5)}
+#panelFoot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line);background:rgba(10,10,10,.5)}
 #panelFoot .grow{flex:1;font-size:11.5px;color:var(--muted);text-align:center}
 .pbtn{height:40px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .15s;white-space:nowrap}
 .pbtn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
-.pbtn.primary{background:var(--grad);color:#03201c;border-color:transparent;box-shadow:0 8px 24px rgba(45,226,200,.28)}
-.pbtn.primary:hover{box-shadow:0 10px 30px rgba(45,226,200,.42)}
+.pbtn.primary{background:var(--grad);color:#0a0a0a;border-color:transparent;box-shadow:0 8px 24px rgba(255,90,0,.28)}
+.pbtn.primary:hover{box-shadow:0 10px 30px rgba(255,90,0,.42)}
 .pbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 body.tooling #panelFoot{display:none}
 #toolBack{display:none}
@@ -145,22 +145,22 @@ body.tooling #toolBack{display:inline-flex}
 .jcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .jcard h3{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:-.01em}
 .jcard .lead{color:var(--muted);font-size:12.5px;margin:-4px 0 10px}
-.tip{border:1px solid rgba(45,226,200,.18);background:rgba(45,226,200,.05);border-radius:13px;padding:0;margin-bottom:14px}
+.tip{border:1px solid rgba(255,90,0,.18);background:rgba(255,90,0,.05);border-radius:13px;padding:0;margin-bottom:14px}
 .tip summary{cursor:pointer;list-style:none;padding:10px 13px;font-size:12.5px;font-weight:650;color:var(--accent);display:flex;align-items:center;gap:8px}
 .tip summary::-webkit-details-marker{display:none}
-.tip summary::before{content:"?";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(45,226,200,.16);font:700 11px var(--mono)}
+.tip summary::before{content:"?";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,90,0,.16);font:700 11px var(--mono)}
 .tip p{margin:0;padding:0 13px 12px;color:var(--ink2);font-size:12.5px}
 .checks{display:flex;flex-direction:column;gap:6px}
 .rgrid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}.rgrid .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.rgrid .v{font:700 15px var(--sans);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 @media (max-width:760px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ovr-badge{margin-left:6px;font:700 9.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:6px;vertical-align:middle}.ovr-badge.auto{background:rgba(45,226,200,.14);color:#2de2c8}.ovr-badge.manual{background:rgba(255,181,71,.16);color:#ffb547}.ovr-badge button{margin-left:4px;font:700 9.5px var(--sans);background:none;border:1px solid currentColor;color:inherit;border-radius:5px;padding:0 4px;cursor:pointer}
-#vpLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.vlab{position:absolute;left:0;top:0;will-change:transform}.vlab span{position:absolute;transform:translate(-50%,-130%);white-space:nowrap;font:600 11px var(--sans);color:#e8fffb;background:rgba(8,14,18,.78);border:1px solid rgba(45,226,200,.35);padding:2px 7px;border-radius:7px}.vlab.call span{transform:translate(0,-50%)}.vlab.call.r span{transform:translate(-100%,-50%)}.vlab.sel span{border-color:#2de2c8;background:rgba(10,60,55,.92)}.vlab.hov span{border-color:#ffb547}
+.ovr-badge{margin-left:6px;font:700 9.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;border-radius:6px;vertical-align:middle}.ovr-badge.auto{background:rgba(255,90,0,.14);color:#ff5a00}.ovr-badge.manual{background:rgba(255,181,71,.16);color:#ffb547}.ovr-badge button{margin-left:4px;font:700 9.5px var(--sans);background:none;border:1px solid currentColor;color:inherit;border-radius:5px;padding:0 4px;cursor:pointer}
+#vpLabels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.vlab{position:absolute;left:0;top:0;will-change:transform}.vlab span{position:absolute;transform:translate(-50%,-130%);white-space:nowrap;font:600 11px var(--sans);color:#fff1e6;background:rgba(10,10,10,.78);border:1px solid rgba(255,90,0,.35);padding:2px 7px;border-radius:7px}.vlab.call span{transform:translate(0,-50%)}.vlab.call.r span{transform:translate(-100%,-50%)}.vlab.sel span{border-color:#ff5a00;background:rgba(70,28,0,.92)}.vlab.hov span{border-color:#ffb547}
 .tgrp{margin:0 0 6px}.tgrp>summary{cursor:pointer;font:700 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 2px}
 .pinfo{margin-top:10px}.pinfo h4{margin:6px 0;font-size:13.5px}.pinfo table{width:100%;border-collapse:collapse;font-size:12px}.pinfo th{text-align:left;color:var(--muted);font-weight:600;padding:4px 8px 4px 0;vertical-align:top;width:34%}.pinfo td{padding:4px 0;border-bottom:1px solid var(--line)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid var(--line);font-size:12.5px}
 .chk .b{flex:0 0 auto;font:700 10px var(--sans);letter-spacing:.06em;padding:3px 7px;border-radius:7px;text-transform:uppercase;min-width:48px;text-align:center}
 .b.pending{background:rgba(255,255,255,.08);color:var(--muted);background-image:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1s linear infinite}
-.b.pass{background:rgba(61,220,151,.16);color:var(--pass)}.b.warn{background:rgba(255,200,87,.16);color:var(--warn)}.b.fail{background:rgba(255,107,107,.17);color:var(--bad)}.b.info{background:rgba(56,189,248,.14);color:#8fd3ff}
+.b.pass{background:rgba(61,220,151,.16);color:var(--pass)}.b.warn{background:rgba(255,200,87,.16);color:var(--warn)}.b.fail{background:rgba(255,107,107,.17);color:var(--bad)}.b.info{background:rgba(255,154,31,.14);color:#ffc185}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .kpi{padding:12px 13px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line)}
 .kpi .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -171,16 +171,16 @@ body.tooling #toolBack{display:inline-flex}
 .gal-group h4{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 9px;font-weight:750}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:11px}
 .gcard{position:relative;text-align:left;border-radius:16px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.015));padding:0;cursor:pointer;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;color:var(--ink)}
-.gcard:hover{transform:translateY(-3px);border-color:rgba(45,226,200,.4);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 1px rgba(45,226,200,.15)}
-.gcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 34px rgba(45,226,200,.22)}
-.gcard canvas{display:block;width:100%;aspect-ratio:16/10;background:radial-gradient(circle at 50% 40%,rgba(45,226,200,.08),transparent 70%),#0a0e13}
+.gcard:hover{transform:translateY(-3px);border-color:rgba(255,90,0,.4);box-shadow:0 14px 34px rgba(0,0,0,.4),0 0 0 1px rgba(255,90,0,.15)}
+.gcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 34px rgba(255,90,0,.22)}
+.gcard canvas{display:block;width:100%;aspect-ratio:16/10;background:radial-gradient(circle at 50% 40%,rgba(255,90,0,.08),transparent 70%),#0e0e0e}
 .gcard .gb{padding:9px 11px 11px}
 .gcard .gn{font-weight:700;font-size:13px}
 .gcard .gd{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35;min-height:31px}
 .badges{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
 .bdg{font:650 10px var(--sans);padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--ink2);border:1px solid var(--line)}
 .bdg.g{color:var(--pass);border-color:rgba(61,220,151,.3);background:rgba(61,220,151,.08)}.bdg.a{color:var(--warn);border-color:rgba(255,200,87,.3);background:rgba(255,200,87,.07)}.bdg.r{color:var(--bad);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07)}
-.gcard .selmark{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#04211d;display:none;place-items:center;font-weight:900;font-size:12px}
+.gcard .selmark{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--grad);color:#0a0a0a;display:none;place-items:center;font-weight:900;font-size:12px}
 .gcard.sel .selmark{display:grid}
 .gcard .rec{position:absolute;top:8px;left:8px;font:700 10px var(--sans);letter-spacing:.06em;padding:3px 7px;border-radius:7px;background:rgba(255,181,71,.9);color:#241500;display:none}
 .gcard.recd .rec{display:block}
@@ -188,12 +188,12 @@ body.tooling #toolBack{display:inline-flex}
 .qrow{display:grid;gap:6px}.qrow>span{font-size:12px;color:var(--ink2);font-weight:650}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{padding:6px 11px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--ink2);font-size:12px;cursor:pointer;transition:all .15s}
-.seg button:hover{border-color:rgba(45,226,200,.45)}
-.seg button.on{background:rgba(45,226,200,.15);border-color:var(--accent);color:#fff}
+.seg button:hover{border-color:rgba(255,90,0,.45)}
+.seg button.on{background:rgba(255,90,0,.15);border-color:var(--accent);color:#fff}
 /* parts / BOM list */
 .plist{display:flex;flex-direction:column;gap:5px}
 .prow{display:grid;grid-template-columns:14px 1fr auto auto;gap:9px;align-items:center;padding:7px 9px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;transition:background .15s,border-color .15s;font-size:12.5px}
-.prow:hover,.prow.hl{background:rgba(45,226,200,.08);border-color:rgba(45,226,200,.35)}
+.prow:hover,.prow.hl{background:rgba(255,90,0,.08);border-color:rgba(255,90,0,.35)}
 .prow .sw{width:12px;height:12px;border-radius:4px}
 .prow .q{font:600 11px var(--mono);color:var(--muted)}
 .prow .acts{display:flex;gap:4px}
@@ -203,7 +203,7 @@ body.tooling #toolBack{display:inline-flex}
 .ctrlrow{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px;color:var(--ink2)}
 .ctrlrow output{font:600 12px var(--mono);color:var(--ink);text-align:right}
 input[type=range]{-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:rgba(255,255,255,.14);border:0;padding:0;width:100%}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(45,226,200,.5);cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,90,0,.5);cursor:pointer}
 #panelBody svg.tolbar{width:100%;height:auto;background:transparent;border:0;max-height:none}
 #panelBody svg.tolbar text{font:600 12px var(--sans);fill:#d5e0e8}
 .verdict{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;border:1px solid var(--line2)}
@@ -212,7 +212,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
 .verdict.warn{background:rgba(255,200,87,.07);border-color:rgba(255,200,87,.3)}.verdict.warn .vi{background:rgba(255,200,87,.16);color:var(--warn)}
 .verdict.fail{background:rgba(255,107,107,.07);border-color:rgba(255,107,107,.3)}.verdict.fail .vi{background:rgba(255,107,107,.16);color:var(--bad)}
 .verdict b{display:block;font-size:14px}.verdict span{font-size:12px;color:var(--muted)}
-.exptabs{display:flex;gap:6px;margin:14px 0 10px}.exptabs .btn.on{background:rgba(45,226,200,.16);border-color:rgba(45,226,200,.55);color:var(--ink)}[hidden]{display:none!important}
+.exptabs{display:flex;gap:6px;margin:14px 0 10px}.exptabs .btn.on{background:rgba(255,90,0,.16);border-color:rgba(255,90,0,.55);color:var(--ink)}[hidden]{display:none!important}
 .dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:8px}
 .dl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:12.5px}
 .dl small{display:block;color:var(--muted);font:11px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -222,17 +222,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
 .mini-note{font-size:11.5px;color:var(--muted);margin-top:6px}
 
 /* ---------------- command palette & menus ---------------- */
-#palette{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding-top:9vh;background:rgba(3,5,8,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#palette{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding-top:9vh;background:rgba(3,3,3,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #palette.open{display:flex;animation:fadein .15s ease}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-.pal{width:min(720px,94vw);max-height:76vh;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(16,21,28,.92);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal{width:min(720px,94vw);max-height:76vh;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:rgba(18,18,18,.92);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .pal-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .pal-in input,.pal-in input:focus,.pal-in input:hover{flex:1;background:transparent;border:0;box-shadow:none;color:var(--ink);font:500 16px var(--sans);outline:none;padding:4px 0}
 .pal-list{overflow-y:auto;padding:8px}
 .pal-sec{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:750;padding:10px 10px 5px;text-transform:uppercase}
 .pal-list button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px 11px;border-radius:10px;border:0;background:transparent;color:var(--ink2);cursor:pointer;font-size:13.5px}
 .pal-list button .h{margin-left:auto;font-size:11px;color:var(--muted)}
-.pal-list button:hover,.pal-list button.kb{background:rgba(45,226,200,.1);color:#fff}
+.pal-list button:hover,.pal-list button.kb{background:rgba(255,90,0,.1);color:#fff}
 .pal-list button.active{color:var(--accent)}
 #tabs.tabs{display:block}
 #tabs .nav-label{font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:750;padding:10px 10px 5px}
@@ -242,7 +242,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;heigh
 #helpMenu button:hover{background:rgba(255,255,255,.06);color:#fff}
 #helpMenu hr{border:0;border-top:1px solid var(--line);margin:5px 4px}
 #helpMenu .about{padding:8px 11px;font-size:11.5px;color:var(--muted)}
-#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:rgba(18,24,32,.95);color:var(--ink);padding:10px 16px;border-radius:12px;border:1px solid rgba(45,226,200,.35);opacity:0;transition:opacity .25s,transform .25s;z-index:90;pointer-events:none;font-weight:600;font-size:13px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:rgba(20,20,20,.95);color:var(--ink);padding:10px 16px;border-radius:12px;border:1px solid rgba(255,90,0,.35);opacity:0;transition:opacity .25s,transform .25s;z-index:90;pointer-events:none;font-weight:600;font-size:13px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ======================================================================================
@@ -264,9 +264,9 @@ body.guided section.tool.g-also{margin-top:14px}
 label{font-size:11.5px;color:var(--muted);font-weight:650;letter-spacing:.01em}
 input,select,textarea{width:100%;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.035);padding:9px 10px;color:var(--ink);font:13.5px var(--mono);min-width:0;transition:border-color .15s,background .15s,box-shadow .15s}
 select{font-family:var(--sans);font-size:13px}
-select option,select optgroup{background:#121820;color:var(--ink)}
+select option,select optgroup{background:#161616;color:var(--ink)}
 input:hover,select:hover{border-color:rgba(255,255,255,.24)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:rgba(45,226,200,.05);box-shadow:0 0 0 3px rgba(45,226,200,.14)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,90,0,.05);box-shadow:0 0 0 3px rgba(255,90,0,.14)}
 input[type=checkbox]{width:auto;accent-color:var(--accent)}
 input.clamped{border-color:var(--warn);background:rgba(255,200,87,.08)}
 input[readonly]{opacity:.7}
@@ -274,7 +274,7 @@ small,.muted{color:var(--muted)}.hint{font-size:11px;color:var(--muted);margin-t
 .btn{border:1px solid var(--line2);border-radius:10px;padding:9px 14px;background:rgba(255,255,255,.05);color:var(--ink);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
 .btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
 .btn.small{padding:5px 10px;font-size:12px;border-radius:8px}
-.btn.primary{background:var(--grad);border-color:transparent;color:#03201c}
+.btn.primary{background:var(--grad);border-color:transparent;color:#0a0a0a}
 .btn.primary:hover{filter:brightness(1.08)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
@@ -286,7 +286,7 @@ td:last-child,th:last-child{text-align:right;font-family:var(--mono)}
 table.plain td:last-child,table.plain th:last-child{text-align:left;font-family:inherit}
 .tablewrap{overflow:auto;max-width:100%}
 @media (min-width:761px){#pReport table.matrix{width:100%;table-layout:fixed;font-size:10.5px}#pReport table.matrix th,#pReport table.matrix td{padding:4px 3px;white-space:normal;overflow-wrap:anywhere;hyphens:auto;line-height:1.25}#pReport table.matrix th:first-child,#pReport table.matrix td:first-child{width:21%}#pReport table.matrix th{font-size:9px;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;padding:4px 1px;vertical-align:bottom}#pReport table.matrix td{overflow-wrap:normal;letter-spacing:-.02em}}
-.notice{padding:10px 12px;border-radius:11px;background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.16);margin:8px 0;color:var(--ink2);font-size:12.5px}
+.notice{padding:10px 12px;border-radius:11px;background:rgba(255,154,31,.07);border:1px solid rgba(255,154,31,.16);margin:8px 0;color:var(--ink2);font-size:12.5px}
 .notice.warn{background:rgba(255,200,87,.07);border-color:rgba(255,200,87,.22)}.notice.bad{background:rgba(255,107,107,.08);border-color:rgba(255,107,107,.28)}.notice.pass{background:rgba(61,220,151,.07);border-color:rgba(61,220,151,.24)}
 .notice b{font-weight:750;color:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -294,8 +294,8 @@ table.plain td:last-child,table.plain th:last-child{text-align:left;font-family:
 #panelBody svg:not(.ic){width:100%;height:auto;max-height:370px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px}
 #panelBody svg text{font:11px var(--mono);fill:#9fb0bd}
 #panelBody svg line[stroke="#e3ebe8"]{stroke:rgba(255,255,255,.07)}#panelBody svg line[stroke="#8ca19a"],#panelBody svg line[stroke="#849b92"]{stroke:rgba(255,255,255,.25)}
-#panelBody svg circle[fill="#fff"]{fill:#0d1218}
-.tag{display:inline-block;padding:3px 8px;border-radius:7px;background:rgba(45,226,200,.12);color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:.06em;margin:2px}
+#panelBody svg circle[fill="#fff"]{fill:#101010}
+.tag{display:inline-block;padding:3px 8px;border-radius:7px;background:rgba(255,90,0,.12);color:var(--accent);font-size:10.5px;font-weight:700;letter-spacing:.06em;margin:2px}
 footer{color:var(--muted);font-size:11.5px;padding:18px 3px 4px}
 hr{border:0;border-top:1px solid var(--line);width:100%}
 canvas.sim{width:100%;height:300px;display:block;background:#f4f7f6;border:1px solid var(--line);border-radius:12px;filter:invert(.92) hue-rotate(180deg) saturate(1.3)}
@@ -306,12 +306,12 @@ canvas.sim{width:100%;height:300px;display:block;background:#f4f7f6;border:1px s
 .readouts b{display:block;font:650 10px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 details.formulas{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 15px}
 details.formulas summary{cursor:pointer;font-weight:700}
-details.formulas li{margin:6px 0;color:var(--ink2)}details.formulas code{font:12px var(--mono);background:rgba(45,226,200,.08);color:#bff5ea;padding:1px 6px;border-radius:5px;white-space:pre-wrap}
-pre.export{max-height:260px;overflow:auto;background:#05080b;color:#bff5ea;padding:11px;border-radius:11px;font:12px var(--mono);white-space:pre;border:1px solid var(--line)}
+details.formulas li{margin:6px 0;color:var(--ink2)}details.formulas code{font:12px var(--mono);background:rgba(255,90,0,.08);color:#ffd9b8;padding:1px 6px;border-radius:5px;white-space:pre-wrap}
+pre.export{max-height:260px;overflow:auto;background:#050505;color:#ffd9b8;padding:11px;border-radius:11px;font:12px var(--mono);white-space:pre;border:1px solid var(--line)}
 td.ok{background:rgba(61,220,151,.14);color:#b7f5d6}td.mid{background:rgba(255,200,87,.13);color:#ffe3a3}td.low{background:rgba(255,107,107,.13);color:#ffc2c2}td.best{outline:2px solid var(--accent);outline-offset:-2px}
-tr[style*="#dff1ed"]{background:rgba(45,226,200,.09)!important}
+tr[style*="#dff1ed"]{background:rgba(255,90,0,.09)!important}
 .matrix td,.matrix th{text-align:center!important;font-family:var(--mono);padding:5px 4px}.matrix td:first-child,.matrix th:first-child{text-align:left!important;font-family:inherit}
-.jumpbar{position:sticky;top:-16px;z-index:5;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;background:rgba(12,17,23,.92);backdrop-filter:blur(10px);padding:8px 0;margin-top:-8px}
+.jumpbar{position:sticky;top:-16px;z-index:5;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;background:rgba(15,15,15,.92);backdrop-filter:blur(10px);padding:8px 0;margin-top:-8px}
 .card,details.formulas{scroll-margin-top:60px}
 .pf{font-weight:800;padding:2px 7px;border-radius:6px}.pf.PASS{background:rgba(61,220,151,.16);color:var(--pass)}.pf.FAIL{background:rgba(255,107,107,.17);color:var(--bad)}
 .recomputing .k-res,.recomputing .k-plot{position:relative}
@@ -343,7 +343,7 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
  #topbar{position:sticky;top:0;height:54px;gap:8px;padding:0 10px}
  .brand{flex:1;min-width:0}.brand>div{min-width:0}.brand h1{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}.brand small,#projName,#progRing .pl,.tbtn .tl,.tbtn kbd,.switch .tl,.tb-spacer{display:none}
  .tbtn{padding:0 9px}#progRing svg{width:28px!important;height:28px}#progRing b{font-size:11.5px}
- #rail{position:sticky;top:54px;flex-direction:row;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line);background:rgba(7,9,12,.88);backdrop-filter:blur(14px);z-index:20}
+ #rail{position:sticky;top:54px;flex-direction:row;padding:8px 10px;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line);background:rgba(10,10,10,.88);backdrop-filter:blur(14px);z-index:20}
  .rsteps{flex-direction:row;gap:4px}
  .rstep{grid-template-columns:28px auto;padding:5px 9px 5px 5px;width:auto;gap:7px}
  .rstep .tx{display:block}.rstep .s{display:none}.rstep .t{font-size:12px;white-space:nowrap}
@@ -354,7 +354,7 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
  body.panel-collapsed #panel{display:flex}#panelOpen,.ph-tools .hide-m{display:none!important}
  #panelBody{overflow:visible;padding:14px 12px 20px}
  #panelHead{padding:14px 12px 10px}#panelHead h2{font-size:19px}
- #panelFoot{position:sticky;bottom:0;z-index:15;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,9,12,.9);padding:10px 12px}
+ #panelFoot{position:sticky;bottom:0;z-index:15;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,10,.9);padding:10px 12px}
  #vpTools{top:auto;bottom:10px;right:8px;gap:2px;padding:2px}.vbtn{height:26px;min-width:26px;padding:0 6px;font-size:10.5px}#vpTools .vbtn{height:26px;padding:0 6px;font-size:10.5px}#vpTools .vbtn[data-v=grid],#vpTools .vbtn[data-v=right],#vpTools .vbtn[data-v=front]{display:none}
  body.rail-mini .rstep{grid-template-columns:28px auto;padding:5px 9px 5px 5px}body.rail-mini .rstep .tx{display:block}
  #vpTitle{left:10px;top:10px;padding:6px 10px}#vpTitle .sub{display:none}
@@ -368,11 +368,11 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
 }
 </style></head>
 <body class="guided"><a class="skip" href="#stepHost">Skip to the design steps</a>
-<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true"><defs><linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2de2c8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true"><defs><linearGradient id="gradAccent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a00"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient></defs></svg>
 <div id="app">
 <header id="topbar">
- <div class="brand"><svg width="32" height="32" viewBox="28 70 462 430" aria-hidden="true" style="width:32px;height:30px"><defs><linearGradient id="mtdg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2de2c8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><linearGradient id="mtdg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2de2c8"/></linearGradient></defs><path fill="url(#mtdg1)" fill-rule="evenodd" d="M274.29 240.42L303.13 224.92 L319.32 245.65 L297.31 269.89A123.00 123.00 0 0 1 304.81 285.86L337.52 284.42 L343.11 310.11 L312.76 322.40A123.00 123.00 0 0 1 312.59 340.05L342.69 352.94 L336.58 378.52 L303.91 376.42A123.00 123.00 0 0 1 296.09 392.24L317.61 416.91 L301.01 437.31 L272.49 421.24A123.00 123.00 0 0 1 258.58 432.11L267.27 463.68 L243.46 474.85 L224.73 448.00A123.00 123.00 0 0 1 207.48 451.75L201.62 483.96 L175.32 483.70 L170.09 451.38A123.00 123.00 0 0 1 152.93 447.28L133.66 473.76 L110.08 462.11 L119.40 430.72A123.00 123.00 0 0 1 105.71 419.58L76.87 435.08 L60.68 414.35 L82.69 390.11A123.00 123.00 0 0 1 75.19 374.14L42.48 375.58 L36.89 349.89 L67.24 337.60A123.00 123.00 0 0 1 67.41 319.95L37.31 307.06 L43.42 281.48 L76.09 283.58A123.00 123.00 0 0 1 83.91 267.76L62.39 243.09 L78.99 222.69 L107.51 238.76A123.00 123.00 0 0 1 121.42 227.89L112.73 196.32 L136.54 185.15 L155.27 212.00A123.00 123.00 0 0 1 172.52 208.25L178.38 176.04 L204.68 176.30 L209.91 208.62A123.00 123.00 0 0 1 227.07 212.72L246.34 186.24 L269.92 197.89 L260.60 229.28ZM142.40 330.00 a47.60 47.60 0 1 0 95.20 0 a47.60 47.60 0 1 0 -95.20 0ZM266.24 326.78 a16.10 16.10 0 1 0 32.20 0 a16.10 16.10 0 1 0 -32.20 0ZM205.50 416.83 a16.10 16.10 0 1 0 32.20 0 a16.10 16.10 0 1 0 -32.20 0ZM101.09 386.89 a16.10 16.10 0 1 0 32.20 0 a16.10 16.10 0 1 0 -32.20 0ZM97.30 278.33 a16.10 16.10 0 1 0 32.20 0 a16.10 16.10 0 1 0 -32.20 0ZM199.37 241.18 a16.10 16.10 0 1 0 32.20 0 a16.10 16.10 0 1 0 -32.20 0Z"/><path fill="url(#mtdg2)" fill-rule="evenodd" d="M309.07 226.65L277.09 233.51 L268.56 207.24 L298.46 194.00A73.00 73.00 0 0 1 299.03 177.73L270.12 162.43 L280.47 136.83 L311.89 145.90A73.00 73.00 0 0 1 322.78 133.81L310.47 103.51 L334.85 90.55 L353.09 117.69A73.00 73.00 0 0 1 369.20 115.43L379.25 84.31 L406.26 90.05 L402.78 122.56A73.00 73.00 0 0 1 416.59 131.19L444.29 113.81 L461.29 135.57 L437.72 158.24A73.00 73.00 0 0 1 442.75 173.72L475.14 178.21 L474.18 205.81 L441.55 208.03A73.00 73.00 0 0 1 435.46 223.12L457.38 247.38 L438.91 267.90 L412.49 248.63A73.00 73.00 0 0 1 398.12 256.27L399.32 288.95 L371.97 292.80 L364.12 261.05A73.00 73.00 0 0 1 348.20 257.67L328.11 283.47 L304.70 268.84 L319.09 239.47ZM340.64 188.40 a30.60 30.60 0 1 0 61.20 0 a30.60 30.60 0 1 0 -61.20 0Z"/></svg>
-  <div><h1>Mechanical Transmission Designer</h1><small>Created by Shivam Salunkhe</small></div></div>
+ <div class="brand"><svg width="32" height="32" viewBox="-390 -390 780 780" role="img" aria-label="Transmopal logo" style="width:32px;height:32px"><defs><linearGradient id="tmg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff4d00"/></linearGradient></defs><circle r="330" fill="none" stroke="url(#tmg1)" stroke-width="100"/><path d="M-150 -118 H150 M0 -118 V160" fill="none" stroke="#fff" stroke-width="90" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h1>Transmopal</h1><small>Created by Shivam Salunkhe</small></div></div>
  <input id="projName" aria-label="Project name" value="My transmission project" spellcheck="false">
  <button class="tbtn" id="newDesign" title="Start a new design (clears this project after confirmation)"><span>＋</span><span class="tl">New design</span></button>
  <div class="tb-spacer"></div>
@@ -381,7 +381,7 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
  <button class="tbtn" id="cmdBtn" title="All calculators and actions (Ctrl/⌘ K)"><span>⌕</span><span class="tl">Calculators</span><kbd>Ctrl K</kbd></button>
  <button class="tbtn round" id="helpBtn" title="Help, validation report and design notes" aria-haspopup="true">?</button>
 </header>
-<nav id="rail" aria-label="Design journey"><div class="rail-label">DESIGN JOURNEY</div><div class="rsteps" id="railSteps"></div><div class="rail-foot">Preliminary design aid — verify before safety-critical use.<br>Created by <b>Shivam Salunkhe</b></div></nav>
+<nav id="rail" aria-label="Design journey"><div class="rail-label">DESIGN JOURNEY</div><div class="rsteps" id="railSteps"></div><div class="rail-foot">Results are estimates — verify before you build or sell.<br>Created by <b>Shivam Salunkhe</b></div></nav>
 <main id="stage"><div id="viewport">
  <canvas id="vp3d" tabindex="0" aria-label="3D viewport — drag to rotate, right-drag or shift-drag to pan, wheel to zoom, double-click a part to focus"></canvas>
  <canvas id="vp2d" aria-label="2D kinematic simulation (3D unavailable)"></canvas>
@@ -625,7 +625,7 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
 <div class="card"><div class="stats" id="validationStats"></div><div id="validationTable" class="tablewrap"></div></div>
 </section>
 <div id="moduleSections"></div>
-<footer>Mechanical Transmission Designer · © 2026 Shivam Kishor Salunkhe · Free for non-commercial use only (see Help → About &amp; licenses) · Offline single-file calculator · All calculations run locally in your browser. All results are estimates: verify them yourself before you build, print, sell or rely on anything made with this tool, and never rely on it alone for safety-critical parts. A PASS mark means only that a simplified screening check was met. Save a copy of this HTML file to retain it.</footer>
+<footer>Transmopal · © 2026 Shivam Kishor Salunkhe · Free for non-commercial use only (see Help → About &amp; licenses) · Offline single-file calculator · All calculations run locally in your browser. All results are estimates: verify them yourself before you build, print, sell or rely on anything made with this tool, and never rely on it alone for safety-critical parts. A PASS mark means only that a simplified screening check was met. Save a copy of this HTML file to retain it.</footer>
   </div>
  </div>
  <div id="panelFoot"><button class="pbtn" id="stepBack">← Back</button><div class="grow" id="footInfo"></div><button class="pbtn primary" id="stepNext">Next →</button></div>
@@ -652,7 +652,7 @@ body.rail-mini{--railW:74px}body.rail-mini .rstep{grid-template-columns:34px;jus
  <button data-help="workflow">▤ Project dashboard &amp; save / restore</button>
  <button data-help="palette">⌕ All calculators (Ctrl/⌘ K)</button>
  <button data-help="keys">⌨ Keyboard &amp; mouse</button>
- <hr><div class="about"><b style="color:var(--ink2)">Mechanical Transmission Designer</b><br>© 2026 Shivam Kishor Salunkhe. Free for non-commercial use only. Offline: your designs never leave this PC. All results are estimates and are not certified: verify them yourself before you build, print, sell or rely on anything made with this tool, and never rely on it alone for safety-critical parts. A PASS mark means only that a simplified screening check was met. Privacy, licences and contact: Help → About &amp; licenses. SOLIDWORKS and other names are trademarks of their owners; no affiliation is implied.</div>
+ <hr><div class="about"><b style="color:var(--ink2)">Transmopal</b><br>© 2026 Shivam Kishor Salunkhe. Free for non-commercial use only. Offline: your designs never leave this PC. All results are estimates and are not certified: verify them yourself before you build, print, sell or rely on anything made with this tool, and never rely on it alone for safety-critical parts. A PASS mark means only that a simplified screening check was met. Privacy, licences and contact: Help → About &amp; licenses. SOLIDWORKS and other names are trademarks of their owners; no affiliation is implied.</div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -4908,7 +4908,7 @@ void main() {
 </script>
 <script>
 "use strict";
-// ===================== Mechanical Transmission Designer =====================
+// ===================== Transmopal =====================
 // Based on PrecisionDrive V9 by Shivam Salunkhe. Core (repaired V9) section.
 const $=id=>document.getElementById(id);
 // Registry of the declarative transmission modules (filled by the module section further below).
@@ -6205,14 +6205,14 @@ function swDesignTable(ex){const D=csvDelim(),vars=ex.vars.filter(v=>v[2]==='mm'
  const row=[csvCell('Default',false),csvCell(`MTD-${ex.prefix}-${ex.part}`,false),csvCell(ascii(`${ex.title||ex.part} (generated)`),false),...vars.map(v=>csvCell(swNum(v[1]),true))].join(D);
  return '﻿'+[csvCell(`Design Table for: MTD_${ex.part}`,false),head,row].join('\r\n')+'\r\n';}
 function swXYZ(curve){return curve.pts.filter(p=>p.every(Number.isFinite)).map(p=>p.map(c=>(+c).toFixed(4)).join('\t')).join('\r\n')+'\r\n';}
-function swMates(ex){const w=[34,44,30];const pad=(s,k)=>String(s).padEnd(k);let t=`SOLIDWORKS mate / assembly sheet - ${ex.title||ex.part}\r\nGenerated by Mechanical Transmission Designer - values in mm and degrees (MMGS)\r\n\r\n`+pad('Mate type',w[0])+pad('References',w[1])+pad('Value',w[2])+'Note\r\n'+'-'.repeat(130)+'\r\n';
+function swMates(ex){const w=[34,44,30];const pad=(s,k)=>String(s).padEnd(k);let t=`SOLIDWORKS mate / assembly sheet - ${ex.title||ex.part}\r\nGenerated by Transmopal - values in mm and degrees (MMGS)\r\n\r\n`+pad('Mate type',w[0])+pad('References',w[1])+pad('Value',w[2])+'Note\r\n'+'-'.repeat(130)+'\r\n';
  ex.mates.forEach(m=>{t+=pad(ascii(m[0]),w[0])+pad(ascii(m[1]),w[1])+pad(ascii(m[2]),w[2])+ascii(m[3]||'')+'\r\n';});return ascii(t);}
 // R3 (FEEDBACK §11): the macro is a plain-text VBA MODULE SOURCE (.bas) for the VBA editor's File > Import — never an executable
 // script type (.vbs/.js/.bat/.ps1/.swp). Early-bound SolidWorks types, an Attribute VB_Name header (so the import names the module),
 // no CreateObject / shell / file-system / network calls. It is NOT inside the zip (see Exporter.zipAll) — offered as a separate,
 // optional download; the macro-free path is Tools > Equations > Import of the _equations.txt file.
 function swMacro(ex){const q='"';const mod=`MTD_${ex.prefix}_Globals`.replace(/[^A-Za-z0-9_]/g,'_');const lines=ex.vars.map(v=>`    idx = swEqnMgr.Add2(-1, ${q}${q}${q}${swName(ex,v)}${q}${q} = ${swNum(v[1])}${swUnit(v)}${q}, True)`);
- return ascii(`Attribute VB_Name = "${mod}"\r\n' Mechanical Transmission Designer - ${ex.title||ex.part}\r\n' Adds ${ex.vars.length} global variables (${ex.prefix}_*) to the ACTIVE SOLIDWORKS part/assembly via IEquationMgr.Add2.\r\n' Plain VBA module source. In SOLIDWORKS: Tools > Macro > New... (save as .swp), then in the VBA editor:\r\n'   File > Import File... > select this .bas file, then run "main" (F5). Review the values first.\r\n' Assumes MMGS document units (mm, deg). Existing variables with the same names are not overwritten.\r\n' No file, shell or network access.\r\nOption Explicit\r\n\r\nSub main()\r\n    Dim swApp As SldWorks.SldWorks\r\n    Dim swModel As SldWorks.ModelDoc2\r\n    Dim swEqnMgr As SldWorks.EquationMgr\r\n    Dim idx As Long\r\n    Set swApp = Application.SldWorks\r\n    Set swModel = swApp.ActiveDoc\r\n    If swModel Is Nothing Then\r\n        MsgBox "Open a part or assembly first."\r\n        Exit Sub\r\n    End If\r\n    Set swEqnMgr = swModel.GetEquationMgr\r\n${lines.join('\r\n')}\r\n    swModel.ForceRebuild3 False\r\n    MsgBox "${ex.vars.length} global variables added (${ex.prefix}_*)."\r\nEnd Sub\r\n`);}
+ return ascii(`Attribute VB_Name = "${mod}"\r\n' Transmopal - ${ex.title||ex.part}\r\n' Adds ${ex.vars.length} global variables (${ex.prefix}_*) to the ACTIVE SOLIDWORKS part/assembly via IEquationMgr.Add2.\r\n' Plain VBA module source. In SOLIDWORKS: Tools > Macro > New... (save as .swp), then in the VBA editor:\r\n'   File > Import File... > select this .bas file, then run "main" (F5). Review the values first.\r\n' Assumes MMGS document units (mm, deg). Existing variables with the same names are not overwritten.\r\n' No file, shell or network access.\r\nOption Explicit\r\n\r\nSub main()\r\n    Dim swApp As SldWorks.SldWorks\r\n    Dim swModel As SldWorks.ModelDoc2\r\n    Dim swEqnMgr As SldWorks.EquationMgr\r\n    Dim idx As Long\r\n    Set swApp = Application.SldWorks\r\n    Set swModel = swApp.ActiveDoc\r\n    If swModel Is Nothing Then\r\n        MsgBox "Open a part or assembly first."\r\n        Exit Sub\r\n    End If\r\n    Set swEqnMgr = swModel.GetEquationMgr\r\n${lines.join('\r\n')}\r\n    swModel.ForceRebuild3 False\r\n    MsgBox "${ex.vars.length} global variables added (${ex.prefix}_*)."\r\nEnd Sub\r\n`);}
 const SW_GUIDE=[['Global variables','Tools > Equations > Import... > select the _equations.txt file (or run the VBA macro). Then set a sketch dimension to ="PREFIX_Name".'],['Curves','Insert > Curve > Curve Through XYZ Points > Browse... > select the .txt; tick "Closed curve" for closed profiles (the first point is not repeated in the file). Then Convert Entities in a sketch.'],['Design table','Open the CSV in Excel, save as .xlsx, then Insert > Tables > Excel Design Table > From file. Headers $VALUE@Name@equations drive the imported global variables (import the equations first).'],['Mates','Insert > Mate > Mechanical tab (Gear, Rack Pinion, Screw, Cam, Slot). Type the value from the mate sheet; check the preview and toggle Reverse if the direction is wrong.']];
 function swNotes(ex){let t=`SOLIDWORKS feasibility notes - ${ex.title||ex.part}\r\nAll values assume MMGS document units (mm, deg).${SWOPT.units?' Equations carry explicit mm/deg suffixes.':''}\r\n\r\nFeature mapping:\r\n`;(ex.features||[]).forEach(f=>t+=` - ${f[0]}: ${f[1]}\r\n`);t+=`\r\nToolbox / library: ${ex.toolbox||'-'}\r\n\r\nHow to import:\r\n`;SW_GUIDE.forEach(([a,b])=>t+=` - ${a}: ${b}\r\n`);t+=` - CSV: ${SWOPT.delim===','?'comma-separated, decimal point':SWOPT.delim===';'?'semicolon-separated, decimal POINT (in German Excel use Data > From Text/CSV and set decimal separator "." or switch the option)':'semicolon-separated, decimal COMMA (German/EU Excel)'}.\r\n`;return ascii(t);}
 function swCardHTML(prefix){return `<div class="card"><h2>SolidWorks integration</h2><div class="fieldgrid" style="margin-bottom:8px"><div class="field"><label><input type="checkbox" id="${prefix}-swo-units" style="width:auto"${SWOPT.units?' checked':''}> Append units (mm / deg) to equations</label></div><div class="field"><label for="${prefix}-swo-dt">Design-table headers</label><select id="${prefix}-swo-dt"><option value="eq"${SWOPT.dt==='eq'?' selected':''}>$VALUE@Name@equations (drives global variables)</option><option value="sketch"${SWOPT.dt==='sketch'?' selected':''}>Name@Sketch1 (sketch dimensions)</option></select></div><div class="field"><label for="${prefix}-swo-delim">CSV format</label><select id="${prefix}-swo-delim"><option value=";"${SWOPT.delim===';'?' selected':''}>Semicolon ; decimal point (default)</option><option value=";,"${SWOPT.delim===';,'?' selected':''}>Semicolon ; decimal comma (German Excel)</option><option value=","${SWOPT.delim===','?' selected':''}>Comma , decimal point</option></select></div></div><div class="hint">Exported files are ASCII-only and assume MMGS document units. Semicolon CSV opens in columns in German/EU Excel; with "decimal point" the numbers keep a "." (set Excel's decimal separator or choose "decimal comma").</div><div id="${prefix}-sw"></div></div>`;}
@@ -8693,7 +8693,7 @@ document.querySelectorAll('#toolHost section.tool').forEach(sec=>{const aside=se
   const pass=Object.values(J.status).filter(x=>x==='pass'||x==='warn').length,pct=Math.round(pass/8*100);$('prPct').textContent=pct+'%';$('prFg').style.strokeDashoffset=String(94.25*(1-pct/100));},
  setStatus(k,st){const J=this.J,old=J.status[k];J.status[k]=st;if(old!==st){this.renderRail();if(st==='pass'&&old!=='pass')this.celebrate(k);}},
  celebrate(k){const el=$('railSteps').querySelector(`.rstep[data-step="${k}"]`);if(!el)return;el.classList.add('glow');setTimeout(()=>el.classList.remove('glow'),1200);
-  const b=document.createElement('span');b.className='burst';const cols=['#2de2c8','#38bdf8','#ffb547','#3ddc97','#fff'];for(let i=0;i<14;i++){const s=document.createElement('i'),a=TAU*i/14,r=26+Math.random()*22;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.background=cols[i%5];b.appendChild(s);}el.appendChild(b);setTimeout(()=>b.remove(),1000);},
+  const b=document.createElement('span');b.className='burst';const cols=['#ff5a00','#ff9a1f','#ffb547','#3ddc97','#fff'];for(let i=0;i<14;i++){const s=document.createElement('i'),a=TAU*i/14,r=26+Math.random()*22;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.background=cols[i%5];b.appendChild(s);}el.appendChild(b);setTimeout(()=>b.remove(),1000);},
  // ---------------- navigation ----------------
  go(k,first){k=clamp(Math.round(k)||1,1,8);const J=this.J,prevK=J.step;if(document.body.classList.contains('tooling'))this.closeTool(true);
   if(!first&&J.step===3&&k>3)this.adoptDesign();
@@ -9068,7 +9068,7 @@ const Exporter={slug(){return (project.name||'transmission').replace(/[^a-z0-9_-
  partSTL(p){return stlBinary(this.entries(p,false),p.name);},
  assemblySTL(){const THREE=window.THREE,asm=Journey.asm;if(!asm)return new Uint8Array(84);const rot=new THREE.Matrix4().makeRotationX(Math.PI/2);const all=[];asm.parts.forEach(p=>{if(p.visible===false)return;p.dyn&&p.dyn.updateMatrix();this.entries(p,true).forEach(e=>all.push({geo:e.geo,matrix:rot.clone().multiply(e.matrix)}));});return stlBinary(all,'assembly');},
  readme(withStep=true){const c=CAT(Journey.mech()),tab=Journey.designTab(),ex=$(tab+'-sw')?._ex;const pre=ex?ex.prefix:'MTD';
-  return ascii(`MECHANICAL TRANSMISSION DESIGNER - EXPORT PACK\r\nProject: ${project.name}\r\nMechanism: ${c.n}\r\nCreated: ${new Date().toISOString()}\r\nCreated by Shivam Salunkhe's Mechanical Transmission Designer (offline). All results are estimates. Verify them yourself before you build, print, sell or rely on anything made from this pack. A PASS mark only means a simplified screening check was met.\r\n\r\nCONTENTS\r\n STL/         binary STL, millimetres, one file per printed part (part frame: Z = rotation/extrusion axis) + full assembly (Z up)\r\n ${withStep?'STEP/        real solid models from the CAD kernel (millimetres): one file per part + the whole assembly\r\n':''} SolidWorks/  ${pre}_equations.txt, ${pre}_design_table.csv, ${pre}_mates.txt, ${pre}_sw_notes.txt, Curve-Through-XYZ .txt files (data only - no macros)\r\n BOM.csv      parts list of the 3D assembly (same rows as step 6; UTF-8, ${SWOPT.delim===','?'comma':'semicolon'} separated)\r\n BOM_checklist.csv  generic sourcing checklist (fasteners, consumables)\r\n validation_report.txt  built-in formula self-tests\r\n project.json design parameters (data only)\r\n ${this.withSnapshot?this.slug()+'_project.html  the app with this project embedded (only when you ticked it) - open it in a browser to continue editing\r\n':''}\r\nEXTRACTING ON WINDOWS\r\n This archive contains ONLY data files (txt, csv, stl, json). It contains no macro, script or executable file.\r\n Files downloaded from a browser carry the 'Mark of the Web': before extracting, right-click the .zip > Properties >\r\n tick 'Unblock' > OK, then right-click > Extract All. Open the .txt/.csv files from the extracted folder.\r\n The optional SolidWorks VBA macro is NOT in this zip on purpose: script-like files inside downloaded archives are\r\n flagged and quarantined by Windows Defender heuristics. Download it separately from the app (SolidWorks card)\r\n only if you want it; the macro-free route below does the same job.\r\n\r\nSOLIDWORKS IMPORT - STEP BY STEP (document units MMGS: Tools > Options > Document Properties > Units)\r\n 1. Global variables: New Part > Tools > Equations > Import... > SolidWorks/${pre}_equations.txt (no macro needed).\r\n    Optional: the separately downloaded ${pre}_globals_macro.bas - Tools > Macro > New, then in the VBA editor File > Import File.\r\n    If the import rejects the unit suffixes, untick "Append units (mm / deg)" in the app and export again.\r\n 2. Link dimensions: Smart Dimension, type ="${pre}_Name" to drive a sketch dimension from a global variable.\r\n 3. Profiles: Insert > Curve > Curve Through XYZ Points > Browse > the .txt curve; tick "Closed curve" for closed profiles\r\n    (the first point is not repeated). Convert Entities into a sketch, then Extrude.\r\n 4. Design table: open ${pre}_design_table.csv in Excel, save as .xlsx, Insert > Tables > Excel Design Table > From file.\r\n 5. STL as reference geometry: File > Open > file type "Mesh Files (*.stl)" > Options: Import as Solid Body (or Graphics Body), Units: Millimeters.\r\n    Mesh bodies are for visual reference / interference checks - rebuild features parametrically from the equations and curves.\r\n 6. Mates: Insert > Mate > Mechanical (Gear, Rack Pinion, Screw, Cam, Slot) with the values in ${pre}_mates.txt; check the preview and toggle Reverse if needed.\r\n\r\n3D PRINTING\r\n Print the part STLs in the orientation shown in step 7 of the app (best orientation per part type).\r\n All print settings are starting points - calibrate with fit and tooth/thread coupons first.\r\n`);},
+  return ascii(`TRANSMOPAL - EXPORT PACK\r\nProject: ${project.name}\r\nMechanism: ${c.n}\r\nCreated: ${new Date().toISOString()}\r\nCreated by Shivam Salunkhe's Transmopal (offline). All results are estimates. Verify them yourself before you build, print, sell or rely on anything made from this pack. A PASS mark only means a simplified screening check was met.\r\n\r\nCONTENTS\r\n STL/         binary STL, millimetres, one file per printed part (part frame: Z = rotation/extrusion axis) + full assembly (Z up)\r\n ${withStep?'STEP/        real solid models from the CAD kernel (millimetres): one file per part + the whole assembly\r\n':''} SolidWorks/  ${pre}_equations.txt, ${pre}_design_table.csv, ${pre}_mates.txt, ${pre}_sw_notes.txt, Curve-Through-XYZ .txt files (data only - no macros)\r\n BOM.csv      parts list of the 3D assembly (same rows as step 6; UTF-8, ${SWOPT.delim===','?'comma':'semicolon'} separated)\r\n BOM_checklist.csv  generic sourcing checklist (fasteners, consumables)\r\n validation_report.txt  built-in formula self-tests\r\n project.json design parameters (data only)\r\n ${this.withSnapshot?this.slug()+'_project.html  the app with this project embedded (only when you ticked it) - open it in a browser to continue editing\r\n':''}\r\nEXTRACTING ON WINDOWS\r\n This archive contains ONLY data files (txt, csv, stl, json). It contains no macro, script or executable file.\r\n Files downloaded from a browser carry the 'Mark of the Web': before extracting, right-click the .zip > Properties >\r\n tick 'Unblock' > OK, then right-click > Extract All. Open the .txt/.csv files from the extracted folder.\r\n The optional SolidWorks VBA macro is NOT in this zip on purpose: script-like files inside downloaded archives are\r\n flagged and quarantined by Windows Defender heuristics. Download it separately from the app (SolidWorks card)\r\n only if you want it; the macro-free route below does the same job.\r\n\r\nSOLIDWORKS IMPORT - STEP BY STEP (document units MMGS: Tools > Options > Document Properties > Units)\r\n 1. Global variables: New Part > Tools > Equations > Import... > SolidWorks/${pre}_equations.txt (no macro needed).\r\n    Optional: the separately downloaded ${pre}_globals_macro.bas - Tools > Macro > New, then in the VBA editor File > Import File.\r\n    If the import rejects the unit suffixes, untick "Append units (mm / deg)" in the app and export again.\r\n 2. Link dimensions: Smart Dimension, type ="${pre}_Name" to drive a sketch dimension from a global variable.\r\n 3. Profiles: Insert > Curve > Curve Through XYZ Points > Browse > the .txt curve; tick "Closed curve" for closed profiles\r\n    (the first point is not repeated). Convert Entities into a sketch, then Extrude.\r\n 4. Design table: open ${pre}_design_table.csv in Excel, save as .xlsx, Insert > Tables > Excel Design Table > From file.\r\n 5. STL as reference geometry: File > Open > file type "Mesh Files (*.stl)" > Options: Import as Solid Body (or Graphics Body), Units: Millimeters.\r\n    Mesh bodies are for visual reference / interference checks - rebuild features parametrically from the equations and curves.\r\n 6. Mates: Insert > Mate > Mechanical (Gear, Rack Pinion, Screw, Cam, Slot) with the values in ${pre}_mates.txt; check the preview and toggle Reverse if needed.\r\n\r\n3D PRINTING\r\n Print the part STLs in the orientation shown in step 7 of the app (best orientation per part type).\r\n All print settings are starting points - calibrate with fit and tooth/thread coupons first.\r\n`);},
  async zipAll(withStep=true){const files=[],tab=Journey.designTab(),box=$(tab+'-sw'),ex=box?._ex,sl=this.slug();files.push({name:'README.txt',data:this.readme(withStep)});
   const fl=Journey.designFails?Journey.designFails():[];if(fl.length)files.push({name:'DESIGN_HAS_FAIL_ITEMS.txt',data:ascii('THIS DESIGN HAS FAIL ITEMS - do not print or buy parts before they are resolved.\r\n\r\n'+fl.map(x=>' - '+x).join('\r\n')+'\r\n')});
   Journey.printParts().forEach(p=>files.push({name:'STL/'+this.fname(p)+'.stl',data:this.partSTL(p)}));files.push({name:'STL/'+sl+'_assembly.stl',data:this.assemblySTL()});
@@ -9077,7 +9077,7 @@ const Exporter={slug(){return (project.name||'transmission').replace(/[^a-z0-9_-
   try{files.push({name:'BOM.csv',data:Journey.bomCSV()});}catch(e){mtdLog(e);}
   try{bom();files.push({name:'BOM_checklist.csv',data:window.bomCSV||''});}catch(e){}
   if(this.withSnapshot){try{files.push({name:sl+'_project.html',data:projectSnapshotHTML()});}catch(e){mtdLog(e);}}
-  try{const res=runValidation();files.push({name:'validation_report.txt',data:ascii(`Mechanical Transmission Designer - validation report\r\n${new Date().toISOString()}\r\n${res.filter(r=>r.ok).length}/${res.length} PASS\r\n\r\n`+res.map(r=>`[${r.ok?'PASS':'FAIL'}] ${r.group} - ${r.name}\r\n       expected ${r.exp} ${r.unit} +/-${r.tol}, computed ${r.got} (${r.ref||''})`).join('\r\n')+'\r\n')});}catch(e){}
+  try{const res=runValidation();files.push({name:'validation_report.txt',data:ascii(`Transmopal - validation report\r\n${new Date().toISOString()}\r\n${res.filter(r=>r.ok).length}/${res.length} PASS\r\n\r\n`+res.map(r=>`[${r.ok?'PASS':'FAIL'}] ${r.group} - ${r.name}\r\n       expected ${r.exp} ${r.unit} +/-${r.tol}, computed ${r.got} (${r.ref||''})`).join('\r\n')+'\r\n')});}catch(e){}
   saveAllModuleParams();files.push({name:'project.json',data:JSON.stringify(project,null,1)});
   files.forEach(f=>{if(typeof f.data==='string'&&!f.data.length)f.data='(empty)\r\n';});const z=zipStore(files);downloadBytes(sl+(fl.length?'_HAS_FAIL_ITEMS':'')+(withStep?'_export_pack.zip':'_stl_pack.zip'),z,'application/zip');Journey.J.dl=true;Journey.check8();toast(fl.length?`Export pack: ${files.length} files — FLAGGED: ${fl.length} FAIL item(s), see DESIGN_HAS_FAIL_ITEMS.txt`:`Export pack: ${files.length} files`);return files.map(f=>f.name);}};
 
@@ -9628,7 +9628,7 @@ function runValidation(){
  show('validationTable',`<table class="plain"><thead><tr><th>Module</th><th>Test case</th><th>Expected</th><th>Computed</th><th>Tolerance</th><th>Result</th></tr></thead><tbody>${res.map(r=>`<tr><td>${esc(r.group)}</td><td>${esc(r.name)}${r.kind==='consistency'?' <span class="tag">consistency</span>':''}<div class="hint">${esc(r.ref||'')}${r.err?' · error: '+esc(r.err):''}</div></td><td>${dp(r.exp)} ${esc(r.unit||'')}</td><td>${dp(r.got)} ${esc(r.unit||'')}</td><td>±${dp(r.tol)}</td><td><span class="pf ${r.ok?'PASS':'FAIL'}">${r.ok?'PASS':'FAIL'}</span></td></tr>`).join('')}</tbody></table>`);
  return res;}
 $('runValidation').onclick=runValidation;
-$('downloadValidation').onclick=()=>{const res=runValidation();downloadText('MTD_validation_report.txt',`Mechanical Transmission Designer — validation report\r\n${new Date().toISOString()}\r\n${res.filter(r=>r.ok).length}/${res.length} PASS\r\n\r\n`+res.map(r=>`[${r.ok?'PASS':'FAIL'}] ${r.group} — ${r.name}\r\n       expected ${r.exp} ${r.unit} ±${r.tol}, computed ${r.got} (${r.ref||''})`).join('\r\n')+'\r\n');};
+$('downloadValidation').onclick=()=>{const res=runValidation();downloadText('MTD_validation_report.txt',`Transmopal — validation report\r\n${new Date().toISOString()}\r\n${res.filter(r=>r.ok).length}/${res.length} PASS\r\n\r\n`+res.map(r=>`[${r.ok?'PASS':'FAIL'}] ${r.group} — ${r.name}\r\n       expected ${r.exp} ${r.unit} ±${r.tol}, computed ${r.got} (${r.ref||''})`).join('\r\n')+'\r\n');};
 liveJobs.validation=runValidation;
 $('bomDelim').value=SWOPT.delim;$('bomDelim').addEventListener('change',e=>{e.stopPropagation();SWOPT.delim=e.target.value;saveSWOPT();syncSWOptions();bom();});
 
@@ -9658,7 +9658,7 @@ gotoTab=function(tab){if(Journey.suppressNav)return;if(document.body.classList.c
 /* =====================================================================================
    CAD GEAR SOLIDS — real involute STEP from OpenCascade (CadQuery)
    -------------------------------------------------------------------------------------
-   Additive module for Mechanical Transmission Designer. The page is not modified:
+   Additive module for Transmopal. The page is not modified:
    this only adds a "Real STEP (OpenCascade)" button to the Gear pair and Rack &
    pinion cards and answers the desktop window's CADBUILD request.
 

@@ -1,10 +1,10 @@
-MECHANICAL TRANSMISSION DESIGNER — END USER LICENSE AGREEMENT
+TRANSMOPAL — END USER LICENSE AGREEMENT
 EULA version: 2
 Effective: December 2026 (version 2; replaces version 1 of 2 December 2026)
 
 Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved.
 
-Please read this agreement before installing or using Mechanical Transmission Designer
+Please read this agreement before installing or using Transmopal
 (the "Software"). By choosing "I accept", or by installing or using the Software, you agree
 to these terms. If you do not agree, do not install or use the Software.
 
@@ -31,7 +31,7 @@ to these terms. If you do not agree, do not install or use the Software.
      b) sell, rent, lease, lend or sublicense the Software, or charge any fee for it;
      c) distribute, publish or host copies of the installer or the installed program (share
         the official download link instead:
-        https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases);
+        https://github.com/shvmsalunkhe/transmopal/releases);
      d) remove or change any copyright notice, license text, credits or this agreement;
      e) present the Software, or a modified version, as your own work or as an official
         product of any other company.
@@ -83,7 +83,7 @@ to these terms. If you do not agree, do not install or use the Software.
    extent needed to debug such modifications.
 
 8. TRADEMARKS
-   "Mechanical Transmission Designer" is the Licensor's product name. SOLIDWORKS, Fusion,
+   "Transmopal" is the Licensor's product name. SOLIDWORKS, Fusion,
    SKF, Schaeffler, NSK, NTN, MISUMI, Bossard and other product or company names mentioned
    in the Software are trademarks of their respective owners. They are mentioned only to
    describe compatibility or to identify reference sources. The Software is not affiliated
@@ -121,4 +121,4 @@ to these terms. If you do not agree, do not install or use the Software.
    Contact: shvmsalunkhe@gmail.com
 
 Contact (licensing and commercial use): shvmsalunkhe@gmail.com
-Bugs and questions: https://github.com/shvmsalunkhe/mechanical-transmission-designer/issues
+Bugs and questions: https://github.com/shvmsalunkhe/transmopal/issues

@@ -16,12 +16,12 @@ internal static class Program
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 
         // One copy at a time: the app keeps its data in a single profile folder.
-        using var single = new Mutex(true, "MechanicalTransmissionDesigner.SingleInstance", out var isFirst);
+        using var single = new Mutex(true, "Transmopal.SingleInstance", out var isFirst);
         if (!isFirst)
         {
             MessageBox.Show(
-                "Mechanical Transmission Designer is already running.",
-                "Mechanical Transmission Designer",
+                "Transmopal is already running.",
+                "Transmopal",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
             return;

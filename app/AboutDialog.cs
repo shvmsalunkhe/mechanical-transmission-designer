@@ -6,7 +6,7 @@ namespace HtmlAppHost;
 /// privacy, credits for the open-source components, and the full notices.</summary>
 internal sealed class AboutDialog : Form
 {
-    private const string RepoUrl = "https://github.com/shvmsalunkhe/mechanical-transmission-designer";
+    private const string RepoUrl = "https://github.com/shvmsalunkhe/transmopal";
 
     public AboutDialog(string details)
     {
@@ -70,7 +70,7 @@ internal sealed class AboutDialog : Form
         var close = B("Close", Close);
         CancelButton = close;
 
-        var header = new Panel { Dock = DockStyle.Top, Height = 84, BackColor = Color.FromArgb(10, 13, 18) };
+        var header = new Panel { Dock = DockStyle.Top, Height = 84, BackColor = Color.FromArgb(10, 10, 10) };
         try
         {
             using var ls = System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("logo.png");
@@ -80,12 +80,12 @@ internal sealed class AboutDialog : Form
         catch { }
         header.Controls.Add(new Label
         {
-            Text = AppPaths.ProductName, ForeColor = Color.FromArgb(233, 239, 243), AutoSize = true, Left = 92, Top = 18,
+            Text = AppPaths.ProductName, ForeColor = Color.FromArgb(255, 255, 255), AutoSize = true, Left = 92, Top = 18,
             Font = new Font("Segoe UI Semibold", 15f),
         });
         header.Controls.Add(new Label
         {
-            Text = "Version " + AppPaths.CurrentVersionText, ForeColor = Color.FromArgb(135, 150, 164), AutoSize = true, Left = 94, Top = 50,
+            Text = "Version " + AppPaths.CurrentVersionText, ForeColor = Color.FromArgb(255, 154, 31), AutoSize = true, Left = 94, Top = 50,
         });
 
         Controls.Add(middle);

@@ -1,7 +1,7 @@
-# Mechanical Transmission Designer — Windows app
+# Transmopal — Windows app
 
 ## What runs
-`dist/standalone/MechanicalTransmissionDesigner.exe` — one file, no install.
+`dist/standalone/Transmopal.exe` — one file, no install.
 It embeds `app.html` (the original build9 page + the STEP export script, nothing
 visual changed), writes it to `%LOCALAPPDATA%\MechDesigner\app.html` and serves it
 from a tiny local web server on 127.0.0.1 so the page behaves exactly like in a browser.

@@ -1,7 +1,7 @@
 /* =====================================================================================
    CAD GEAR SOLIDS — real involute STEP from OpenCascade (CadQuery)
    -------------------------------------------------------------------------------------
-   Additive module for Mechanical Transmission Designer. The page is not modified:
+   Additive module for Transmopal. The page is not modified:
    this only adds a "Real STEP (OpenCascade)" button to the Gear pair and Rack &
    pinion cards and answers the desktop window's CADBUILD request.
 

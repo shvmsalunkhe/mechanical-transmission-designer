@@ -1,7 +1,7 @@
-; Mechanical Transmission Designer — per-user Windows installer (Inno Setup 6).
+; Transmopal — per-user Windows installer (Inno Setup 6).
 ;
 ; Built by scripts\release.ps1:
-;   ISCC.exe /DAppVersion=1.2.3 /DStage=<staged app folder> /DOut=<output folder> installer\MechanicalTransmissionDesigner.iss
+;   ISCC.exe /DAppVersion=1.2.3 /DStage=<staged app folder> /DOut=<output folder> installer\Transmopal.iss
 ;
 ; - Installs for the current user only (no admin prompt) into %LOCALAPPDATA%\Programs.
 ; - Ships the app (self-contained .NET, no runtime needed) and the frozen CAD kernel
@@ -29,9 +29,9 @@
   #define EulaVersion "0"
 #endif
 
-#define AppName "Mechanical Transmission Designer"
-#define AppExe "MechanicalTransmissionDesigner.exe"
-#define AppUrl "https://github.com/shvmsalunkhe/mechanical-transmission-designer"
+#define AppName "Transmopal"
+#define AppExe "Transmopal.exe"
+#define AppUrl "https://github.com/shvmsalunkhe/transmopal"
 
 [Setup]
 AppId={{8C3B5E1A-6F2D-4B7E-9A41-3D2C7F0B9E55}
@@ -54,7 +54,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0.17763
 OutputDir={#Out}
-OutputBaseFilename=MechanicalTransmissionDesigner-Setup
+OutputBaseFilename=Transmopal-Setup
 SetupIconFile=..\app\app.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -64,7 +64,7 @@ Compression=lzma2/max
 SolidCompression=yes
 LZMANumBlockThreads=4
 WizardStyle=modern
-AppMutex=MechanicalTransmissionDesigner.SingleInstance
+AppMutex=Transmopal.SingleInstance,MechanicalTransmissionDesigner.SingleInstance
 CloseApplications=yes
 RestartApplications=no
 
@@ -77,6 +77,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; the kernel is replaced as a whole so no stale module from an older version is left behind
 Type: filesandordirs; Name: "{app}\kernel"
+; upgrading from the old product name (Mechanical Transmission Designer): remove its program file and shortcuts
+Type: files; Name: "{app}\MechanicalTransmissionDesigner.exe"
+Type: files; Name: "{autoprograms}\Mechanical Transmission Designer.lnk"
+Type: files; Name: "{autodesktop}\Mechanical Transmission Designer.lnk"
 
 [Files]
 Source: "{#Stage}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion

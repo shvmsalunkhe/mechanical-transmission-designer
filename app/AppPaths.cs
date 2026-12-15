@@ -9,7 +9,7 @@ namespace HtmlAppHost;
 /// </summary>
 internal static class AppPaths
 {
-    public const string ProductName = "Mechanical Transmission Designer";
+    public const string ProductName = "Transmopal";
 
     /// <summary>Per-user data: %LOCALAPPDATA%\MechDesigner (WebView2 profile with the saved
     /// project, kernel setting, logs, backups). MTD_DATA_DIR overrides it for tests so a
@@ -23,7 +23,7 @@ internal static class AppPaths
     /// <summary>The folder the running exe is in (the install folder once installed).</summary>
     public static string InstallDir => Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
 
-    public static string ExePath => Environment.ProcessPath ?? Path.Combine(InstallDir, "MechanicalTransmissionDesigner.exe");
+    public static string ExePath => Environment.ProcessPath ?? Path.Combine(InstallDir, "Transmopal.exe");
 
     public static Version CurrentVersion { get; } = ReadVersion();
 

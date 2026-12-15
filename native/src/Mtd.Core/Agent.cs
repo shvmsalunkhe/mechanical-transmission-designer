@@ -29,7 +29,7 @@ public sealed class Agent
         var outDir = Path.Combine(ReportFolder, "agent-steps");
         try { if (Directory.Exists(outDir)) Directory.Delete(outDir, true); } catch { }
         Directory.CreateDirectory(outDir);
-        Say("Mechanical Transmission Designer — native self-test");
+        Say("Transmopal — native self-test");
         Say("date: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         Say("kernel: " + kernel.Describe());
         Check("CAD kernel found", kernel.Ready, kernel.Describe());

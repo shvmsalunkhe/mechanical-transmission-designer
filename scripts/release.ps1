@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Build, self-test and publish a release of Mechanical Transmission Designer.
+  Build, self-test and publish a release of Transmopal.
 
 .DESCRIPTION
   1. checks the page scripts (node --check of every <script> block)
@@ -80,8 +80,19 @@ if (Test-Path $py) {
     # No CadQuery Python on this PC. The notices can only change with the bundled kernel or the license
     # inputs, so accept them if none of those changed since the last release.
     $last = git describe --tags --abbrev=0
-    git diff --quiet $last -- kernel/*.py kernel/mtd-kernel.spec scripts/gen_notices.py legal/third-party THIRD-PARTY-NOTICES.txt
-    if ($LASTEXITCODE -ne 0) { Fail "kernel or license files changed since $last; set MTD_PY to a Python with cadquery to rebuild and check them" }
+    git diff --quiet $last -- kernel/*.py kernel/mtd-kernel.spec legal/third-party
+    $changed = ($LASTEXITCODE -ne 0)
+    # The notices file and its generator may differ from the last release only by the product name.
+    foreach ($f in 'scripts/gen_notices.py', 'THIRD-PARTY-NOTICES.txt') {
+        $tmp = Join-Path $env:TEMP ('mtd-old-' + [IO.Path]::GetFileName($f))
+        cmd /c "git show ${last}:$f > `"$tmp`""
+        $old = [IO.File]::ReadAllText($tmp, [Text.Encoding]::UTF8).Replace("`r`n", "`n")
+        $old = $old.Replace('Mechanical Transmission Designer', 'Transmopal').Replace('MECHANICAL TRANSMISSION DESIGNER', 'TRANSMOPAL').Replace('MechanicalTransmissionDesigner', 'Transmopal').Replace('shvmsalunkhe/mechanical-transmission-designer', 'shvmsalunkhe/transmopal')
+        $new = [IO.File]::ReadAllText((Join-Path $root $f), [Text.Encoding]::UTF8).Replace("`r`n", "`n")
+        if ($old.TrimEnd() -ne $new.TrimEnd()) { $changed = $true }
+        Remove-Item $tmp -ErrorAction SilentlyContinue
+    }
+    if ($changed) { Fail "kernel or license files changed since $last (beyond the product name); set MTD_PY to a Python with cadquery to rebuild and check them" }
     Write-Host "CadQuery Python not found: kernel and notices unchanged since $last, reusing them" -ForegroundColor Yellow
 }
 $eulaVersion = (Select-String -Path legal\EULA.txt -Pattern '^EULA version:\s*(\d+)' | Select-Object -First 1).Matches[0].Groups[1].Value
@@ -94,10 +105,10 @@ Step "app $Version"
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
     -p:DebugType=none -p:GenerateDocumentationFile=false -p:Version=$Version -o $stage
 if ($LASTEXITCODE -ne 0) { Fail 'dotnet publish failed' }
-Get-ChildItem $stage -Exclude 'MechanicalTransmissionDesigner.exe' | Remove-Item -Recurse -Force
+Get-ChildItem $stage -Exclude 'Transmopal.exe' | Remove-Item -Recurse -Force
 Copy-Item -Recurse "$root\kernel\out\mtd-kernel" "$stage\kernel"
 Remove-Item "$stage\kernel\kernel-src.sha256" -ErrorAction SilentlyContinue
-$exe = Join-Path $stage 'MechanicalTransmissionDesigner.exe'
+$exe = Join-Path $stage 'Transmopal.exe'
 
 # ---- 4. self-test (isolated data folder)
 function Run-App([string]$arguments, [hashtable]$envs, [int]$minutes) {
@@ -131,9 +142,9 @@ if (-not $SkipAgent) {
 
 # ---- 5. installer + checksums
 Step 'installer'
-& $iscc /Q "/DAppVersion=$Version" "/DEulaVersion=$eulaVersion" "/DStage=$stage" "/DOut=$out" installer\MechanicalTransmissionDesigner.iss
+& $iscc /Q "/DAppVersion=$Version" "/DEulaVersion=$eulaVersion" "/DStage=$stage" "/DOut=$out" installer\Transmopal.iss
 if ($LASTEXITCODE -ne 0) { Fail 'Inno Setup failed' }
-$setup = Get-Item "$out\MechanicalTransmissionDesigner-Setup.exe"
+$setup = Get-Item "$out\Transmopal-Setup.exe"
 $hash = (Get-FileHash $setup.FullName -Algorithm SHA256).Hash.ToLower()
 [IO.File]::WriteAllText("$out\SHA256SUMS.txt", "$hash  $($setup.Name)`n")
 Write-Host ("{0} {1:N0} MB  sha256 {2}" -f $setup.Name, ($setup.Length / 1MB), $hash)
@@ -151,17 +162,17 @@ function Retry([scriptblock]$cmd, [string]$what) {
     }
     Fail "$what failed; rerun the script's publish steps by hand (see docs/RELEASING.md)"
 }
-git tag -a $tag -m "Mechanical Transmission Designer $Version"
+git tag -a $tag -m "Transmopal $Version"
 Retry { git push origin HEAD } 'git push'
 Retry { git push origin $tag } 'tag push'
 $notesFile = Join-Path $build 'notes.md'
-$body = if ($Notes) { $Notes } else { "Mechanical Transmission Designer $Version" }
-$body += "`n`n**Download:** https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe (always the newest version)`n`nSelf-test: $(if ($result) { $result.Line } else { 'health check passed' })"
+$body = if ($Notes) { $Notes } else { "Transmopal $Version" }
+$body += "`n`n**Download:** https://github.com/shvmsalunkhe/transmopal/releases/latest/download/Transmopal-Setup.exe (always the newest version)`n`nSelf-test: $(if ($result) { $result.Line } else { 'health check passed' })"
 [IO.File]::WriteAllText($notesFile, $body)
 $flags = if ($Prerelease) { @('--prerelease') } else { @('--latest') }
 # Draft first, upload with retries, check the uploaded digest, and only then make it public:
 # the app never sees a release whose installer is missing or incomplete.
-Retry { gh release create $tag --draft --verify-tag --title "Mechanical Transmission Designer $Version" --notes-file $notesFile } 'create draft release'
+Retry { gh release create $tag --draft --verify-tag --title "Transmopal $Version" --notes-file $notesFile } 'create draft release'
 Retry { gh release upload $tag $setup.FullName "$out\SHA256SUMS.txt" --clobber } 'upload'
 $remote = (gh release view $tag --json assets | ConvertFrom-Json).assets | Where-Object name -eq $setup.Name
 if ($remote.digest -ne "sha256:$hash") { Fail "uploaded installer digest $($remote.digest) does not match $hash (release left as draft)" }

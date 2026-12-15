@@ -8,7 +8,7 @@ automatic updates off (*Help → Automatic updates*).
 ## Reporting a vulnerability
 
 Please do **not** open a public issue for a security problem. Report it privately through
-GitHub: [Report a vulnerability](https://github.com/shvmsalunkhe/mechanical-transmission-designer/security/advisories/new)
+GitHub: [Report a vulnerability](https://github.com/shvmsalunkhe/transmopal/security/advisories/new)
 (Security tab → *Report a vulnerability*), or e-mail shvmsalunkhe@gmail.com. Include the app version (*Help → About & licenses*),
 what you did, and what happened.
 

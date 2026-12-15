@@ -6,13 +6,13 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>MechanicalTransmissionDesigner</AssemblyName>
+    <AssemblyName>Transmopal</AssemblyName>
     <RootNamespace>HtmlAppHost</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <!-- Set by scripts/release.ps1 (-p:Version=x.y.z); the updater compares it with the release tag. -->
     <Version Condition="'$(Version)' == ''">0.0.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <Product>Mechanical Transmission Designer</Product>
+    <Product>Transmopal</Product>
     <Company>Shivam Salunkhe</Company>
     <Copyright>Copyright (c) 2026 Shivam Kishor Salunkhe. Non-commercial use only.</Copyright>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>

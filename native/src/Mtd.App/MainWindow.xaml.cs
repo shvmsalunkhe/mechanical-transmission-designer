@@ -170,7 +170,7 @@ public partial class MainWindow : Window
         {
             ClearScene(); _design = null;
             NotPorted.Visibility = Visibility.Visible;
-            NotPortedText.Text = $"{Mechs.First(m => m.id == mech).label} has not been ported to the native app yet (stage 3).\n\nThe v2 app (dist\\MechanicalTransmissionDesigner.exe) still designs and exports it.";
+            NotPortedText.Text = $"{Mechs.First(m => m.id == mech).label} has not been ported to the native app yet (stage 3).\n\nThe v2 app (dist\\Transmopal.exe) still designs and exports it.";
             ViewTitle.Text = Mechs.First(m => m.id == mech).label; ViewSub.Text = "not ported yet";
             Results.Children.Clear(); Checks.Children.Clear(); PartTree.Items.Clear();
             _firstRender?.TrySetResult(); return;
@@ -502,7 +502,7 @@ public partial class MainWindow : Window
     // =========================================================== project files
     static readonly JsonSerializerOptions JsonOpts = new() { IncludeFields = true, WriteIndented = true };
 
-    void OnNew(object s, RoutedEventArgs e) { _project = new Project(); _projectPath = null; SelectMech(_project.Mechanism); BuildFields(); ScheduleRecalc(); Title = "Mechanical Transmission Designer"; }
+    void OnNew(object s, RoutedEventArgs e) { _project = new Project(); _projectPath = null; SelectMech(_project.Mechanism); BuildFields(); ScheduleRecalc(); Title = "Transmopal"; }
 
     void OnOpen(object s, RoutedEventArgs e)
     {
@@ -515,7 +515,7 @@ public partial class MainWindow : Window
         try
         {
             _project = JsonSerializer.Deserialize<Project>(File.ReadAllText(path), JsonOpts) ?? new Project();
-            _projectPath = path; Title = $"{Path.GetFileNameWithoutExtension(path)} — Mechanical Transmission Designer";
+            _projectPath = path; Title = $"{Path.GetFileNameWithoutExtension(path)} — Transmopal";
             SelectMech(_project.Mechanism);
         }
         catch (Exception ex) { MessageBox.Show(this, "Could not open the project: " + ex.Message, "Open"); }
@@ -530,12 +530,12 @@ public partial class MainWindow : Window
     void SaveTo(string path)
     {
         File.WriteAllText(path, JsonSerializer.Serialize(_project, JsonOpts)); _projectPath = path;
-        Title = $"{Path.GetFileNameWithoutExtension(path)} — Mechanical Transmission Designer"; StatusText.Text = "Saved " + path;
+        Title = $"{Path.GetFileNameWithoutExtension(path)} — Transmopal"; StatusText.Text = "Saved " + path;
     }
 
     void OnExit(object s, RoutedEventArgs e) => Close();
     void OnAbout(object s, RoutedEventArgs e) =>
-        MessageBox.Show(this, "Mechanical Transmission Designer — native Windows app (preview)\n\nWPF + DirectX 3D view; STEP built by the OpenCascade (CadQuery) kernel in its own process.\nPorted mechanisms: spur and helical gear pairs.", "About");
+        MessageBox.Show(this, "Transmopal — native Windows app (preview)\n\nWPF + DirectX 3D view; STEP built by the OpenCascade (CadQuery) kernel in its own process.\nPorted mechanisms: spur and helical gear pairs.", "About");
 
     protected override void OnClosed(EventArgs e) { CompositionTarget.Rendering -= OnFrame; _jobCts?.Cancel(); base.OnClosed(e); }
 }

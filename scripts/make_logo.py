@@ -1,4 +1,4 @@
-"""Generates the Mechanical Transmission Designer logo (original artwork: two meshing gears).
+"""Generates the Transmopal logo and app icon (gear ring around a T, orange on black).
 
 Writes assets/logo.svg (badge), assets/logo-mark.svg (transparent), assets/logo-small.svg
 (fewer, bolder teeth for 16-32 px), then rasterises with Edge headless and builds
@@ -6,63 +6,37 @@ app/app.ico (16,24,32,48,64,128,256) plus assets/logo-512.png and assets/logo-ma
 
 Run with the CadQuery python (has Pillow):  python scripts/make_logo.py
 """
-import math, os, subprocess, struct, io, sys, tempfile
+import os, subprocess, struct, io, sys, tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 
-def gear_path(cx, cy, n, r_tip, r_root, phase, tip_w=0.19, root_w=0.34):
-    """Trapezoid-tooth spur gear outline. phase = angle (rad) of a tooth centre."""
-    p = 2 * math.pi / n
-    d = []
-    for k in range(n):
-        a = phase + k * p
-        pts = [(r_root, a - root_w * p), (r_tip, a - tip_w * p), (r_tip, a + tip_w * p), (r_root, a + root_w * p)]
-        xy = [(cx + r * math.cos(t), cy + r * math.sin(t)) for r, t in pts]
-        d.append(("M" if k == 0 else "A%.2f %.2f 0 0 1 " % (r_root, r_root)) + "%.2f %.2f" % xy[0])
-        d.append("L%.2f %.2f L%.2f %.2f L%.2f %.2f" % (*xy[1], *xy[2], *xy[3]))
-    d.append("Z")
-    return "".join(d)
-
-def ring(cx, cy, r):
-    return "M%.2f %.2f a%.2f %.2f 0 1 0 %.2f 0 a%.2f %.2f 0 1 0 %.2f 0Z" % (cx - r, cy, r, r, 2 * r, r, r, -2 * r)
+# Transmopal brand mark: orange gear ring around a white T, on black (brand: black #0A0A0A / orange #FF5A00).
+DEFS = ('<defs>'
+        '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1A1A"/><stop offset="1" stop-color="#000000"/></linearGradient>'
+        '<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A1F"/><stop offset="1" stop-color="#FF4D00"/></linearGradient>'
+        '<linearGradient id="tee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient>'
+        '<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF4D00" stop-opacity="0.35"/><stop offset="1" stop-color="#FF4D00" stop-opacity="0"/></radialGradient>'
+        '</defs>')
 
 def build(small=False, badge=True):
-    # Geometry: module m, gear 1 (big, lower left) and gear 2 (small, upper right).
-    n1, n2, m = (10, 7, 28) if small else (14, 9, 20)
-    add, ded = (0.72 * m, 0.85 * m)
-    r1, r2 = m * n1 / 2, m * n2 / 2
-    dist = r1 + r2
-    ang = math.radians(-38)
-    c1 = (190.0, 330.0)
-    if small:
-        c1 = (186.0, 334.0)
-    c2 = (c1[0] + dist * math.cos(ang), c1[1] + dist * math.sin(ang))
-    # Teeth: gear 1 has a tooth on the line of centres, gear 2 a gap there -> they mesh.
-    g1 = gear_path(*c1, n1, r1 + add, r1 - ded, ang)
-    g2 = gear_path(*c2, n2, r2 + add, r2 - ded, ang + math.pi + math.pi / n2)
-    hole1, hole2 = r1 * 0.34, r2 * 0.34
-    hub1 = ring(*c1, hole1)
-    hub2 = ring(*c2, hole2)
-    # Lightening holes on the big gear (omitted in the small variant)
-    extra = ""
-    if not small:
-        extra = "".join(ring(c1[0] + (r1 * 0.66) * math.cos(a), c1[1] + (r1 * 0.66) * math.sin(a), r1 * 0.115)
-                        for a in [ang + k * 2 * math.pi / 5 + math.pi / 5 for k in range(5)])
-    bg = ""
+    if small:   # 16-32 px: solid ring and a bold T, no teeth
+        ringsvg = ('<circle r="330" fill="none" stroke="url(#ring)" stroke-width="110"/>')
+        tw, dot = 92, ''
+    else:
+        ringsvg = ('<circle r="330" fill="none" stroke="url(#ring)" stroke-width="64" stroke-dasharray="58 58.9" opacity="0.95"/>'
+                   '<circle r="290" fill="none" stroke="url(#ring)" stroke-width="22"/>')
+        tw, dot = 64, '<circle cx="232" cy="-118" r="26" fill="#FF9A1F"/>'
+    bg = ''
     if badge:
-        bg = ('<rect width="512" height="512" rx="112" fill="url(#bg)"/>'
-              '<rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/>')
-    defs = ('<defs><linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2de2c8"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>'
-            '<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2de2c8"/></linearGradient>'
-            '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121a24"/><stop offset="1" stop-color="#06080b"/></linearGradient></defs>')
-    title = '<title>Mechanical Transmission Designer</title>'
-    body = ('<path fill="url(#g1)" fill-rule="evenodd" d="%s%s%s"/>' % (g1, hub1, extra) +
-            '<path fill="url(#g2)" fill-rule="evenodd" d="%s%s"/>' % (g2, hub2))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">'
-            + title + defs + bg + body + '</svg>\n')
+        bg = '<rect width="1080" height="1080" rx="240" fill="url(#bg)"/>' + ('' if small else '<circle cx="540" cy="540" r="470" fill="url(#glow)"/>')
+    body = ('<g transform="translate(540 540)">' + ringsvg +
+            '<path d="M-150 -118 H150 M0 -118 V160" fill="none" stroke="url(#tee)" stroke-width="%d" stroke-linecap="round" stroke-linejoin="round"/>' % tw
+            + dot + '</g>')
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080"><title>Transmopal</title>'
+            + DEFS + bg + body + '</svg>\n')
 
 def write(name, text):
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:

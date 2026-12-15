@@ -35,7 +35,7 @@ The script stops, and publishes nothing, if any step fails:
 | App | `dotnet publish` self-contained single file, version stamped |
 | Health check | the staged app migrates data, loads the page and gets an answer from the bundled kernel |
 | Agent | `MTD_AGENT=1`: every mechanism, every STEP export, every STEP imported back; `RESULT: n passed, 0 failed` required |
-| Installer | Inno Setup builds `MechanicalTransmissionDesigner-Setup.exe` + `SHA256SUMS.txt` |
+| Installer | Inno Setup builds `Transmopal-Setup.exe` + `SHA256SUMS.txt` |
 | Publish | tag `vX.Y.Z`, push, GitHub release marked **latest** (stable) |
 
 Self-tests run with `MTD_DATA_DIR=build\testdata`, so they never touch your own projects.
@@ -57,9 +57,9 @@ auto-update ignores (for testers who download it by hand).
 
 ## How the app updates
 
-- `app/Updater.cs` asks `https://api.github.com/repos/shvmsalunkhe/mechanical-transmission-designer/releases/latest`
+- `app/Updater.cs` asks `https://api.github.com/repos/shvmsalunkhe/transmopal/releases/latest`
   (6 s timeout; drafts and pre-releases are never returned there and are skipped anyway).
-- A newer version's `MechanicalTransmissionDesigner-Setup.exe` is downloaded to
+- A newer version's `Transmopal-Setup.exe` is downloaded to
   `%LOCALAPPDATA%\MechDesigner\updates\<version>\` and must match `SHA256SUMS.txt`.
 - On "Restart now", `app/UpdateApplier.cs` runs from a temporary copy of the current exe:
   backs up the data folder, moves the program folder aside, runs the installer silently,
@@ -67,7 +67,7 @@ auto-update ignores (for testers who download it by hand).
   rolls back (old program folder, data backup and uninstall entry restored; that version is
   not offered again). Everything is logged to `%LOCALAPPDATA%\MechDesigner\update.log`.
 - The asset name never changes, so
-  `https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe`
+  `https://github.com/shvmsalunkhe/transmopal/releases/latest/download/Transmopal-Setup.exe`
   always downloads the newest stable installer.
 
 ## Changing how data is stored

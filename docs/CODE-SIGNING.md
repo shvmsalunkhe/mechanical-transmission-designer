@@ -24,7 +24,7 @@ otherwise an OV certificate on a cloud-signing plan (avoids handling a USB token
 
 ## What would change in the release script
 
-1. After `dotnet publish`, sign `MechanicalTransmissionDesigner.exe` and `kernel\mtd-kernel.exe`.
+1. After `dotnet publish`, sign `Transmopal.exe` and `kernel\mtd-kernel.exe`.
 2. Inno Setup signs the installer and its uninstaller: add `SignTool=...` to `[Setup]` and define
    the tool with `ISCC /S"name=signtool sign /fd sha256 /tr http://timestamp.example /td sha256 $f"`.
 3. Always timestamp, so signatures stay valid after the certificate expires.

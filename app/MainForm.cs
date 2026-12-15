@@ -43,12 +43,12 @@ internal sealed class MainForm : Form
 
     public MainForm()
     {
-        _title = "Mechanical Transmission Designer";
+        _title = "Transmopal";
         Text = _title;
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(900, 600);
         Size = new Size(1440, 900);
-        BackColor = Color.FromArgb(18, 20, 24);
+        BackColor = Color.FromArgb(10, 10, 10);
         Icon = LoadAppIcon();
         DoubleBuffered = true;
 
@@ -69,8 +69,8 @@ internal sealed class MainForm : Form
     {
         var strip = new StatusStrip
         {
-            BackColor = Color.FromArgb(26, 29, 34),
-            ForeColor = Color.FromArgb(200, 205, 212),
+            BackColor = Color.FromArgb(20, 20, 20),
+            ForeColor = Color.FromArgb(208, 208, 208),
             SizingGrip = false,
             RenderMode = ToolStripRenderMode.System,
         };
@@ -81,7 +81,7 @@ internal sealed class MainForm : Form
         var spring = new ToolStripStatusLabel { Spring = true, Text = string.Empty };
         _zoom.BorderSides = ToolStripStatusLabelBorderSides.Left;
         _zoom.Text = "100%";
-        _zoom.ForeColor = Color.FromArgb(150, 158, 168);
+        _zoom.ForeColor = Color.FromArgb(163, 163, 163);
 
         strip.Items.Add(_status);
         strip.Items.Add(spring);
@@ -91,12 +91,12 @@ internal sealed class MainForm : Form
 
     private readonly Panel _updateBar = new()
     {
-        Dock = DockStyle.Top, Height = 40, Visible = false, BackColor = Color.FromArgb(242, 140, 40),
+        Dock = DockStyle.Top, Height = 40, Visible = false, BackColor = Color.FromArgb(255, 90, 0),
     };
     private readonly Label _updateText = new()
     {
         Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(12, 0, 0, 0),
-        ForeColor = Color.FromArgb(18, 20, 24), Font = new Font("Segoe UI Semibold", 10f), AutoEllipsis = true,
+        ForeColor = Color.FromArgb(10, 10, 10), Font = new Font("Segoe UI Semibold", 10f), AutoEllipsis = true,
     };
     private readonly ProgressBar _updateProgress = new() { Dock = DockStyle.Right, Width = 220 };
     private readonly Button _updateButton = new()
@@ -804,8 +804,8 @@ internal sealed class MainForm : Form
     {
         var menu = new MenuStrip
         {
-            BackColor = Color.FromArgb(26, 29, 34),
-            ForeColor = Color.FromArgb(220, 224, 230),
+            BackColor = Color.FromArgb(20, 20, 20),
+            ForeColor = Color.FromArgb(235, 235, 235),
             Renderer = new ToolStripProfessionalRenderer(new DarkColorTable()),
         };
 
@@ -1110,16 +1110,16 @@ internal sealed class MainForm : Form
 
     private sealed class DarkColorTable : ProfessionalColorTable
     {
-        public override Color MenuStripGradientBegin => Color.FromArgb(26, 29, 34);
-        public override Color MenuStripGradientEnd => Color.FromArgb(26, 29, 34);
-        public override Color MenuItemSelected => Color.FromArgb(52, 58, 68);
-        public override Color MenuItemBorder => Color.FromArgb(70, 78, 90);
-        public override Color MenuBorder => Color.FromArgb(70, 78, 90);
-        public override Color ToolStripDropDownBackground => Color.FromArgb(32, 36, 43);
-        public override Color ImageMarginGradientBegin => Color.FromArgb(32, 36, 43);
-        public override Color ImageMarginGradientMiddle => Color.FromArgb(32, 36, 43);
-        public override Color ImageMarginGradientEnd => Color.FromArgb(32, 36, 43);
-        public override Color SeparatorDark => Color.FromArgb(70, 78, 90);
-        public override Color SeparatorLight => Color.FromArgb(45, 50, 58);
+        public override Color MenuStripGradientBegin => Color.FromArgb(20, 20, 20);
+        public override Color MenuStripGradientEnd => Color.FromArgb(20, 20, 20);
+        public override Color MenuItemSelected => Color.FromArgb(60, 38, 24);
+        public override Color MenuItemBorder => Color.FromArgb(72, 72, 72);
+        public override Color MenuBorder => Color.FromArgb(72, 72, 72);
+        public override Color ToolStripDropDownBackground => Color.FromArgb(26, 26, 26);
+        public override Color ImageMarginGradientBegin => Color.FromArgb(26, 26, 26);
+        public override Color ImageMarginGradientMiddle => Color.FromArgb(26, 26, 26);
+        public override Color ImageMarginGradientEnd => Color.FromArgb(26, 26, 26);
+        public override Color SeparatorDark => Color.FromArgb(72, 72, 72);
+        public override Color SeparatorLight => Color.FromArgb(44, 44, 44);
     }
 }

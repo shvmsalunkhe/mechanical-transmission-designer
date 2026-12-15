@@ -3,7 +3,7 @@
 > embedded straight from `page/app.html` (no copy step). The installed app uses the bundled
 > frozen kernel (`kernel\mtd-kernel.exe` next to the app); see `RELEASING.md` for builds.
 
-# Mechanical Transmission Designer — handoff pack
+# Transmopal — handoff pack
 
 This folder is a complete, self-contained snapshot of the project as of
 2026-12-01, so work can continue elsewhere without the original machine.
@@ -12,7 +12,7 @@ This folder is a complete, self-contained snapshot of the project as of
 
 | Path | What it is |
 | --- | --- |
-| `dist/MechanicalTransmissionDesigner.exe` | **The built Windows app** — single file, self-contained (no .NET install needed). |
+| `dist/Transmopal.exe` | **The built Windows app** — single file, self-contained (no .NET install needed). |
 | `dist/app.html` | The page on its own (same bytes the exe embeds). Opens in a browser for design work; STEP export needs the kernel. |
 | `HtmlAppHost/` | The WinForms + WebView2 host source (C#). `app.html` is an **embedded resource** — editing the page means copying it here and rebuilding. |
 | `HtmlAppHost/CAD-KERNEL.md` | How the page talks to the OpenCascade kernel. |
@@ -38,7 +38,7 @@ The app contains its own test agent. Run it with an environment variable set:
 
 ```
 set MTD_AGENT=1
-dist\MechanicalTransmissionDesigner.exe
+dist\Transmopal.exe
 ```
 
 It builds all eight mechanisms, exports STEP through the kernel, checks the
@@ -108,7 +108,7 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
   -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o ..\dist
 copy /Y ..\cq\*.py <the cq folder the app uses>   (CAD menu → CAD kernel status shows it)
 set MTD_AGENT=1
-..\dist\MechanicalTransmissionDesigner.exe
+..\dist\Transmopal.exe
 type %LOCALAPPDATA%\MechDesigner\agent-report.txt
 ```
 The agent now also exports every toothed part per mechanism, checks the worm reaches

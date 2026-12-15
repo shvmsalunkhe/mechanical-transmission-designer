@@ -16,8 +16,8 @@ namespace HtmlAppHost;
 internal static class Updater
 {
     public const string Owner = "shvmsalunkhe";
-    public const string Repo = "mechanical-transmission-designer";
-    public const string InstallerPrefix = "MechanicalTransmissionDesigner-Setup";
+    public const string Repo = "transmopal";
+    public const string InstallerPrefix = "Transmopal-Setup";
     public const string SumsName = "SHA256SUMS.txt";
 
     /// <summary>MTD_UPDATE_API points the check at another server (used by the update tests).</summary>
@@ -37,7 +37,7 @@ internal static class Updater
     private static HttpClient NewClient(TimeSpan timeout)
     {
         var h = new HttpClient { Timeout = timeout };
-        h.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("MechanicalTransmissionDesigner", AppPaths.CurrentVersionText));
+        h.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Transmopal", AppPaths.CurrentVersionText));
         h.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         return h;
     }

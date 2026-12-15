@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace HtmlAppHost;
 
 /// <summary>
-/// Start-up animation: two gears mesh and spin up, the name fades in, then the card fades out
+/// Start-up animation: the Transmopal gear ring spins up around the T, the name fades in, then the card fades out
 /// (about 2.4 s). It runs on its own thread with its own message loop, so it never waits for,
 /// or slows down, the real start-up (WebView2, data check, ...) and keeps animating even when
 /// the main thread is busy. Click or any key skips it. When Windows "animation effects" are
@@ -39,13 +39,6 @@ internal static class Splash
 
     private sealed class SplashForm : Form
     {
-        // Logo geometry, same as assets/logo.svg (512 x 512 design box).
-        private const int N1 = 14, N2 = 9;
-        private const float M = 20f;
-        private static readonly PointF C1 = new(190f, 330f);
-        private static readonly float Ang = -38f * MathF.PI / 180f;
-        private static readonly PointF C2 = new(C1.X + M * (N1 + N2) / 2f * MathF.Cos(Ang), C1.Y + M * (N1 + N2) / 2f * MathF.Sin(Ang));
-
         private const double Total = 2.4, FadeStart = 2.1, SpinTime = 2.1;
         private const int DesignW = 600, DesignH = 360;
 
@@ -66,7 +59,7 @@ internal static class Splash
             TopMost = true;
             KeyPreview = true;
             DoubleBuffered = true;
-            BackColor = Color.FromArgb(10, 13, 18);
+            BackColor = Color.FromArgb(10, 10, 10);
             Text = AppPaths.ProductName;
             try { Icon = Icon.ExtractAssociatedIcon(AppPaths.ExePath); } catch { }
 
@@ -120,7 +113,7 @@ internal static class Splash
             float k = ClientSize.Width / (float)DesignW;
             g.ScaleTransform(k, k);
 
-            using (var bg = new LinearGradientBrush(new Rectangle(0, 0, DesignW, DesignH), Color.FromArgb(18, 26, 36), Color.FromArgb(6, 8, 11), 45f))
+            using (var bg = new LinearGradientBrush(new Rectangle(0, 0, DesignW, DesignH), Color.FromArgb(26, 26, 26), Color.FromArgb(0, 0, 0), 45f))
                 g.FillRectangle(bg, 0, 0, DesignW, DesignH);
             using (var edge = new Pen(Color.FromArgb(40, 255, 255, 255), 1.5f))
                 g.DrawRectangle(edge, 0.75f, 0.75f, DesignW - 1.5f, DesignH - 1.5f);
@@ -136,10 +129,10 @@ internal static class Splash
             int alpha = (int)(255 * ta);
             using var f1 = new Font("Segoe UI Semibold", 19f, FontStyle.Regular, GraphicsUnit.Pixel);
             using var f2 = new Font("Segoe UI", 12f, FontStyle.Regular, GraphicsUnit.Pixel);
-            using var b1 = new SolidBrush(Color.FromArgb(alpha, 233, 239, 243));
-            using var b2 = new SolidBrush(Color.FromArgb((int)(alpha * 0.8), 135, 150, 164));
+            using var b1 = new SolidBrush(Color.FromArgb(alpha, 255, 255, 255));
+            using var b2 = new SolidBrush(Color.FromArgb((int)(alpha * 0.8), 255, 154, 31));
             var center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString("Mechanical Transmission Designer", f1, b1, new RectangleF(0, 262, DesignW, 34), center);
+            g.DrawString("Transmopal", f1, b1, new RectangleF(0, 262, DesignW, 34), center);
             g.DrawString(_version, f2, b2, new RectangleF(0, 296, DesignW, 22), center);
         }
 
@@ -147,55 +140,34 @@ internal static class Splash
 
         private void DrawGears(Graphics g, float rot, float alpha)
         {
+            // Transmopal mark in its 1080-unit design box: orange gear ring (18 teeth) around a white T.
             var st = g.Save();
-            float s = 0.40f * (0.88f + 0.12f * alpha);        // logo box 512 -> about 205 px, tiny zoom-in
+            float s = 0.28f * (0.88f + 0.12f * alpha);
             g.TranslateTransform(DesignW / 2f, 125f);
             g.ScaleTransform(s, s);
-            g.TranslateTransform(-257f, -285f);
-
             int a8 = (int)(255 * alpha);
-            var box = new RectangleF(30, 70, 460, 430);
-            using var br1 = new LinearGradientBrush(new PointF(box.Left, box.Bottom), new PointF(box.Right, box.Top),
-                Color.FromArgb(a8, 45, 226, 200), Color.FromArgb(a8, 56, 189, 248));
-            using var br2 = new LinearGradientBrush(new PointF(box.Left, box.Top), new PointF(box.Right, box.Bottom),
-                Color.FromArgb(a8, 125, 211, 252), Color.FromArgb(a8, 45, 226, 200));
+            var orange1 = Color.FromArgb(a8, 255, 154, 31);
+            var orange2 = Color.FromArgb(a8, 255, 77, 0);
+            using var ringBrush = new LinearGradientBrush(new PointF(-340, -340), new PointF(340, 340), orange1, orange2);
+            using var teeth = new Pen(ringBrush, 64f) { LineJoin = LineJoin.Miter };
+            using var band = new Pen(ringBrush, 22f);
+            using var tee = new Pen(Color.FromArgb(a8, 255, 255, 255), 64f) { StartCap = LineCap.Round, EndCap = LineCap.Round };
+            using var dot = new SolidBrush(orange1);
 
-            float r1 = M * N1 / 2f, r2 = M * N2 / 2f, add = 0.72f * M, ded = 0.85f * M;
-            using var p1 = new GraphicsPath(FillMode.Alternate);
-            p1.AddPolygon(GearPoints(C1, N1, r1 + add, r1 - ded, Ang + rot));
-            p1.AddEllipse(C1.X - r1 * 0.34f, C1.Y - r1 * 0.34f, r1 * 0.68f, r1 * 0.68f);
-            for (int i = 0; i < 5; i++)
-            {
-                float aa = Ang + i * 2 * MathF.PI / 5 + MathF.PI / 5 + rot, rr = r1 * 0.66f, hr = r1 * 0.115f;
-                p1.AddEllipse(C1.X + rr * MathF.Cos(aa) - hr, C1.Y + rr * MathF.Sin(aa) - hr, 2 * hr, 2 * hr);
-            }
-            using var p2 = new GraphicsPath(FillMode.Alternate);
-            p2.AddPolygon(GearPoints(C2, N2, r2 + add, r2 - ded, Ang + MathF.PI + MathF.PI / N2 - rot * N1 / N2));
-            p2.AddEllipse(C2.X - r2 * 0.34f, C2.Y - r2 * 0.34f, r2 * 0.68f, r2 * 0.68f);
-            g.FillPath(br1, p1);
-            g.FillPath(br2, p2);
+            var rs = g.Save();
+            g.RotateTransform(rot * 180f / MathF.PI);
+            const float rt = 330f, rb = 290f;
+            const int n = 18;
+            float pitch = 360f / n, sweep = 58f / rt * 180f / MathF.PI;
+            for (int i = 0; i < n; i++)
+                g.DrawArc(teeth, -rt, -rt, 2 * rt, 2 * rt, i * pitch, sweep);
+            g.DrawEllipse(band, -rb, -rb, 2 * rb, 2 * rb);
+            g.FillEllipse(dot, 232f - 26f, -118f - 26f, 52f, 52f);
+            g.Restore(rs);
+
+            g.DrawLine(tee, -150f, -118f, 150f, -118f);
+            g.DrawLine(tee, 0f, -118f, 0f, 160f);
             g.Restore(st);
-        }
-
-        /// <summary>Trapezoid-tooth outline, root arcs approximated by short segments.</summary>
-        private static PointF[] GearPoints(PointF c, int n, float rTip, float rRoot, float phase)
-        {
-            const float tipW = 0.19f, rootW = 0.34f;
-            float p = 2 * MathF.PI / n;
-            var pts = new List<PointF>();
-            PointF P(float r, float a) => new(c.X + r * MathF.Cos(a), c.Y + r * MathF.Sin(a));
-            for (int k = 0; k < n; k++)
-            {
-                float a = phase + k * p;
-                pts.Add(P(rRoot, a - rootW * p));
-                pts.Add(P(rTip, a - tipW * p));
-                pts.Add(P(rTip, a + tipW * p));
-                pts.Add(P(rRoot, a + rootW * p));
-                // root arc to the next tooth
-                float from = a + rootW * p, to = a + p - rootW * p;
-                for (int j = 1; j <= 3; j++) pts.Add(P(rRoot, from + (to - from) * j / 4f));
-            }
-            return pts.ToArray();
         }
 
         protected override bool ShowWithoutActivation => false;

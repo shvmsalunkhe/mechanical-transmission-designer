@@ -1,4 +1,4 @@
-MECHANICAL TRANSMISSION DESIGNER — PRIVACY NOTICE
+TRANSMOPAL — PRIVACY NOTICE
 Version: 1 (December 2026)
 
 Short version: the app has no accounts, no analytics and no telemetry. Your projects stay on
@@ -22,7 +22,7 @@ a newer version exists. You can switch that off.
    a) Update check (on by default, at startup).
       The app sends one HTTPS request to GitHub (api.github.com) asking for the latest release
       of this program. The request carries the app's name and version number
-      (for example "MechanicalTransmissionDesigner/1.3.0") and, as with any internet request,
+      (for example "Transmopal/1.3.0") and, as with any internet request,
       your IP address. It carries no account, device ID, project data or file names.
       If a newer version exists, the app downloads the installer from GitHub Releases
       (github.com and the content servers GitHub uses for release files) and checks its

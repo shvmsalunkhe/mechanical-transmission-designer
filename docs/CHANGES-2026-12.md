@@ -16,7 +16,7 @@
 | `HtmlAppHost/MainForm.cs` | `RunCadForPage` writes into `<profile>\cad-out\<job>\` (under the page server root) and replies with the path; status text marshalled to the UI thread; old `cad-out` folders cleaned after a day. |
 | `HtmlAppHost/TestAgent.cs` | Path hand-over; per-mechanism export of every toothed part; worm-is-a-worm check; STEP import check via `check_step.py`. |
 | `HtmlAppHost/CadKernel.cs` | `RunTool()` runs a kernel-folder Python tool in its own process. |
-| `HtmlAppHost/app.html`, `dist/app.html` | Copies of `mtd-patch/app.html`. **`dist/MechanicalTransmissionDesigner.exe` is still the old build** — rebuild on Windows. |
+| `HtmlAppHost/app.html`, `dist/app.html` | Copies of `mtd-patch/app.html`. **`dist/Transmopal.exe` is still the old build** — rebuild on Windows. |
 | `tools/linux-harness/` | The headless test used for this release (Chromium + a fake WebView2 host + the real kernel). |
 
 ## Design decisions

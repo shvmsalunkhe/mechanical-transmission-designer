@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo-256.png" alt="Mechanical Transmission Designer logo: two meshing gears" width="128" height="128"></p>
+<p align="center"><img src="assets/logo-256.png" alt="Transmopal logo: an orange gear ring around a T" width="128" height="128"></p>
 
-# Mechanical Transmission Designer
+# Transmopal
 
 Design gear transmissions on Windows: spur, helical, bevel, worm, compound, planetary,
 harmonic and cycloidal drives. The app sizes the gears, shafts and bearings, shows the
@@ -9,22 +9,29 @@ OpenCascade (involute flanks, exact helicoids), plus STL and a full export pack.
 
 ## Download
 
-**[Download the installer for Windows (latest version)](https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases/latest/download/MechanicalTransmissionDesigner-Setup.exe)**
+**[Download the installer for Windows (latest version)](https://github.com/shvmsalunkhe/transmopal/releases/latest/download/Transmopal-Setup.exe)**
 
 - Windows 10 (1809) or Windows 11, 64-bit.
 - Installs for your user account only, no administrator rights needed.
 - Everything is included: the app, the CAD kernel (CadQuery/OpenCascade) and its runtimes.
   The Microsoft Edge WebView2 Runtime ships with Windows 11; on an older PC the installer
   adds it if it is missing.
-- Start it from the Start menu: *Mechanical Transmission Designer*.
+- Start it from the Start menu: *Transmopal*.
 - Uninstall from *Settings → Apps*. Your projects are kept unless you choose to delete them.
 
-All versions and their notes: [Releases](https://github.com/shvmsalunkhe/mechanical-transmission-designer/releases).
+All versions and their notes: [Releases](https://github.com/shvmsalunkhe/transmopal/releases).
 Each installer's SHA-256 is in the `SHA256SUMS.txt` next to it.
 
 The installer is not code-signed yet, so Windows SmartScreen may say "Windows protected your PC"
 the first time. Choose *More info → Run anyway* (check the SHA-256 first if you want to be sure the
 file is the one published here). Before installing you are asked to accept the license agreement.
+
+## Renamed from Mechanical Transmission Designer
+
+Transmopal is the new name of the app formerly called *Mechanical Transmission Designer*. If you
+have a version older than 1.4.0, it cannot find updates under the new name: download the installer
+above once and run it. It replaces the old program, removes the old shortcuts and keeps all your
+projects and settings.
 
 ## Updates
 
@@ -42,7 +49,7 @@ When the app starts it checks this repository's latest release in the background
 ## Your data
 
 Projects and settings live in `%LOCALAPPDATA%\MechDesigner`, separate from the program
-folder (`%LOCALAPPDATA%\Programs\Mechanical Transmission Designer`). Installs and updates never
+folder (`%LOCALAPPDATA%\Programs\Transmopal`). Installs and updates never
 delete it. Automatic backups (before every update or data upgrade, last five kept) are in
 `%LOCALAPPDATA%\MechDesigner\backups`, also reachable from *Help → Open backups folder*.
 
@@ -99,9 +106,9 @@ Copyright (c) 2026 Shivam Kishor Salunkhe. All rights reserved except as granted
 
 ## Provider and contact
 
-Mechanical Transmission Designer is provided by Shivam Kishor Salunkhe.
+Transmopal is provided by Shivam Kishor Salunkhe.
 Contact (questions, licensing, privacy): [shvmsalunkhe@gmail.com](mailto:shvmsalunkhe@gmail.com).
-Bugs and ideas: the [issues page](https://github.com/shvmsalunkhe/mechanical-transmission-designer/issues).
+Bugs and ideas: the [issues page](https://github.com/shvmsalunkhe/transmopal/issues).
 
 Legal documents: [End User License Agreement](legal/EULA.txt) · [Privacy notice](legal/PRIVACY.txt) ·
 [Third-party notices](THIRD-PARTY-NOTICES.txt) · [Licence audit](docs/LICENCE-AUDIT.md).

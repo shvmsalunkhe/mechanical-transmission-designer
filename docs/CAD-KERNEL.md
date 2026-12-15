@@ -1,4 +1,4 @@
-# Mechanical Transmission Designer — CAD kernel in the app
+# Transmopal — CAD kernel in the app
 
 The gear geometry is built as a **real STEP model first** (CadQuery / OpenCascade), and
 the app offers it from inside the gear tab. Nothing in the page's own layout, CSS or
@@ -29,7 +29,7 @@ tip diameter equals m·z + 2m exactly.
    (OpenCascade)* (or *Gear 1 only*). The rack & pinion tab has the same button for its pinion.
 3. Pick where to save; the STEP is written there and the card reports solids, faces,
    size and centre distance.
-4. First run only: **CAD → Set CAD kernel folder…** → pick `…\MechanicalTransmissionDesigner\cq`
+4. First run only: **CAD → Set CAD kernel folder…** → pick `…\Transmopal\cq`
    if the app could not find it by itself.
 
 ## What is honest about it
